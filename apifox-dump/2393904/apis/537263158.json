@@ -1,0 +1,281 @@
+{
+  "id": 537263158,
+  "name": "发起增值税-期末留抵退税意愿补充填报任务",
+  "type": "http",
+  "serverId": "",
+  "preProcessors": [],
+  "postProcessors": [],
+  "inheritPreProcessors": {},
+  "inheritPostProcessors": {},
+  "description": "## 接口描述\n \n## 错误码\n| **错误代码** | **错误信息**  | **解决方案**|\n| --- | --- |---|\n|PARAMETER_ERROR|企业Id(aggOrgId)不能为空！|\n\n",
+  "operationId": "",
+  "sourceUrl": "",
+  "method": "post",
+  "path": "/v2/tax/qys/loadVatBnlj",
+  "tags": [],
+  "status": "released",
+  "requestBody": {
+    "type": "application/json",
+    "parameters": [],
+    "jsonSchema": {
+      "title": "税局取数入参",
+      "type": "object",
+      "x-apifox-refs": {},
+      "x-apifox-orders": [
+        "aggOrgId",
+        "accountId",
+        "year",
+        "period",
+        "skssqq",
+        "skssqz",
+        "czfs",
+        "tsyy",
+        "bsqtsyyy",
+        "01M7HRHAJKAC0XQ0BA6VMVJ4RK"
+      ],
+      "properties": {
+        "aggOrgId": {
+          "type": "string",
+          "title": "企业Id"
+        },
+        "accountId": {
+          "type": "string",
+          "title": "账号id",
+          "description": "多账号场景"
+        },
+        "year": {
+          "type": "integer",
+          "title": "年 （发起任务当前年度）"
+        },
+        "period": {
+          "type": "integer",
+          "title": "月（发起任务当前月份）"
+        },
+        "skssqq": {
+          "type": "string",
+          "title": "\t增值税税款所属期起"
+        },
+        "skssqz": {
+          "type": "string",
+          "title": "增值税税款所属期止\t"
+        },
+        "czfs": {
+          "type": "string",
+          "title": "\t操作方式",
+          "description": "\t\n0=采集\n1=修改\n2=查询"
+        },
+        "tsyy": {
+          "type": "string",
+          "title": "\t退税意愿",
+          "description": "操作方式是0和1的时候必传\n\n0=立即申请退税\n\n1=暂不申请退税\n\n2=不符合退税条件"
+        },
+        "01M7HRHAJKAC0XQ0BA6VMVJ4RK": {
+          "x-tmp-pending-properties": true
+        },
+        "bsqtsyyy": {
+          "type": "string",
+          "title": "暂不申请退税的原因",
+          "description": "退税意愿等于暂不申请退税事，原因必传。\n\n0224: 选择将留抵税额用于出口退税\n\n0226: 影响享受财政奖励（返还）\n\n0231: 受地方财政资金影响\n\n0232: 存在稽查案件未结案\n\n0233: 存在未处理增值税相关涉税风险\n\n0234: 计划将来适用即征即退、先征后返政策\n\n0235: 可退税额较小\n\n0236: 预计可快速消化\n\n0237: 担心退税后资金被划走或使用\n\n0238: 因正在进行资产重组、处于破产清算等原因\n\n0239: 存在股东纠纷、账务问题或银行账户冻结的情形"
+        }
+      },
+      "required": [
+        "aggOrgId",
+        "year",
+        "skssqq",
+        "skssqz",
+        "period",
+        "czfs"
+      ]
+    },
+    "required": false,
+    "mediaType": "",
+    "examples": [
+      {
+        "value": "{\r\n    \"accountId\": \"5459878413402688\",\r\n    \"period\": 11,\r\n    \"year\": 2026,\r\n    \"skssqz\": \"2026-11-30\",\r\n    \"czfs\": 2,\r\n    \"aggOrgId\": \"5459878413402688\",\r\n    \"skssqq\": \"2026-11-01\"\r\n}",
+        "mediaType": "application/json",
+        "description": ""
+      }
+    ],
+    "oasExtensions": ""
+  },
+  "parameters": {
+    "query": [],
+    "path": [],
+    "cookie": [],
+    "header": [
+      {
+        "id": "C3zZwP7F1m",
+        "name": "Content-Type",
+        "required": true,
+        "description": "",
+        "type": "string",
+        "enable": true,
+        "sampleValue": "application/json"
+      },
+      {
+        "id": "vzEtnceQx5",
+        "name": "access_token",
+        "required": true,
+        "description": "通过调用access_token接口返回的access_token值",
+        "type": "string",
+        "enable": true,
+        "sampleValue": "{{access_token}}"
+      },
+      {
+        "id": "70xQEWwAzD",
+        "name": "req_date",
+        "required": true,
+        "description": "当前时间转为的毫秒数",
+        "type": "string",
+        "enable": true,
+        "sampleValue": "{{req_date}}"
+      },
+      {
+        "id": "FQ579YUILH",
+        "name": "req_sign",
+        "required": true,
+        "description": "签名算法得到的签名",
+        "type": "string",
+        "enable": true,
+        "sampleValue": "{{req_sign}}"
+      }
+    ]
+  },
+  "commonParameters": {
+    "query": [],
+    "body": [],
+    "cookie": [],
+    "header": [
+      {
+        "name": "Content-Type"
+      },
+      {
+        "name": "access_token"
+      },
+      {
+        "name": "req_date"
+      },
+      {
+        "name": "req_sign"
+      }
+    ]
+  },
+  "auth": {},
+  "responses": [
+    {
+      "id": 176228957,
+      "name": "成功",
+      "code": 200,
+      "contentType": "json",
+      "jsonSchema": {
+        "type": "object",
+        "x-apifox-refs": {},
+        "x-apifox-orders": [
+          "reqId",
+          "code",
+          "success",
+          "message",
+          "data"
+        ],
+        "properties": {
+          "code": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "title": "错误码",
+            "description": "错误码"
+          },
+          "data": {
+            "type": "object",
+            "x-apifox-refs": {},
+            "x-apifox-orders": [
+              "taskId"
+            ],
+            "properties": {
+              "taskId": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "title": "任务id"
+              }
+            }
+          },
+          "success": {
+            "description": "接口是否成功（是否发生业务异常）",
+            "type": "boolean",
+            "title": "是否成功标记"
+          },
+          "reqId": {
+            "description": "由服务器端生成的唯一标识，对应每次请求。排查接口异常时，可提供该字段方便定位",
+            "type": "string",
+            "title": "请求id"
+          },
+          "message": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "title": "错误信息"
+          }
+        },
+        "required": [
+          "code",
+          "success",
+          "reqId",
+          "message"
+        ]
+      },
+      "itemSchema": {},
+      "description": "",
+      "mediaType": "",
+      "headers": [],
+      "oasExtensions": ""
+    }
+  ],
+  "responseExamples": [
+    {
+      "name": "企业不存在",
+      "responseId": 176228957,
+      "data": "{\"reqId\":\"5c79abd5e9c54d5a8dbd6c5139c536bc\",\"code\":\"PARAMETER_ERROR\",\"success\":true,\"message\":\"没有找到对应的企业！\",\"data\":null}",
+      "description": "",
+      "oasKey": "",
+      "oasExtensions": "",
+      "id": 17868955
+    },
+    {
+      "name": "任务执行成功",
+      "responseId": 176228957,
+      "data": "{\r\n    \"reqId\": \"18a39a4265844f61820648083d192c20\",\r\n    \"code\": \"SUCCESS\",\r\n    \"success\": true,\r\n    \"message\": \"\",\r\n    \"data\": {\r\n        \"taskId\": \"689391199633664\"\r\n    }\r\n}",
+      "description": "",
+      "oasKey": "",
+      "oasExtensions": "",
+      "id": 17553026
+    }
+  ],
+  "codeSamples": [],
+  "projectId": 2393904,
+  "moduleId": 306844,
+  "folderId": 99816755,
+  "ordering": 0,
+  "responsibleId": 0,
+  "commonResponseStatus": {},
+  "advancedSettings": {
+    "disabledSystemHeaders": {},
+    "isDefaultUrlEncoding": 1
+  },
+  "customApiFields": {},
+  "oasExtensions": "",
+  "mockScript": {},
+  "createdAt": "2026-11-16T08:41:15.000Z",
+  "updatedAt": "2026-11-27T01:48:27.000Z",
+  "creatorId": 1442097,
+  "editorId": 1442097,
+  "creatorUserId": 1442097,
+  "editorUserId": 1442097,
+  "responseChildren": [],
+  "visibility": "SHARED",
+  "securityScheme": {},
+  "callbacks": ""
+}

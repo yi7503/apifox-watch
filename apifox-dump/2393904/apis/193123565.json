@@ -94,9 +94,14 @@
               "status"
             ]
           }
+        },
+        "nsrsbh": {
+          "type": "string",
+          "title": "纳税人识别号"
         }
       },
       "x-apifox-orders": [
+        "nsrsbh",
         "taskId",
         "status",
         "errorMsg",
@@ -105,13 +110,15 @@
       "required": [
         "taskId",
         "status",
-        "errorMsg"
+        "errorMsg",
+        "nsrsbh"
       ]
     },
+    "required": false,
     "mediaType": "",
     "examples": [
       {
-        "value": "{\r\n\t\t\"result\": [\r\n\t\t\t{\r\n\t\t\t\t\"kpyf\": 202408,\r\n\t\t\t\t\"msg\": \"\",\r\n\t\t\t\t\"nsrsbh\": \"91310xxxxxxxxx4Y\",\r\n\t\t\t\t\"fplx\": \"81\",\r\n\t\t\t\t\"errorCode\": \"2000\",\r\n\t\t\t\t\"jxxbz\": \"jx\",\r\n\t\t\t\t\"status\": \"processed\"\r\n\t\t\t},\r\n\t\t\t{\r\n\t\t\t\t\"kpyf\": 202408,\r\n\t\t\t\t\"msg\": \"\",\r\n\t\t\t\t\"nsrsbh\": \"91310xxxxxxxxx4Y\",\r\n\t\t\t\t\"fplx\": \"81\",\r\n\t\t\t\t\"errorCode\": \"2000\",\r\n\t\t\t\t\"jxxbz\": \"xx\",\r\n\t\t\t\t\"status\": \"processed\"\r\n\t\t\t}\r\n\t\t],\r\n\t\t\"taskId\": 2249917215653036032,\r\n\t\t\"status\": 3,\r\n\t\t\"errorMsg\": \"操作成功\"\r\n\t}",
+        "value": "{\r\n\t\"result\": [\r\n\t\t{\r\n\t\t\t\"kpyf\": 202408,\r\n\t\t\t\"msg\": \"\",\r\n\t\t\t\"nsrsbh\": \"91310xxxxxxxxx4Y\",\r\n\t\t\t\"fplx\": \"81\",\r\n\t\t\t\"errorCode\": \"2000\",\r\n\t\t\t\"jxxbz\": \"jx\",\r\n\t\t\t\"status\": \"processed\"\r\n\t\t},\r\n\t\t{\r\n\t\t\t\"kpyf\": 202408,\r\n\t\t\t\"msg\": \"\",\r\n\t\t\t\"nsrsbh\": \"91310xxxxxxxxx4Y\",\r\n\t\t\t\"fplx\": \"81\",\r\n\t\t\t\"errorCode\": \"2000\",\r\n\t\t\t\"jxxbz\": \"xx\",\r\n\t\t\t\"status\": \"processed\"\r\n\t\t}\r\n\t],\r\n\t\"nsrsbh\": \"91310xxxxxxxxx4Y\",\r\n\t\"taskId\": 2249917215653036032,\r\n\t\"status\": 3,\r\n\t\"errorMsg\": \"操作成功\"\r\n}",
         "mediaType": "application/json",
         "description": ""
       }
@@ -204,14 +211,12 @@
   "oasExtensions": "",
   "mockScript": {},
   "createdAt": "2024-08-30T07:17:23.000Z",
-  "updatedAt": "2026-10-25T11:16:41.000Z",
+  "updatedAt": "2026-11-18T06:32:22.000Z",
   "creatorId": 887778,
-  "editorId": 2683110,
+  "editorId": 3099717,
   "creatorUserId": 887778,
-  "editorUserId": 2683110,
-  "responseChildren": [
-    "BLANK.488187413"
-  ],
+  "editorUserId": 3099717,
+  "responseChildren": [],
   "visibility": "INHERITED",
   "securityScheme": {},
   "callbacks": ""

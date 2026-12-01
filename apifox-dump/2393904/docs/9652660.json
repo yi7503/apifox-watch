@@ -1,0 +1,17 @@
+{
+  "id": 9652660,
+  "name": "2026年10月发版内容",
+  "sidebarTitle": "",
+  "content": "2026年10月发布内容\n发布日期：2026-10-30\n发布版本：V2.2026.10\n\n# 新增功能\n1.日常申报提交，若存在抵缴数据，则默认自动抵扣可抵缴的数据，具体流程如下：\n\n- 调用【日常带申报查询接口】、【日常带申报查询反馈】接口，可查询到每个险种的抵缴金额\n![image.png](https://api.apifox.com/api/v1/projects/2393904/resources/704277/image-preview)\n\n- 调用【日常申报提交】接口，存在允许抵扣的抵缴金额，则提交时按默认抵缴金额提交，通过【日常申报提交反馈】接口，可查询到抵缴费额合计，以及最终的实际应缴纳费额合计\n![image.png](https://api.apifox.com/api/v1/projects/2393904/resources/704280/image-preview)\n\n- 调用【获取欠费信息】接口，返回的应缴费额是扣除抵缴金额的数据，即最后实际要缴纳的金额\n![image.png](https://api.apifox.com/api/v1/projects/2393904/resources/704281/image-preview)\n\n\n2. 新增三方协议缴款-异步接口。由于社保有地区差异，有些地区三方协议缴款时间较长，故新增三方协议缴款异步接口\n![image.png](https://api.apifox.com/api/v1/projects/2393904/resources/704283/image-preview)\n**建议使用三方协议缴款-异步接口：https://api.qixiangyun.com/v2/shbx/declare/thirdPayAsync**\n\n3.新增查询接口：\n由于社保地区差异，有些地区查询时间较长，老版的【日常待申报查询】、【特殊缴款待申报查询】接口出现超时的情况，故新增异步接口解决超时问题\n\n日常待申报查询-异步（新版）\n日常待申报查询反馈-异步（新版）\n特殊缴款待申报查询-异步（新版）\n特殊缴款待申报查询反馈-异步（新版）\n![image.png](https://api.apifox.com/api/v1/projects/2393904/resources/704361/image-preview)\n建议使用异步接口查询\n\n",
+  "folderId": 70341429,
+  "projectId": 2393904,
+  "moduleId": 306844,
+  "createdAt": "2026-11-06T07:34:16.000Z",
+  "updatedAt": "2026-11-06T08:35:31.000Z",
+  "creatorId": 3222025,
+  "editorId": 3222025,
+  "type": "",
+  "tags": [],
+  "visibility": "INHERITED",
+  "filePath": null
+}

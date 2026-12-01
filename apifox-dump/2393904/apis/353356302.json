@@ -7,7 +7,7 @@
   "postProcessors": [],
   "inheritPreProcessors": {},
   "inheritPostProcessors": {},
-  "description": "## 接口描述\n支持小规模纳税人增值税客户传入未开票收入填写，填写完成后将税局申报表数据返回\n\n## 错误码\n| **错误代码** | **错误信息**  | **解决方案**|\n| --- | --- |---|\n|PARAMETER_ERROR|企业Id(aggOrgId)不能为空！|\n|PARAMETER_ERROR   | 请求参数year或period不能为空！   |\n|PARAMETER_ERROR|请求参数year或period不合法！ |\n|PARAMETER_ERROR |参数yzpzzlDms和zsxmList不能都为空！ |\n| PARAMETER_ERROR|参数yzpzzlDms和zsxmList不能都存在！ |\n|PARAMETER_ERROR |应征凭证种类代码为BDA0611033的企业所得税A类（2018年版）（查账征收）已停用，<br>请改用应征凭证种类代码BDA0611159来标志企业所得税A类（2021年版A类）（查账征收) |\n",
+  "description": "## 接口描述\n支持小规模纳税人增值税客户传入未开票收入填写，填写完成后将税局申报表数据返回。（新版增值税不支持）\n\n## 错误码\n| **错误代码** | **错误信息**  | **解决方案**|\n| --- | --- |---|\n|PARAMETER_ERROR|企业Id(aggOrgId)不能为空！|\n|PARAMETER_ERROR   | 请求参数year或period不能为空！   |\n|PARAMETER_ERROR|请求参数year或period不合法！ |\n|PARAMETER_ERROR |参数yzpzzlDms和zsxmList不能都为空！ |\n| PARAMETER_ERROR|参数yzpzzlDms和zsxmList不能都存在！ |\n|PARAMETER_ERROR |应征凭证种类代码为BDA0611033的企业所得税A类（2018年版）（查账征收）已停用，<br>请改用应征凭证种类代码BDA0611159来标志企业所得税A类（2021年版A类）（查账征收) |\n",
   "operationId": "",
   "sourceUrl": "",
   "method": "post",
@@ -21,6 +21,8 @@
       "title": "税局取数入参",
       "$ref": "#/definitions/204061822"
     },
+    "required": false,
+    "mediaType": "",
     "examples": [
       {
         "value": "{\r\n    \"aggOrgId\": \"12213455545\",\r\n    \"accountId\": \"\",\r\n    \"year\": \"2025\",\r\n    \"period\": \"9\",\r\n    \"yzpzzlDm\": \"BDA0610611\",\r\n    \"ssqQ\": \"2025-09-01\",\r\n    \"ssqZ\": \"2025-09-30\",\r\n    \"qylx\": \"1\",\r\n    \"xgmData\": {\r\n        \"sfdymsed\": \"N\",\r\n        \"hwlwXwqymsxse\": \"0.1\",\r\n        \"fwXwqymsxse\": \"0.1\",\r\n        \"hwlwYzzzsbhsxse\": \"\",\r\n        \"fwYzzzsbhsxse\": \"\",\r\n        \"hwlwXsczbdcbhsxse\": \"\",\r\n        \"fwXsczbdcbhsxse\": \"\",\r\n        \"hwlwWdqzdmse\": \"\",\r\n        \"fwWdqzdmse\": \"\"\r\n    }\r\n}",
@@ -171,7 +173,7 @@
   "oasExtensions": "",
   "mockScript": {},
   "createdAt": "2025-09-22T01:29:15.000Z",
-  "updatedAt": "2026-06-01T13:36:30.000Z",
+  "updatedAt": "2026-11-12T05:54:26.000Z",
   "creatorId": 1910680,
   "editorId": 1476015,
   "creatorUserId": 1910680,

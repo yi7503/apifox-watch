@@ -39,32 +39,22 @@
             "fplxdm": {
               "type": "string",
               "title": "发票类型代码",
-              "description": "为空则查询所有数电专票和普票",
-              "enum": [
-                "030",
-                "032"
-              ],
-              "x-apifox": {
-                "enumDescriptions": {
-                  "030": "数电普通发票",
-                  "032": "数电专用发票"
-                }
-              }
+              "description": "增值税纸质专用发票： \"004\";\n增值税纸质普通发票：\"007\";\n增值税纸质普通发票（卷式发票）：\"025\";\n增值税电子普通发票：\"026\";\n增值税电子专用发票：\"028\";\n全面数字化电子普通发票：\"030\";\n全面数字化电子专用发票：\"032\";\n机动车发票：\"005\"\n数电发票（铁路电子客票）: \"51\";\n数电发票（航空运输电子客票行程单）: \"61\";\n数电发票（机动车销售统一发票）: \"83\";\n数电发票（二手车销售统一发票）: \"70\";\n数电纸质发票（机动车销售统一发票）: \"87\";\n数电纸质发票（二手车销售统一发票）: \"88\";\n数电纸质发票（增值税专用发票）: \"84\";\n数电纸质发票（普通发票）: \"85\";\n数电发票（通行费发票）: \"8208\"。\n为空查询全部发票类型。"
             },
             "cxyf": {
               "type": "string",
               "title": "查询月份",
-              "description": "(条件必填，cxyf和cxrqqz二选一)yyyy-MM"
+              "description": "条件必填，cxyf和cxrqq&cxrqz二选一，格式：yyyy-MM"
             },
             "cxrqq": {
               "type": "string",
               "title": "查询日期起",
-              "description": "(条件必填，按季度,年度查询,cxyf和cxrqqz二选一)yyyy-MM"
+              "description": "条件必填，按季度,年度查询,cxyf和cxrqq&cxrqz二选一，格式：yyyy-MM，注意cxrqq和cxrqz必须为一个季度或一个年度的起止区间"
             },
             "cxrqz": {
               "type": "string",
               "title": "查询日期止",
-              "description": "(条件必填，按季度，年度查询,cxyf和cxrqqz二选一)yyyy-MM"
+              "description": "条件必填，按季度,年度查询,cxyf和cxrqq&cxrqz二选一，格式：yyyy-MM，注意cxrqq和cxrqz必须为一个季度或一个年度的起止区间"
             }
           },
           "x-apifox-orders": [
@@ -92,11 +82,24 @@
         }
       }
     },
+    "required": false,
+    "mediaType": "",
     "examples": [
       {
         "value": "{\r\n    \"action\": \"fptjcx\",\r\n    \"nsrsbh\": \"************PDDL2G\",\r\n    \"data\": {\r\n        \"fplxdm\": \"030\",\r\n        \"cxyf\": \"2024-01\"\r\n    }\r\n}",
         "mediaType": "application/json",
-        "description": ""
+        "description": "",
+        "name": "按月查询"
+      },
+      {
+        "name": "按季度查询",
+        "value": "{\n    \"action\": \"fptjcx\",\n    \"nsrsbh\": \"************PDDL2G\",\n    \"data\": {\n        \"fplxdm\": \"030\",\n        \"cxrqq\": \"2024-01\",\n        \"cxrqz\": \"2024-03\"\n    }\n}",
+        "mediaType": "application/json"
+      },
+      {
+        "name": "按年查询",
+        "value": "{\n    \"action\": \"fptjcx\",\n    \"nsrsbh\": \"************PDDL2G\",\n    \"data\": {\n        \"fplxdm\": \"030\",\n        \"cxrqq\": \"2024-01\",\n        \"cxrqz\": \"2024-12\"\n    }\n}",
+        "mediaType": "application/json"
       }
     ],
     "oasExtensions": ""
@@ -373,17 +376,15 @@
     "isDefaultUrlEncoding": 1
   },
   "customApiFields": {},
-  "oasExtensions": null,
+  "oasExtensions": "",
   "mockScript": {},
   "createdAt": "2023-08-02T07:49:13.000Z",
-  "updatedAt": "2025-12-13T09:21:37.000Z",
+  "updatedAt": "2026-11-17T05:49:28.000Z",
   "creatorId": 493984,
-  "editorId": 2795319,
+  "editorId": 3600994,
   "creatorUserId": 493984,
-  "editorUserId": 2795319,
-  "responseChildren": [
-    "BLANK.248847723"
-  ],
+  "editorUserId": 3600994,
+  "responseChildren": [],
   "visibility": "INHERITED",
   "securityScheme": {},
   "callbacks": ""

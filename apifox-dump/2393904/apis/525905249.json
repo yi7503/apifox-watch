@@ -1,0 +1,178 @@
+{
+  "id": 525905249,
+  "name": "海外电子发票查验",
+  "type": "http",
+  "serverId": "",
+  "preProcessors": [],
+  "postProcessors": [],
+  "inheritPreProcessors": {},
+  "inheritPostProcessors": {},
+  "description": "用于海外电子发票查验（单张）\n",
+  "operationId": "",
+  "sourceUrl": "",
+  "method": "post",
+  "path": "/v2/invoice/global/check/checkOfSingleInvoice",
+  "tags": [],
+  "status": "released",
+  "requestBody": {
+    "type": "application/json",
+    "parameters": [],
+    "jsonSchema": {
+      "type": "object",
+      "x-apifox-refs": {},
+      "properties": {
+        "data": {
+          "type": "object",
+          "properties": {},
+          "x-apifox-orders": [],
+          "title": "查验参数",
+          "description": "参考各国家查验参数目录下对应国家的查验入参"
+        },
+        "countryCode": {
+          "type": "string",
+          "title": "国家代码",
+          "description": "参考 ISO 3166-1 国家地区代码 例如：马来西亚为 ’MY‘"
+        },
+        "customReqId": {
+          "type": "string",
+          "title": "客户请求流水号"
+        }
+      },
+      "x-apifox-orders": [
+        "customReqId",
+        "countryCode",
+        "data"
+      ],
+      "required": [
+        "countryCode",
+        "data"
+      ]
+    },
+    "required": false,
+    "mediaType": "",
+    "examples": [
+      {
+        "value": "{\r\n    \"customReqId\": \"10001999abcdedfdaksww228klea\",\r\n    \"countryCode\": \"MY\",\r\n    \"data\": {\r\n        \"fileId\": \"myinvoice/abc.pdf\"\r\n    }\r\n}",
+        "mediaType": "application/json",
+        "description": ""
+      }
+    ],
+    "oasExtensions": ""
+  },
+  "parameters": {
+    "query": [],
+    "path": [],
+    "cookie": [],
+    "header": [
+      {
+        "id": "39W2puBmbi",
+        "name": "access_token",
+        "required": true,
+        "description": "通过调用access_token接口返回的access_token值",
+        "type": "string",
+        "enable": true,
+        "sampleValue": "{{access_token}}"
+      },
+      {
+        "id": "ygJVLIXDJ6",
+        "name": "req_date",
+        "required": true,
+        "description": "当前时间转为的毫秒数",
+        "type": "string",
+        "enable": true,
+        "sampleValue": "{{req_date}}"
+      },
+      {
+        "id": "9ZvNuInDFe",
+        "name": "req_sign",
+        "required": true,
+        "description": "签名算法得到的签名",
+        "type": "string",
+        "enable": true,
+        "sampleValue": "{{req_sign}}"
+      }
+    ]
+  },
+  "commonParameters": {
+    "query": [],
+    "body": [],
+    "cookie": [],
+    "header": [
+      {
+        "name": "Content-Type"
+      },
+      {
+        "name": "access_token"
+      },
+      {
+        "name": "req_date"
+      },
+      {
+        "name": "req_sign"
+      }
+    ]
+  },
+  "auth": {},
+  "responses": [
+    {
+      "id": 168498167,
+      "name": "成功",
+      "code": 200,
+      "contentType": "json",
+      "jsonSchema": {
+        "type": "object",
+        "x-apifox-refs": {
+          "01M59P03HNGD517R5E00E5B79P": {
+            "$ref": "#/definitions/35327531",
+            "x-apifox-overrides": {
+              "data": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {},
+                "title": "业务数据",
+                "x-apifox-orders": [],
+                "description": "参考各国家查验参数目录下对应国家的查验出参"
+              }
+            }
+          }
+        },
+        "x-apifox-orders": [
+          "01M59P03HNGD517R5E00E5B79P"
+        ],
+        "properties": {}
+      },
+      "itemSchema": {},
+      "description": "",
+      "mediaType": "",
+      "headers": [],
+      "oasExtensions": ""
+    }
+  ],
+  "responseExamples": [],
+  "codeSamples": [],
+  "projectId": 2393904,
+  "moduleId": 306844,
+  "folderId": 97775427,
+  "ordering": 148,
+  "responsibleId": 0,
+  "commonResponseStatus": {},
+  "advancedSettings": {
+    "disabledSystemHeaders": {},
+    "isDefaultUrlEncoding": 1
+  },
+  "customApiFields": {},
+  "oasExtensions": "",
+  "mockScript": {},
+  "createdAt": "2026-10-19T05:37:51.000Z",
+  "updatedAt": "2026-11-04T07:48:49.000Z",
+  "creatorId": 3099717,
+  "editorId": 3600994,
+  "creatorUserId": 3099717,
+  "editorUserId": 3600994,
+  "responseChildren": [],
+  "visibility": "INHERITED",
+  "securityScheme": {},
+  "callbacks": ""
+}

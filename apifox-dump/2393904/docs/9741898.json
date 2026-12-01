@@ -1,0 +1,17 @@
+{
+  "id": 9741898,
+  "name": "简介",
+  "sidebarTitle": "",
+  "content": "# 产品概述\n一次采集返回 7 类税务信息，构成企业的【税务数字底档】采集内容包括：企业基本信息、税费种认定信息、资格认定信息、会计备案信息、主管税务机关信息，以及跨区域涉税事项、核定征收、汇总纳税、经营申报等专项信息\n\n# 税局路径&实现逻辑\n### 一、企业基础信息\n1. 税局路径：我要查询-一户式查询-纳税人基本信息-基础信息、注册经营信息、业主信息、企业经营信息界面字段的整合。\n2. 是否定期定额是根据税局接口单独做的判断\n![image.png](https://api.apifox.com/api/v1/projects/2393904/resources/708662/image-preview)\n![image.png](https://api.apifox.com/api/v1/projects/2393904/resources/708663/image-preview)\n![image.png](https://api.apifox.com/api/v1/projects/2393904/resources/708665/image-preview)\n![image.png](https://api.apifox.com/api/v1/projects/2393904/resources/708667/image-preview)\n企业标记取值：\n![image.png](https://api.apifox.com/api/v1/projects/2393904/resources/708664/image-preview)\n总分机构标志取值：\n![image.png](https://api.apifox.com/api/v1/projects/2393904/resources/708666/image-preview)\n### 二、税费种认定\n1. 税局路径：我要查询-一户式查询-纳税人基本信息-税费种认定信息\n2. 通道侧默认采集是当前是否有效=是税费种；对失效税费种处理逻辑是：当前是否有效=否中时候有效期止等于上个月，申报周期等于年度，则有效期止上一年，这两种情况会返回\n3. 请求参数中有个参数是否采集失效税费种认定，等于Y的时候会返回将所有有效+失效的税费种都采集返回，返回结果中也有字段sfyx判断税费种状态\n4. 税局界面：\n![image.png](https://api.apifox.com/api/v1/projects/2393904/resources/707914/image-preview)\n### 三、存款账号备案\n1. 税局路径：我要办税-制度信息报告-三方协议签订\n2. 过滤协议状态为终止协议，只返回验证通过\n![image.png](https://api.apifox.com/api/v1/projects/2393904/resources/707919/image-preview)\n![image.png](https://api.apifox.com/api/v1/projects/2393904/resources/707920/image-preview)\n### 四、资格认定信息\n1、税局路径：我要查询-一户式查询-纳税人基本信息-资格认定信息查询\n![image.png](https://api.apifox.com/api/v1/projects/2393904/resources/708731/image-preview)\n\n### 五、会计备案信息\n1. 税局路径：财务会计制度备案报告\n2. 处理逻辑：是只返回当前最新的财务报表备案，对于失效日期是上个月，年度失效是上一年度的我们会进行处理按照当前应申报的返回。\n3. 这个接口由于定义就是只能返回一个备案信息，存在跨年变更的备案不一致后实际需要返回多个会计制度，接口变更影响太大，存在跨年建议获取【财报全部备案信息】这个节点\n### 六、加计抵减信息：新版税局已无此功能单独查询\n\n### 七、跨区域信息\n1. 税局路径：账户中心-身份切换-跨区域办税-税源登记选项\n2. 界面上面所有记录一并返回，未进行过滤\n![image.png](https://api.apifox.com/api/v1/projects/2393904/resources/707921/image-preview)\n\n### 八、定期定额核定征收\n1. 税局路径：我要查询-纳税人信息查询-核定征收信息-定期定额核定信息查询\n2. 默认以税局带出来的时间为止去查询结果返回\n![image.png](https://api.apifox.com/api/v1/projects/2393904/resources/707925/image-preview)\n\n### 九、所得税信息核定征收\n1. 税局路径:我要查询-纳税人信息查询-核定征收信息-企业所得税\n2. 默认以税局带出来的时间为止去查询结果返回\n![image.png](https://api.apifox.com/api/v1/projects/2393904/resources/708661/image-preview)\n\n### 十、、企业所得税汇总纳税报告信息\n1. 税局路径：我要办税-综合信息报告-特定涉税信息报告-汇总纳税报告\n2. 进行筛选办理状态=办结的记录，且有效期止大于等于上一年度记录进行返回\n![image.png](https://api.apifox.com/api/v1/projects/2393904/resources/707922/image-preview)\n### 十一、、财报全部备案信息\n1. 税局路径：财务会计制度备案报告\n2. 处理逻辑：是把税局所有的财务备案信息返回\n3. 存在跨年进行财务变更，年度申报的备案和当前申报备案信息会不一致。\n\n### 八、企业经营信息\n1. 税局路径：我要查询-一户式查询-纳税人基本信息-企业经营信息查询\n![image.png](https://api.apifox.com/api/v1/projects/2393904/resources/707923/image-preview)\n\n# 实际运用\n1. 企业基础信息：可以建立纳税主体的基础信息台账，定时进行更新。有些字段也可以运用到后面\n- 是否是定期定额可以用来判断企业要不要申报定期定额申报表\n- 跨区域财产税登记主体标志可以用来判断企业是否存在跨区域业务\n2. 税费种认定：可以通过这个节点建立企业税费种底稿，计算出当期应申报的税种\n3. \n\n\n",
+  "folderId": 99636944,
+  "projectId": 2393904,
+  "moduleId": 306844,
+  "createdAt": "2026-11-23T13:54:38.000Z",
+  "updatedAt": "2026-11-27T13:48:13.000Z",
+  "creatorId": 1476015,
+  "editorId": 1476015,
+  "type": "",
+  "tags": [],
+  "visibility": "INHERITED",
+  "filePath": null
+}

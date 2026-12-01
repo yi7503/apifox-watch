@@ -1,0 +1,386 @@
+{
+  "id": 535955395,
+  "name": "获取跨区域涉税事项报告任务结果",
+  "type": "http",
+  "serverId": "",
+  "preProcessors": [],
+  "postProcessors": [],
+  "inheritPreProcessors": {},
+  "inheritPostProcessors": {},
+  "description": "## 接口描述\n\n   该接口用于获取跨区域涉税事项报告任务结果\n\n\n\n\n",
+  "operationId": "",
+  "sourceUrl": "",
+  "method": "post",
+  "path": "/v2/tax/qys/kqySssxbgResult",
+  "tags": [],
+  "status": "released",
+  "requestBody": {
+    "type": "application/json",
+    "parameters": [],
+    "jsonSchema": {
+      "type": "object",
+      "properties": {
+        "aggOrgId": {
+          "type": "string",
+          "title": "企业Id"
+        },
+        "taskId": {
+          "type": "string",
+          "title": "任务ID"
+        }
+      },
+      "required": [
+        "aggOrgId"
+      ],
+      "x-apifox-orders": [
+        "aggOrgId",
+        "taskId"
+      ]
+    },
+    "required": false,
+    "mediaType": "",
+    "examples": [
+      {
+        "value": "{\r\n    \"aggOrgId\":\"\",\r\n    \"taskId\":\"\"\r\n}",
+        "mediaType": "application/json",
+        "description": ""
+      }
+    ],
+    "oasExtensions": ""
+  },
+  "parameters": {
+    "query": [],
+    "path": [],
+    "cookie": [],
+    "header": [
+      {
+        "required": true,
+        "description": "",
+        "type": "string",
+        "id": "QC9t2uwmMc",
+        "enable": true,
+        "name": "Content-Type",
+        "sampleValue": "application/json"
+      },
+      {
+        "required": true,
+        "description": "通过调用access_token接口返回的access_token值",
+        "type": "string",
+        "id": "HDGNYv524W",
+        "enable": true,
+        "name": "access_token",
+        "sampleValue": "{{access_token}}"
+      },
+      {
+        "required": true,
+        "description": "当前时间转为的毫秒数",
+        "type": "string",
+        "id": "H0dlkTCZDB",
+        "enable": true,
+        "name": "req_date",
+        "sampleValue": "{{req_date}}"
+      },
+      {
+        "required": true,
+        "description": "签名算法得到的签名",
+        "type": "string",
+        "id": "m3kJkPvWbv",
+        "enable": true,
+        "name": "req_sign",
+        "sampleValue": "{{req_sign}}"
+      }
+    ]
+  },
+  "commonParameters": {
+    "query": [],
+    "body": [],
+    "cookie": [],
+    "header": [
+      {
+        "name": "Content-Type"
+      },
+      {
+        "name": "access_token"
+      },
+      {
+        "name": "req_date"
+      },
+      {
+        "name": "req_sign"
+      }
+    ]
+  },
+  "auth": {},
+  "responses": [
+    {
+      "id": 169469498,
+      "name": "成功",
+      "code": 200,
+      "contentType": "json",
+      "jsonSchema": {
+        "type": "object",
+        "x-apifox-refs": {},
+        "x-apifox-orders": [
+          "reqId",
+          "code",
+          "success",
+          "message",
+          "data"
+        ],
+        "properties": {
+          "reqId": {
+            "type": "string",
+            "title": "请求id",
+            "description": "由服务器端生成的唯一标识，对应每次请求。排查接口异常时，可提供该字段方便定位"
+          },
+          "code": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "title": "错误码",
+            "description": "错误码，成功时为 2000"
+          },
+          "success": {
+            "type": "boolean",
+            "title": "是否成功标记",
+            "description": "接口是否成功（是否发生业务异常）"
+          },
+          "message": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "title": "错误信息",
+            "description": "错误信息，成功时为\"成功\""
+          },
+          "data": {
+            "type": "object",
+            "title": "任务结果数据",
+            "x-apifox-refs": {},
+            "x-apifox-orders": [
+              "businessStatusName",
+              "serviceCode",
+              "serviceName",
+              "businessStatus",
+              "result",
+              "code",
+              "aggOrgId",
+              "taskId",
+              "message"
+            ],
+            "required": [
+              "businessStatusName",
+              "serviceCode",
+              "businessStatus",
+              "code",
+              "aggOrgId",
+              "taskId",
+              "message"
+            ],
+            "properties": {
+              "businessStatusName": {
+                "type": "string",
+                "title": "任务状态名称",
+                "description": "任务状态名称，如：已成功"
+              },
+              "serviceCode": {
+                "type": "string",
+                "title": "任务编码",
+                "description": "任务编码，本接口固定为 kqy-sssxbg（跨区域涉税事项报告）"
+              },
+              "serviceName": {
+                "type": "string",
+                "title": "任务名称",
+                "description": "任务名称，如：跨区域涉税事项报告"
+              },
+              "businessStatus": {
+                "type": "integer",
+                "title": "任务状态",
+                "description": "任务状态码，3=已成功"
+              },
+              "code": {
+                "type": "string",
+                "title": "任务code",
+                "description": "任务返回码，成功时为 2000"
+              },
+              "message": {
+                "type": "string",
+                "title": "任务信息",
+                "description": "任务信息，如：跨区域涉税事项报告查询成功"
+              },
+              "aggOrgId": {
+                "type": "number",
+                "title": "企业id",
+                "description": "企业 id（agg 平台企业标识）"
+              },
+              "taskId": {
+                "type": "number",
+                "title": "任务id",
+                "description": "任务 id，用于查询任务状态/结果"
+              },
+              "result": {
+                "type": "object",
+                "title": "任务结果",
+                "x-apifox-refs": {},
+                "x-apifox-orders": [
+                  "kqysssxList"
+                ],
+                "properties": {
+                  "kqysssxList": {
+                    "type": "array",
+                    "title": "跨区域涉税事项列表",
+                    "description": "跨区域涉税事项报告列表，无数据时为空数组",
+                    "items": {
+                      "type": "object",
+                      "title": "跨区域涉税事项",
+                      "x-apifox-orders": [
+                        "kqysssxglbh",
+                        "kqysssxzt",
+                        "kqyxzqh",
+                        "kqyjyjdxz",
+                        "kqyjydz",
+                        "htxdfnsrsbh",
+                        "htxdfmc",
+                        "jyfs",
+                        "kqysssxlxr",
+                        "lxrsjhm",
+                        "htmc",
+                        "htbh",
+                        "htje",
+                        "htyxqq",
+                        "htyxqz"
+                      ],
+                      "required": [
+                        "htyxqz"
+                      ],
+                      "properties": {
+                        "kqysssxglbh": {
+                          "type": "string",
+                          "title": "跨区域涉税事项管理编号",
+                          "description": "跨区域涉税事项管理编号，如：京东二税 税跨报 〔2026〕 728 号"
+                        },
+                        "kqysssxzt": {
+                          "type": "string",
+                          "title": "跨区域涉税事项状态",
+                          "description": "状态，中文值：已报告未报验/已报验未反馈/已反馈/已作废"
+                        },
+                        "kqyxzqh": {
+                          "type": "string",
+                          "title": "跨区域行政区划",
+                          "description": "跨区域经营的行政区划，如：朝阳区"
+                        },
+                        "kqyjyjdxz": {
+                          "type": "string",
+                          "title": "跨区域经营街道乡镇",
+                          "description": "跨区域经营的街道/乡镇，如：朝阳区麦子店街道"
+                        },
+                        "kqyjydz": {
+                          "type": "string",
+                          "title": "跨区域经营地址",
+                          "description": "跨区域经营的详细地址"
+                        },
+                        "htxdfnsrsbh": {
+                          "type": "string",
+                          "title": "合同相对方纳税人识别号",
+                          "description": "合同相对方纳税人识别号（统一社会信用代码），相对方为个人或未填时可为\"无\""
+                        },
+                        "htxdfmc": {
+                          "type": "string",
+                          "title": "合同相对方名称",
+                          "description": "合同相对方名称"
+                        },
+                        "jyfs": {
+                          "type": "string",
+                          "title": "经营方式",
+                          "description": "经营方式，如：建筑安装/装饰修饰"
+                        },
+                        "kqysssxlxr": {
+                          "type": "string",
+                          "title": "跨区域涉税事项联系人",
+                          "description": "跨区域涉税事项联系人姓名"
+                        },
+                        "lxrsjhm": {
+                          "type": "string",
+                          "title": "联系人手机号码",
+                          "description": "联系人手机号码"
+                        },
+                        "htmc": {
+                          "type": "string",
+                          "title": "合同名称",
+                          "description": "合同名称"
+                        },
+                        "htbh": {
+                          "type": "string",
+                          "title": "合同编号",
+                          "description": "合同编号，企业未填时为空串\"\""
+                        },
+                        "htje": {
+                          "type": "number",
+                          "title": "合同金额",
+                          "description": "合同金额（元），数值型"
+                        },
+                        "htyxqq": {
+                          "type": "string",
+                          "title": "合同有效期起",
+                          "description": "合同有效期起，格式 yyyy-MM-dd"
+                        },
+                        "htyxqz": {
+                          "type": "string",
+                          "title": "合同有效期止",
+                          "description": "合同有效期止，格式 yyyy-MM-dd"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "required": [
+          "reqId",
+          "code",
+          "success",
+          "message"
+        ]
+      },
+      "itemSchema": {},
+      "description": "",
+      "mediaType": "",
+      "headers": []
+    }
+  ],
+  "responseExamples": [
+    {
+      "name": "成功示例",
+      "responseId": 169469498,
+      "data": "{\n    \"reqId\": \"9e241d282daa46cd98e801fd78250b84\",\n    \"code\": \"2000\",\n    \"success\": true,\n    \"message\": \"成功\",\n    \"data\": {\n        \"businessStatusName\": \"已成功\",\n        \"code\": \"2000\",\n        \"serviceCode\": \"kqy-sssxbg\",\n        \"businessStatus\": 3,\n        \"serviceName\": \"跨区域涉税事项报告\",\n        \"message\": \"跨区域涉税事项报告查询成功\",\n        \"result\": {\n            \"kqysssxList\": [\n                {\n                    \"htxdfmc\": \"E-03A（个人）\",\n                    \"lxrsjhm\": \"********\",\n                    \"kqysssxlxr\": \"******\",\n                    \"kqyxzqh\": \"朝阳区\",\n                    \"htbh\": \"\",\n                    \"htyxqz\": \"2026-12-31\",\n                    \"kqysssxzt\": \"已报验未反馈\",\n                    \"htxdfnsrsbh\": \"无\",\n                    \"jyfs\": \"建筑安装\",\n                    \"kqyjydz\": \"***\",\n                    \"kqyjyjdxz\": \"朝阳区亚运村街道\",\n                    \"htmc\": \"*****\",\n                    \"kqysssxglbh\": \"京**\",\n                    \"htje\": 5000,\n                    \"htyxqq\": \"2025-10-01\"\n                }\n            ]\n        },\n        \"aggOrgId\": 5459878413402688,\n        \"taskId\": 691706835347712\n    }\n}",
+      "id": 17557609
+    }
+  ],
+  "codeSamples": [],
+  "projectId": 2393904,
+  "moduleId": 306844,
+  "folderId": 99636957,
+  "ordering": 48,
+  "responsibleId": 0,
+  "commonResponseStatus": {},
+  "advancedSettings": {
+    "disabledSystemHeaders": {},
+    "isDefaultUrlEncoding": 1
+  },
+  "customApiFields": {},
+  "oasExtensions": "",
+  "mockScript": {},
+  "createdAt": "2026-11-12T05:45:46.000Z",
+  "updatedAt": "2026-11-12T13:28:00.000Z",
+  "creatorId": 1442097,
+  "editorId": 1442097,
+  "creatorUserId": 1442097,
+  "editorUserId": 1442097,
+  "responseChildren": [],
+  "visibility": "SHARED",
+  "securityScheme": {},
+  "callbacks": ""
+}

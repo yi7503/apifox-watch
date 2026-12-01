@@ -19,8 +19,92 @@
     "parameters": [],
     "jsonSchema": {
       "title": "税局取数入参",
-      "$ref": "#/definitions/36756793"
+      "type": "object",
+      "properties": {
+        "aggOrgId": {
+          "type": "string",
+          "title": "企业id "
+        },
+        "year": {
+          "type": "integer",
+          "title": "年",
+          "description": "yyyy格式"
+        },
+        "period": {
+          "type": "integer",
+          "title": "申报月份",
+          "description": "10月份申报增值税2021-09-01到2021-09-30，period传10"
+        },
+        "yzpzzlDm": {
+          "type": "string",
+          "title": "应征凭证种类代码",
+          "description": "参考申报附录"
+        },
+        "ssqQ": {
+          "type": "string",
+          "title": "所属期起",
+          "description": "格式yyyy-MM-dd"
+        },
+        "ssqZ": {
+          "type": "string",
+          "title": "所属期止",
+          "description": "格式yyyy-MM-dd"
+        },
+        "zspmDm": {
+          "type": "string",
+          "title": "征收品目代码",
+          "description": "文化事业建设费时必传字段，用来区分文化业还是娱乐业，302170100娱乐业文化事业建设费、302170200广告业文化事业建设费。（税报）"
+        },
+        "accountId": {
+          "type": "string",
+          "description": "账号ID（多账号场景使用）",
+          "title": "账号ID"
+        },
+        "tdztswjgmc": {
+          "type": "string",
+          "title": "特定主体税务机关名称"
+        },
+        "kqyswjgmc": {
+          "type": "string",
+          "title": "跨区域税局机关名称"
+        },
+        "bsswjg": {
+          "type": "string",
+          "title": "跨区域上传省市区(上传格式 省|市|区 如“湖南省|湘潭市|岳塘区”",
+          "description": "跨区域上传省市区(上传格式 省|市|区 如“湖南省|湘潭市|岳塘区”"
+        },
+        "zsxmDm": {
+          "type": "string",
+          "description": "工会经费=39900/水利建设专项收入=30221 合并申报则可以为空。",
+          "title": "征收项目代码"
+        }
+      },
+      "x-apifox-refs": {},
+      "x-apifox-orders": [
+        "aggOrgId",
+        "accountId",
+        "year",
+        "period",
+        "yzpzzlDm",
+        "ssqQ",
+        "ssqZ",
+        "zspmDm",
+        "tdztswjgmc",
+        "kqyswjgmc",
+        "bsswjg",
+        "zsxmDm"
+      ],
+      "required": [
+        "aggOrgId",
+        "year",
+        "period",
+        "yzpzzlDm",
+        "ssqQ",
+        "ssqZ"
+      ]
     },
+    "required": false,
+    "mediaType": "",
     "examples": [
       {
         "value": "{\r\n    \"aggOrgId\":452681066557440,\r\n    \"year\":2023,\r\n    \"period\":3,\r\n    \"yzpzzlDm\": \"BDA0610606\",\r\n    \"ssqQ\": \"2023-02-01\",\r\n    \"ssqZ\": \"2023-02-28\"\r\n}",
@@ -169,17 +253,15 @@
     "isDefaultUrlEncoding": 1
   },
   "customApiFields": {},
-  "oasExtensions": null,
+  "oasExtensions": "",
   "mockScript": {},
   "createdAt": "2025-02-24T04:02:07.000Z",
-  "updatedAt": "2025-02-28T06:46:55.000Z",
+  "updatedAt": "2026-11-27T01:55:08.000Z",
   "creatorId": 1910680,
   "editorId": 1442097,
   "creatorUserId": 1910680,
   "editorUserId": 1442097,
-  "responseChildren": [
-    "BLANK.619208711"
-  ],
+  "responseChildren": [],
   "visibility": "INHERITED",
   "securityScheme": {},
   "callbacks": ""

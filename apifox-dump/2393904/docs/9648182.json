@@ -1,0 +1,17 @@
+{
+  "id": 9648182,
+  "name": "2026年10月发版内容",
+  "sidebarTitle": "",
+  "content": "2026年10月发布内容\n发布日期：2026-10-30\n发布版本：V2.2026.10\n\n# 代扣代缴新增功能\n1.综合所得-正常工资薪金，异步算税，新增人员报送功能。\n<img src=\"https://api.apifox.com/api/v1/projects/2393904/resources/704046/image-preview\" alt=\"\" width=\"450\">\n\n在异步算税反馈，新增失败人员列表，报送失败的人员会返回失败原因\n<img src=\"https://api.apifox.com/api/v1/projects/2393904/resources/704045/image-preview\" alt=\"\" width=\"450\">\n\n注意：该需求未全部放开，若有需要请联系技术支持\n\n2.申报数据报送，新增人员报送功能\n<img src=\"https://api.apifox.com/api/v1/projects/2393904/resources/704047/image-preview\" alt=\"图\" width=\"450\">\n\n申报数据报送反馈，新增失败人员列表，返回报送失败的人员信息\n<img src=\"https://api.apifox.com/api/v1/projects/2393904/resources/704049/image-preview\" alt=\"图片说明\" width=\"450\">\n注意：该需求未全部放开，若有需要请联系技术支持\n\n3.增加新接口，人员专项附加扣除信息查询/人员专项附加扣除信息查询反馈\n注意：该接口未对外放出，若有需求请联系技术支持\n\n4.针对算税保存数据，使用算税数据直接申报的模式，增加上传附表接口、删除附表接口\n注意：该需求未全部放开，若有需要请联系技术支持\n\n5.非居民所得，算税失败原因，返回到人员明细身上优化\n<img src=\"https://api.apifox.com/api/v1/projects/2393904/resources/704053/image-preview\" alt=\"图片说明\" width=\"450\">\n\n\n\n# 代扣代缴优化功能\n1.非居民，解除劳动合同一次性补偿金，增加免税是收入不能超过 3 倍社平工资；\n\n2.申报数据报送接口，非居民-解除劳动合同一次性补偿金，增加加字段：sfzdscmsfb是否自动生成免税附表\n- 传入\"是\" 表示自动生成免税附表；传入否则不自动生成免税附表\n- 默认否\n\n3.欠费查询反馈接口，若不传入所属期，则可以查询到所有的欠费数据；若传入所属期，则只查询对应属期的欠费数据\n<img src=\"https://api.apifox.com/api/v1/projects/2393904/resources/704050/image-preview\" alt=\"图片说明\" width=\"450\">\n\n4.异步算税增加年金上限、公积金上限的校验，年金、公积金入参不允许超过当地的上限\n\n5.反算收入额，增加住房公积金调整数据并优化反算逻辑\n\n6.针对使用算税保存数据进行申报的模式，税落库数据要落库到税号-登记序号-部门编号维度进行优化\n\n7.企业申报明细查询优化，返回增加字段\n<img src=\"https://api.apifox.com/api/v1/projects/2393904/resources/704052/image-preview\" alt=\"企业申报明细查询反馈\" width=\"500\">\n\n\n# 个税测试环境\n\n1.测试环境新增消息查询、消息查询反馈接口\n可设置申诉的人员信息进行查询\n<img src=\"https://api.apifox.com/api/v1/projects/2393904/resources/704043/image-preview\" alt=\"图片说明\" width=\"450\">\n\n2.针对使用算税保存数据进行申报的模式，支持作废，更正后再申报功能\n\n\n# 生产经营优化功能\n1.申报记录截图、缴款记录截图优化\n\n2.符合减半征收条件的个体工商户，接口将自动计算减免税额并完成税款计算；申报时，系统将自动生成减半征收相关附表并随申报数据一并提交。\n若接口入参已传入减免税额，税款计算和申报将以传入数据为准，接口不再自动计算或调整减免税额。\n\n3.生产经营算税、申报，新增字段  tzzjcfy（投资者减除费用）\n如需使用投资者减除费用，可通过该字段传入具体金额；传入金额不得超过系统规定的可减除上限。\n\n\n\n",
+  "folderId": 51136010,
+  "projectId": 2393904,
+  "moduleId": 306844,
+  "createdAt": "2026-11-05T11:23:36.000Z",
+  "updatedAt": "2026-11-06T10:08:41.000Z",
+  "creatorId": 3222025,
+  "editorId": 3222025,
+  "type": "",
+  "tags": [],
+  "visibility": "INHERITED",
+  "filePath": null
+}

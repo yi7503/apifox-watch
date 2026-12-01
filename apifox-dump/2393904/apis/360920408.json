@@ -126,7 +126,8 @@
         },
         "dwbh": {
           "type": "string",
-          "title": "单位编号"
+          "title": "单位编号",
+          "deprecated": true
         }
       },
       "allOf": [
@@ -279,17 +280,31 @@
               "accountId": {
                 "type": "string",
                 "title": "账号ID",
-                "description": "账号信息上传之后会生成账号ID，各服务商保存好，接下来个税接口服务需要传入accountId"
+                "description": "账号信息上传之后会生成账号ID，各服务商保存好，接下来社保接口服务需要传入accountId"
               },
               "checkFlag": {
                 "type": "string",
                 "title": "密码校验状态",
                 "description": "true代表账号信息正确，false则是错误"
+              },
+              "sbyy": {
+                "type": "string",
+                "title": "失败原因"
+              },
+              "zgswjglb": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "title": "主管税务机关列表",
+                "description": "登记序号下多个主管税务机关"
               }
             },
             "x-apifox-orders": [
               "accountId",
-              "checkFlag"
+              "checkFlag",
+              "sbyy",
+              "zgswjglb"
             ],
             "description": "数据",
             "required": [
@@ -327,11 +342,11 @@
   "oasExtensions": "",
   "mockScript": {},
   "createdAt": "2025-10-14T08:49:21.000Z",
-  "updatedAt": "2025-12-13T02:18:48.000Z",
+  "updatedAt": "2026-11-10T06:03:39.000Z",
   "creatorId": 1442097,
-  "editorId": 3222025,
+  "editorId": 493303,
   "creatorUserId": 1442097,
-  "editorUserId": 3222025,
+  "editorUserId": 493303,
   "responseChildren": [],
   "visibility": "INHERITED",
   "securityScheme": {},
