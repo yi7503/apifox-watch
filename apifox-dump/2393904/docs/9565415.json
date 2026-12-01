@@ -1,0 +1,17 @@
+{
+  "id": 9565415,
+  "name": "MY（马来西亚）发票查验参数",
+  "sidebarTitle": "",
+  "content": "# MY（马来西亚）发票查验参数\n## 入参\n```json\n{\n    \"fileId\": \"文件ID\" // 文件唯一ID\n}\n```\n**注意： 文件ID获取方式参考**[文件预上传-SDK上传](doc-8334504) 或 [文件预上传-HTTP文件上传](doc-9485248)\n## 出参\n```json\n{\n    \"invoiceType\": \"Invoice\", // 发票类型\n    \"typeVersion\": \"1.1\", // 版本\n    \"invoiceNo\": \"128330\", // 发票流水号\n    \"invoiceUUID\": \"GSBNJB7Q9PJRGQMRPPBFR72M10\", // 发票唯一ID\n    \"invoiceStatus\": \"查验状态\", // 枚举内容如下\n            a. Valid：验证通过，合法有效电子发票\n            b. Invalid：校验失败，无效发票\n            c. Cancelled：已作废（开票方取消发票）\n            d. Rejected：已拒收（购买方 72 小时内拒收）\n            e. Submitted：已提交，待系统校验\n            f. New\t：新提交，同 Submitted，待校验\n            g. ValidToCancelled：作废申请中；\n            h. ValidToRejected：拒收申请中\n            i. InProgress：\t处理中\n            j. Mixed：\t混合状态（单据内分项状态不一致）\n            k. Undefined：\t未定义 / 状态未知\n    \"supplierName\": \"LEE HISHAMMUDDIN ALLEN & GLEDHILL\", // 卖方（销售方）名称\n    \"supplierTIN\": \"D4824480050\", // 卖方（销售方）TIN（税号）\n    \"buyerName\": \"Yonny Brand Management (MY) Sdn Bhd\", // 买方（购买方）名称\n    \"buyerTIN\": \"C60449890100\", // 买方（购买方）TIN（税号）\n    \"currencyCode\": \"MYR\", // 币种代码，参考 ISO 3316-1 标准下币种代码\n    \"totalAmount\": \"0.0\", // 净总金额（扣减折扣前 / 分项净额合计）\n    \"totalDiscount\": \"0.0\", // 总折扣金额\n    \"totalExcludingTax\": \"0.0\", // 不含税总金额\n    \"totalPayableAmount\": \"92274.51\", // 应付总金额（含税最终应付款）\n    \"issuanceDateTime\": \"2026-09-11T08:13:37Z\", // 发票开具日期时间（含时区）\n    \"validationDateTime\": \"2026-09-11T08:13:49Z\", // 发票验证日期时间（含时区）\n    \"submissionDateTime\": \"2026-09-11T08:13:49Z\" // 发票提交接收日期时间（含时区）\n}\n```",
+  "folderId": 97814497,
+  "projectId": 2393904,
+  "moduleId": 306844,
+  "createdAt": "2026-10-19T09:23:03.000Z",
+  "updatedAt": "2026-11-04T07:09:28.000Z",
+  "creatorId": 3099717,
+  "editorId": 3099717,
+  "type": "",
+  "tags": [],
+  "visibility": "INHERITED",
+  "filePath": null
+}

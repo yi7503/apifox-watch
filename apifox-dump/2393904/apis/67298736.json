@@ -459,6 +459,19 @@
           "x-apifox-orders": [],
           "title": "新版增值税2026",
           "description": "JSON格式，报文结构参考申报附录中的报文结构相应报文"
+        },
+        "zspmDms": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "title": "房产税征收品目",
+          "description": "01100700-从价计征 / 101100800-从租计征；允许传2个"
+        },
+        "isDirectSave": {
+          "type": "boolean",
+          "title": "是否税局保存",
+          "description": "目前仅支持新版增值税发起任务。\nisDirectDeclare=true，这个参数才有效。\nisDirectDeclare=true，isDirectSave等于Y则是暂存\nisDirectDeclare=true，isDirectSave为空则是申报效。\n等于Y则是暂存，为空则是申报"
         }
       },
       "required": [
@@ -473,6 +486,7 @@
         "accountId",
         "tdztswjgmc",
         "isDirectDeclare",
+        "isDirectSave",
         "usePresetDialog",
         "bsswjg",
         "kqyswjgmc",
@@ -484,6 +498,7 @@
         "zdsysfsh",
         "sfxzyhssm",
         "zsxmDm",
+        "zspmDms",
         "disableDeclareCache",
         "ybData",
         "zzsData",
@@ -645,8 +660,12 @@
                 "description": "是否上传后直接申报标志"
               },
               "checkMessage": {
-                "type": "string",
-                "title": "参数校验失败信息"
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "title": "参数校验失败信息",
+                "description": "备注：部分税种的前置校验（说明任务未到税局被通道侧进行校验）"
               }
             },
             "x-apifox-orders": [
@@ -737,11 +756,11 @@
   "oasExtensions": "",
   "mockScript": {},
   "createdAt": "2023-03-09T09:40:49.000Z",
-  "updatedAt": "2026-10-21T08:59:05.000Z",
+  "updatedAt": "2026-11-30T09:19:10.000Z",
   "creatorId": 798265,
-  "editorId": 1910680,
+  "editorId": 1442097,
   "creatorUserId": 798265,
-  "editorUserId": 1910680,
+  "editorUserId": 1442097,
   "responseChildren": [],
   "visibility": "INHERITED",
   "securityScheme": {},

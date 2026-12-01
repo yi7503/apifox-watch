@@ -253,7 +253,9 @@
                       "01JN3VM8RMBQ0KNB35PJGP68C1",
                       "01JTJADQ7V80Z6N4CYED2X50SZ",
                       "01JYNHGGWDSDA9EZH4X02B26F9",
-                      "01M1E985MWBZA4W35K1D0EMYAK"
+                      "01M1E985MWBZA4W35K1D0EMYAK",
+                      "01M6GQCH3ASHJA9MBWE4WY6256",
+                      "01M6TNM0EGRZ2NVVT7KE4V4SNX"
                     ],
                     "x-apifox-refs": {
                       "01HA4TA6BST2MGBZGWH5JSM9GC": {
@@ -316,8 +318,15 @@
                       "01M1E985MWBZA4W35K1D0EMYAK": {
                         "$ref": "#/definitions/309958290",
                         "x-apifox-overrides": {}
+                      },
+                      "01M6GQCH3ASHJA9MBWE4WY6256": {
+                        "$ref": "#/definitions/326042792"
+                      },
+                      "01M6TNM0EGRZ2NVVT7KE4V4SNX": {
+                        "$ref": "#/definitions/327234111"
                       }
-                    }
+                    },
+                    "required": []
                   },
                   "fp": {
                     "description": "发票节点",
@@ -423,7 +432,12 @@
                     "$ref": "#/definitions/128057392"
                   },
                   "fx": {
-                    "$ref": "#/definitions/309959478"
+                    "$ref": "#/definitions/309959478",
+                    "description": "风险信息节点"
+                  },
+                  "ckts": {
+                    "$ref": "#/definitions/326043690",
+                    "description": "出口退税节点"
                   }
                 },
                 "x-apifox-orders": [
@@ -433,7 +447,8 @@
                   "syhq",
                   "db",
                   "tx",
-                  "fx"
+                  "fx",
+                  "ckts"
                 ],
                 "x-apifox-refs": {},
                 "description": "任务结果内容",
@@ -463,7 +478,7 @@
                     "title": "分组总code",
                     "description": "8000：存在登录失效任务，2000：全部成功，5000：部分失败，4500：无权限"
                   },
-                  "sb、fp、jcxx、syhq、db、tx、fx": {
+                  "sb、fp、jcxx、syhq、db、tx、fx、ckts": {
                     "type": "object",
                     "properties": {
                       "status": {
@@ -491,7 +506,7 @@
                 },
                 "title": "任务状态详情",
                 "x-apifox-orders": [
-                  "sb、fp、jcxx、syhq、db、tx、fx",
+                  "sb、fp、jcxx、syhq、db、tx、fx、ckts",
                   "main",
                   "mainStatusCode"
                 ]
@@ -588,11 +603,11 @@
   "oasExtensions": "",
   "mockScript": {},
   "createdAt": "2024-07-31T07:14:27.000Z",
-  "updatedAt": "2026-09-17T09:51:23.000Z",
+  "updatedAt": "2026-11-03T12:50:56.000Z",
   "creatorId": 1476015,
-  "editorId": 1476015,
+  "editorId": 1910680,
   "creatorUserId": 1476015,
-  "editorUserId": 1476015,
+  "editorUserId": 1910680,
   "responseChildren": [],
   "visibility": "INHERITED",
   "securityScheme": {},

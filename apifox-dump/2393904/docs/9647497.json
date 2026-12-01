@@ -1,0 +1,17 @@
+{
+  "id": 9647497,
+  "name": "2026年10月发布内容",
+  "sidebarTitle": "",
+  "content": ":::highlight orange 💡\n升级优化点：\n1. 新版增值税新增一个接口：本年累计数据查询接口\n2. 新版增值税：农产品5张表单上线\n3. 非税收入支持：大中型水库移民后期扶持基金 、可再生能源发展基金 、国家重大水利工程建设基金收入\n4. 税务信息采集新增：企业经营信息节点数据返回\n5. 企业所得税预缴-《出口收入差异情况表》差异原因栏次优化\n6. 其他\n:::\n## 一、新版增值税本年累计数据查询\n1. 涉及接口：获取本年累计数任务、获取本年累计数任务结果\n2. 接口实现规则：仅能返回新版增值税半年累计数。\n3. 本年累计数返回报文：https://openapi.qixiangyun.com/doc-9572034\n4. 注意获取申报状态（state）这个参数：1=已申报，0=未申报，根求所属期需要业务上判断是已申报还是未申报的，去税局走不同的路径进行数据获取。\n   已申报：则进入税局申报更正作废界面进行所属期匹配进表获取数据\n   未申报：则直接进入当期申报表获取数据，无法进表则失败返回。\n接口文档：\n![image.png](https://api.apifox.com/api/v1/projects/2393904/resources/703880/image-preview)\n税局界面：\n![image.png](https://api.apifox.com/api/v1/projects/2393904/resources/703951/image-preview)\n![image.png](https://api.apifox.com/api/v1/projects/2393904/resources/703953/image-preview)\n\n## 二、新新版增值税：农产品5张表单上线\n1、涉及接口：上传各税种申报表数据，需要对接新版增值税农产品的客户对接此报文。（仅支持报文对接客户，Excel上传客户11月支持）\n2、报文地址：https://openapi.qixiangyun.com/doc-9559252\n![image.png](https://api.apifox.com/api/v1/projects/2393904/resources/703956/image-preview)\n3、另外初始化的时候如果税局带出农产品相关表单也会获取对应这个客户的农产品名称返回。https://openapi.qixiangyun.com/doc-9567604\n![image.png](https://api.apifox.com/api/v1/projects/2393904/resources/703958/image-preview)\n\n## 三、非税收入支持：大中型水库移民后期扶持基金 、可再生能源发展基金 、国家重大水利工程建设基金收入\n1、涉及接口：上传各税种申报表数据、上传各税种申报表EXCEL数据\n2、参数zsxmDm=30229则只要申报大中型水库移民后期扶持基金 、可再生能源发展基金 、国家重大水利工程建设基金收入其中一个征收项目都需要请求此参数\n3、非税收入通用申报报文中zsxmDm、zspmDm新增相关业务码表\n4、支持申报、查询、缴款、完税凭证下载、pdf下载\nhttps://openapi.qixiangyun.com/doc-2220866\n报文：\n![image.png](https://api.apifox.com/api/v1/projects/2393904/resources/703963/image-preview)\n上传接口新增参数：\n![image.png](https://api.apifox.com/api/v1/projects/2393904/resources/703967/image-preview)\n\n## 四、税务信息采集新增：企业经营信息节点数据返回\n1、涉及接口：企业信息查询\n2、新增企业经营信息节点（对应税局界面路径：我要查询-一户式查询-纳税人信息查询-企业经营信息）\n![image.png](https://api.apifox.com/api/v1/projects/2393904/resources/703972/image-preview)\n![image.png](https://api.apifox.com/api/v1/projects/2393904/resources/703980/image-preview)\n\n## 五、企业所得税预缴-《出口收入差异情况表》差异原因栏次优化\n1、涉及接口：查询上传并申报各税种申报表数据任务结果接口中返回弹窗节点，以及企业所得税预缴出口收入差异弹窗文件模版、以及上传报文弹窗节点参数\n2、主要变化：税局出口收入差异收入弹框新增一个原因：因出口金额为含税价造成差异\n\n税局界面：\n![image.png](https://api.apifox.com/api/v1/projects/2393904/resources/703985/image-preview)\n返回结果：\n![image.png](https://api.apifox.com/api/v1/projects/2393904/resources/703984/image-preview)\n上传报文：\n![image.png](https://api.apifox.com/api/v1/projects/2393904/resources/703987/image-preview)\n## 六、其他\n1、申报业务这里接口上去掉每一家企业第一次发起申报或者缴款操作时必须采集税务信息完成才能做业务的校验\n2、上传申报表数据时不允许客户请求isDirectDeclare=false ，客户请求则返回：产品已迭代升级，无法上传申报表数据再本地平台查看，申报请直接上传isDirectDeclare等于true\n3、通用申报初始化：增加征收品目和征收子目下拉选项返回\n![image.png](https://api.apifox.com/api/v1/projects/2393904/resources/704040/image-preview)",
+  "folderId": 36975649,
+  "projectId": 2393904,
+  "moduleId": 306844,
+  "createdAt": "2026-11-05T08:56:24.000Z",
+  "updatedAt": "2026-11-05T10:02:10.000Z",
+  "creatorId": 1476015,
+  "editorId": 1476015,
+  "type": "",
+  "tags": [],
+  "visibility": "INHERITED",
+  "filePath": null
+}

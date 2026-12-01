@@ -39,7 +39,7 @@
     "mediaType": "",
     "examples": [
       {
-        "value": "申报回调通知\r\n{\r\n    \"type\": \"sb\", // 任务类型：sb-申报 jk-缴款 cjsw-采集税务 qc-获取清册 sjqs-初始化 pdf-获取pdf zf-作废 yzm-通知需要上传验证码 readFiData通知上传财报 taxConfirm确税通知 tax-item获取条目 tax-check漏报检查 tax-sb-msg申报信息查询 fund税源采集 fund_gain税源获取 wszm 完税证明\r\n    \"taskId\": \"376724645718400\", // 任务ID\r\n    \"status\": \"STATE_SUCCESS\" // 任务状态：STATE_SUCCESS-成功/STATE_FAILED-失败\r\n}\r\n通知需要上传验证码\r\n{\r\n    \"type\": \"yzm\",\r\n    \"needYzm\": true // 是否上传验证码（type值为yzm时有这个字段）true-需要上传 false-不需要上传\r\n}\r\n确税通知: {\r\n    \"type\": \"taxConfirm\",\r\n    \"aggOrgId\": 403329073780736,\r\n    \"yzpzzlDm\": \"CWBBSB\",\r\n    \"skssqz\": \"2022-05-31\",\r\n    \"skssqq\": \"2022-05-01\"\r\n}",
+        "value": "申报回调通知\r\n{\r\n    \"type\": \"sb\", // 任务类型：sb-申报 taxStart-申报任务开始 jk-缴款 cjsw-采集税务 qc-获取清册 sjqs-初始化 pdf-获取pdf tax_zf-作废 yzm-通知需要上传验证码 readFiData通知上传财报 taxConfirm确税通知 tax-item获取条目 tax-check漏报检查 tax-sb-msg申报信息查询 fund税源采集 fund_gain税源获取 wszm 完税证明\r\n    \"taskId\": \"376724645718400\", // 任务ID\r\n    \"status\": \"STATE_SUCCESS\" // 任务状态：STATE_SUCCESS-成功/STATE_FAILED-失败\r\n}\r\n通知需要上传验证码\r\n{\r\n    \"type\": \"yzm\",\r\n    \"needYzm\": true // 是否上传验证码（type值为yzm时有这个字段）true-需要上传 false-不需要上传\r\n}\r\n确税通知: {\r\n    \"type\": \"taxConfirm\",\r\n    \"aggOrgId\": 403329073780736,\r\n    \"yzpzzlDm\": \"CWBBSB\",\r\n    \"skssqz\": \"2022-05-31\",\r\n    \"skssqq\": \"2022-05-01\"\r\n}",
         "mediaType": "application/json",
         "description": ""
       }
@@ -122,7 +122,7 @@
   "oasExtensions": "",
   "mockScript": {},
   "createdAt": "2024-05-27T02:28:41.000Z",
-  "updatedAt": "2026-05-11T03:57:00.000Z",
+  "updatedAt": "2026-11-09T09:17:39.000Z",
   "creatorId": 2122743,
   "editorId": 1452584,
   "creatorUserId": 2122743,

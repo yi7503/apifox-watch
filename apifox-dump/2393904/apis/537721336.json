@@ -1,0 +1,166 @@
+{
+  "id": 537721336,
+  "name": "开票项目信息采集",
+  "type": "http",
+  "serverId": "",
+  "preProcessors": [],
+  "postProcessors": [],
+  "inheritPreProcessors": {},
+  "inheritPostProcessors": {},
+  "description": "开票项目分类信息及商品信息采集",
+  "operationId": "",
+  "sourceUrl": "",
+  "method": "post",
+  "path": "/v2/invoice/qdfp/kpxmxxCj",
+  "tags": [],
+  "status": "released",
+  "requestBody": {
+    "type": "application/json",
+    "parameters": [],
+    "jsonSchema": {
+      "type": "object",
+      "properties": {
+        "nsrsbh": {
+          "type": "string",
+          "title": "税号"
+        },
+        "data": {
+          "type": "object",
+          "properties": {},
+          "x-apifox-orders": [],
+          "title": ""
+        }
+      },
+      "required": [
+        "nsrsbh",
+        "data"
+      ],
+      "x-apifox-orders": [
+        "nsrsbh",
+        "data",
+        "01HMB8QD0TNJ0EVS0FJ9GTTZY8"
+      ],
+      "x-apifox-refs": {
+        "01HMB8QD0TNJ0EVS0FJ9GTTZY8": {
+          "$ref": "#/definitions/79273658"
+        }
+      }
+    },
+    "required": false,
+    "mediaType": "",
+    "examples": [
+      {
+        "value": "{\r\n    \"nsrsbh\": \"************PDDL2G\",\r\n    \"data\": {}\r\n}",
+        "mediaType": "application/json",
+        "description": ""
+      }
+    ],
+    "oasExtensions": ""
+  },
+  "parameters": {
+    "query": [],
+    "path": [],
+    "cookie": [],
+    "header": []
+  },
+  "commonParameters": {
+    "query": [],
+    "body": [],
+    "cookie": [],
+    "header": [
+      {
+        "name": "Content-Type"
+      },
+      {
+        "name": "access_token"
+      },
+      {
+        "name": "req_date"
+      },
+      {
+        "name": "req_sign"
+      }
+    ]
+  },
+  "auth": {},
+  "responses": [
+    {
+      "id": 42947657,
+      "name": "成功",
+      "code": 200,
+      "contentType": "json",
+      "jsonSchema": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "jsonUrl": {
+                "type": "string",
+                "title": "数据文件",
+                "description": "数据json文件地址，有效期7天；\n文件内容格式\n{\n  \"spflData\": [], // 商品分类内容数组，参考查询商品分类接口返回结果\n  \"spmxData\": [] // 商品信息内容数组，参考查询商品接口返回结果\n}"
+              }
+            },
+            "x-apifox-orders": [
+              "jsonUrl"
+            ],
+            "required": [
+              "jsonUrl"
+            ]
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "x-apifox-orders": [
+          "data",
+          "01HRHAFKNAFJJ68R4RKX6R3XEQ"
+        ],
+        "x-apifox-refs": {
+          "01HRHAFKNAFJJ68R4RKX6R3XEQ": {
+            "$ref": "#/definitions/85577914"
+          }
+        }
+      },
+      "itemSchema": {},
+      "description": "",
+      "mediaType": "",
+      "headers": []
+    }
+  ],
+  "responseExamples": [
+    {
+      "name": "示例 1",
+      "responseId": 42947657,
+      "data": "{\r\n    \"code\": \"2000\",\r\n    \"data\": {\r\n        \"jsonUrl\": \"https://qyx-oss-release.oss-cn-beijing-internal.aliyuncs.com/inv-ssue/kp-xmxx-cj/d8ba7187-92dc-4396-8633-401698caf848.json?Expires=1795511198&OSSAccessKeyId=<ALIBABA_ACCESS_KEY_ID>&Signature=v3DuaDXSHJyVfwEm%2B4yKYMK66yY%3D\"\r\n    },\r\n    \"success\": true,\r\n    \"message\": null,\r\n    \"timestamp\": \"2026-11-17 17:06:39\",\r\n    \"reqId\": \"18a5576b1692bf0d6834b7e119e95147\"\r\n}",
+      "id": "01a1e8c2-94d4-705f-8926-d0c2a4e831f9"
+    }
+  ],
+  "codeSamples": [],
+  "projectId": 2393904,
+  "moduleId": 306844,
+  "folderId": 23430606,
+  "ordering": 60,
+  "responsibleId": 0,
+  "commonResponseStatus": {},
+  "advancedSettings": {
+    "disabledSystemHeaders": {},
+    "isDefaultUrlEncoding": 1
+  },
+  "customApiFields": {},
+  "oasExtensions": "",
+  "mockScript": {},
+  "createdAt": "2026-11-17T07:53:18.000Z",
+  "updatedAt": "2026-11-18T03:58:51.000Z",
+  "creatorId": 3099717,
+  "editorId": 3600994,
+  "creatorUserId": 3099717,
+  "editorUserId": 3600994,
+  "responseChildren": [],
+  "visibility": "SHARED",
+  "securityScheme": {},
+  "callbacks": ""
+}

@@ -37,9 +37,14 @@
           "type": "string",
           "title": "失败原因",
           "description": "失败原因"
+        },
+        "nsrsbh": {
+          "type": "string",
+          "title": "纳税人识别号"
         }
       },
       "x-apifox-orders": [
+        "nsrsbh",
         "taskId",
         "status",
         "errorMsg"
@@ -47,14 +52,15 @@
       "required": [
         "taskId",
         "status",
-        "errorMsg"
+        "errorMsg",
+        "nsrsbh"
       ]
     },
     "required": false,
     "mediaType": "",
     "examples": [
       {
-        "value": "{\r\n    \"taskId\": \"12345abcde\",\r\n    \"status\": 3,\r\n    \"errorMsg\": \"成功\"\r\n}",
+        "value": "{\r\n    \"nsrsbh\": \"91**************\",\r\n    \"taskId\": \"12345abcde\",\r\n    \"status\": 3,\r\n    \"errorMsg\": \"成功\"\r\n}",
         "mediaType": "application/json",
         "description": ""
       }
@@ -143,11 +149,11 @@
   "oasExtensions": "",
   "mockScript": {},
   "createdAt": "2026-10-15T03:17:16.000Z",
-  "updatedAt": "2026-10-20T09:13:00.000Z",
+  "updatedAt": "2026-11-18T06:30:13.000Z",
   "creatorId": 3600994,
-  "editorId": 1564651,
+  "editorId": 3099717,
   "creatorUserId": 3600994,
-  "editorUserId": 1564651,
+  "editorUserId": 3099717,
   "responseChildren": [],
   "visibility": "SHARED",
   "securityScheme": {},

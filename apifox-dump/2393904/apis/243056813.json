@@ -142,7 +142,13 @@
                   "11：歇业",
                   "12：责令关闭",
                   "13：已取缔非法社会组织",
-                  "14：涉嫌非法社会组织"
+                  "14：涉嫌非法社会组织",
+                  "15：待注销",
+                  "16：生产中",
+                  "17：解散",
+                  "18：废止",
+                  "19：核准设立",
+                  "20：另册管理"
                 ],
                 "x-apifox-enum": [
                   {
@@ -213,6 +219,36 @@
                   {
                     "name": "",
                     "value": "14：涉嫌非法社会组织",
+                    "description": ""
+                  },
+                  {
+                    "value": "15：待注销",
+                    "name": "",
+                    "description": ""
+                  },
+                  {
+                    "value": "16：生产中",
+                    "name": "",
+                    "description": ""
+                  },
+                  {
+                    "value": "17：解散",
+                    "name": "",
+                    "description": ""
+                  },
+                  {
+                    "value": "18：废止",
+                    "name": "",
+                    "description": ""
+                  },
+                  {
+                    "value": "19：核准设立",
+                    "name": "",
+                    "description": ""
+                  },
+                  {
+                    "value": "20：另册管理",
+                    "name": "",
                     "description": ""
                   }
                 ]
@@ -415,7 +451,10 @@
               "businessStartTime": {
                 "type": "string",
                 "title": "营业期限自",
-                "description": "例：2024-04-19"
+                "description": " 为空时表示为无营业期限，多为个体户",
+                "examples": [
+                  "2024-04-19"
+                ]
               },
               "businessAddress": {
                 "type": "string",
@@ -426,9 +465,15 @@
                 "title": "经营范围"
               },
               "businessEndTime": {
-                "type": "string",
+                "type": [
+                  "string",
+                  "null"
+                ],
                 "title": "营业期限至",
-                "description": "例：2024-04-19"
+                "description": "为空时表示为无营业期限，多为个体户",
+                "examples": [
+                  "2024-04-19"
+                ]
               },
               "organizationCode": {
                 "type": "string",
@@ -634,7 +679,7 @@
   "oasExtensions": "",
   "mockScript": {},
   "createdAt": "2024-12-11T01:41:34.000Z",
-  "updatedAt": "2026-09-08T01:36:55.000Z",
+  "updatedAt": "2026-11-07T08:30:13.000Z",
   "creatorId": 2400309,
   "editorId": 1564651,
   "creatorUserId": 2400309,

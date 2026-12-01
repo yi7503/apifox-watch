@@ -87,14 +87,20 @@
           "x-apifox-orders": [],
           "title": "业务返回结果",
           "description": "JSON格式，具体内容请参考每个业务接口的回应消息说明"
+        },
+        "nsrsbh": {
+          "type": "string",
+          "title": "纳税人识别号"
         }
       },
       "required": [
         "returnCode",
         "returnMsg",
-        "request"
+        "request",
+        "nsrsbh"
       ],
       "x-apifox-orders": [
+        "nsrsbh",
         "returnCode",
         "returnMsg",
         "returnBody",
@@ -106,7 +112,7 @@
     "mediaType": "",
     "examples": [
       {
-        "value": "\r\n##发票开具回调示例\r\n{\r\n    \"request\": {\r\n        \"requestTime\": 1709631963068,\r\n        \"bizType\": \"invoice\",\r\n        \"nsrsbh\": \"************UE434Y\",\r\n        \"requestId\": \"****************16738490\",\r\n        \"action\": \"fpkj_zzs\"\r\n    },\r\n    \"returnCode\": \"0\",\r\n    \"returnMsg\": \"Success\",\r\n    \"returnBody\": {\r\n        \"xsfNsrmc\": \"**************（个体工商户）\",\r\n        \"kplx\": \"0\",\r\n        \"fplxdm\": \"030\",\r\n        \"gmfNsrsbh\": \"************JL4X8H\",\r\n        \"kplsh\": \"****************16738490\",\r\n        \"kprq\": \"2024-03-05 17:46:01\",\r\n        \"jshj\": 1.00,\r\n        \"gmfNsrmc\": \"********有限责任公司\",\r\n        \"xsfNsrsbh\": \"************UE434Y\",\r\n        \"fphm\": \"************17968847\"\r\n    }\r\n}\r\n##版式文件回调示例\r\n{\r\n\t\"request\": {\r\n\t\t\"requestTime\": 1721962333596,\r\n\t\t\"bizType\": \"query\",\r\n\t\t\"nsrsbh\": \"91310118****7LQY4Y\",\r\n\t\t\"requestId\": \"202407261052137627974719\",\r\n\t\t\"action\": \"bswjxzBatch\"\r\n\t},\r\n\t\"returnCode\": \"0\",\r\n\t\"returnMsg\": \"Success\",\r\n\t\"execStatus\": 2,\r\n\t\"returnBody\": [{\r\n\t\t\"kprq\": \"2024-03-20 10:12:51\",\r\n\t\t\"base64\": \"base64字符串\",\r\n\t\t\"wjgs\": \"PDF\",\r\n\t\t\"url\": \"oss url地址\",\r\n\t\t\"fphm\": \"2492200********75124\"\r\n\t}]\r\n}\r\n\r\n",
+        "value": "\r\n##发票开具回调示例\r\n{\r\n    \"request\": {\r\n        \"requestTime\": 1709631963068,\r\n        \"bizType\": \"invoice\",\r\n        \"nsrsbh\": \"************UE434Y\",\r\n        \"requestId\": \"****************16738490\",\r\n        \"action\": \"fpkj_zzs\"\r\n    },\r\n    \"nsrsbh\": \"************UE434Y\",\r\n    \"returnCode\": \"0\",\r\n    \"returnMsg\": \"Success\",\r\n    \"returnBody\": {\r\n        \"xsfNsrmc\": \"**************（个体工商户）\",\r\n        \"kplx\": \"0\",\r\n        \"fplxdm\": \"030\",\r\n        \"gmfNsrsbh\": \"************JL4X8H\",\r\n        \"kplsh\": \"****************16738490\",\r\n        \"kprq\": \"2024-03-05 17:46:01\",\r\n        \"jshj\": 1.00,\r\n        \"gmfNsrmc\": \"********有限责任公司\",\r\n        \"xsfNsrsbh\": \"************UE434Y\",\r\n        \"fphm\": \"************17968847\"\r\n    }\r\n}\r\n##版式文件回调示例\r\n{\r\n    \"request\": {\r\n        \"requestTime\": 1721962333596,\r\n        \"bizType\": \"query\",\r\n        \"nsrsbh\": \"91310118****7LQY4Y\",\r\n        \"requestId\": \"202407261052137627974719\",\r\n        \"action\": \"bswjxzBatch\"\r\n    },\r\n    \"nsrsbh\": \"************UE434Y\",\r\n    \"returnCode\": \"0\",\r\n    \"returnMsg\": \"Success\",\r\n    \"execStatus\": 2,\r\n    \"returnBody\": [\r\n        {\r\n            \"kprq\": \"2024-03-20 10:12:51\",\r\n            \"base64\": \"base64字符串\",\r\n            \"wjgs\": \"PDF\",\r\n            \"url\": \"oss url地址\",\r\n            \"fphm\": \"2492200********75124\"\r\n        }\r\n    ]\r\n}",
         "mediaType": "application/json",
         "description": ""
       }
@@ -203,11 +209,11 @@
   "oasExtensions": "",
   "mockScript": {},
   "createdAt": "2024-07-17T08:32:18.000Z",
-  "updatedAt": "2026-10-25T13:03:12.000Z",
+  "updatedAt": "2026-11-18T06:34:15.000Z",
   "creatorId": 1875505,
-  "editorId": 2683110,
+  "editorId": 3099717,
   "creatorUserId": 1875505,
-  "editorUserId": 2683110,
+  "editorUserId": 3099717,
   "responseChildren": [],
   "visibility": "INHERITED",
   "securityScheme": {},

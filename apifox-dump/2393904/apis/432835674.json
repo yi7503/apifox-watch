@@ -7,7 +7,7 @@
   "postProcessors": [],
   "inheritPreProcessors": {},
   "inheritPostProcessors": {},
-  "description": "## 接口描述\n发起税局申报状态汇总查询任务\n\n## 错误码\n\n| **错误代码** | **错误信息**  | **解决方案**|\n| --- | --- |---|\n| PARAMETER_ERROR | 企业不存在 |\n|PARAMETER_ERROR|企业Id(aggOrgId)不能为空！|\n| INTERFACE_ERROR | 接口异常,请联系管理员!|",
+  "description": "## 接口描述\n发起税局申报状态汇总查询任务\n1、查询年月和所属期起止必须有一个请求有值，也可以都请求。\n2、申报查询、缴款信息查询、财务报表信息查询这三个节点查询年月和所属期起止都请求是可以组合申报日期、所属期起止查询，也可单独查询\n3、未申报查询、欠税信息查询不进行任何的过滤筛选，默认以税局带出来的记录为主\n4、我的代办-本期应申报税局只能查到当期的数据，请求所属期情况默认把当期记录返回，请求按月查询，年月不是当月则这个节点默认返回空\n\n## 错误码\n\n| **错误代码** | **错误信息**  | **解决方案**|\n| --- | --- |---|\n| PARAMETER_ERROR | 企业不存在 |\n|PARAMETER_ERROR|企业Id(aggOrgId)不能为空！|\n| INTERFACE_ERROR | 接口异常,请联系管理员!|",
   "operationId": "",
   "sourceUrl": "",
   "method": "post",
@@ -42,12 +42,12 @@
             "type": "string"
           },
           "title": "查询类别",
-          "description": "sfzrd（税费种认定节点）\nbqysb（本期应申报）\nsbcx（申报查询）\njkxxcx（缴款信息查询）\nwsbxxcx（未申报信息查询）\nqsxxcx（欠税信息查询）\ncwbbxxcx（财务报表信息查询）\nzdsyxxcx（重点税源采集查询）\nfssrtysbzgbmhd（非税收入通用申报（主管部门核定)查询）"
+          "description": "sfzrd（税费种认定节点）\nbqysb（本期应申报--只能返回当月数据记录）\nsbcx（申报查询）\njkxxcx（缴款信息查询）\nwsbxxcx（未申报信息查询）\nqsxxcx（欠税信息查询）\ncwbbxxcx（财务报表信息查询）\nzdsyxxcx（重点税源采集查询）\nfssrtysbzgbmhd（非税收入通用申报（主管部门核定)查询）"
         },
         "cxny": {
           "type": "string",
           "title": "查询年月",
-          "description": "年月--202603，只能单月查询，不支持跨月查询。仅支持查询本年及上一年的数据\n查询月份和所属期起止必须有一个请求有值。"
+          "description": "年月--202603，指的是申报月份，只能单月查询，不支持跨月查询。仅支持查询本年及上一年的数据\n查询月份和所属期起止必须有一个请求有值。"
         },
         "ssqq": {
           "type": "string",
@@ -258,11 +258,11 @@
   "oasExtensions": "",
   "mockScript": {},
   "createdAt": "2026-03-24T09:47:00.000Z",
-  "updatedAt": "2026-10-16T02:10:45.000Z",
+  "updatedAt": "2026-11-09T09:47:06.000Z",
   "creatorId": 1452584,
-  "editorId": 1452584,
+  "editorId": 1476015,
   "creatorUserId": 1452584,
-  "editorUserId": 1452584,
+  "editorUserId": 1476015,
   "responseChildren": [],
   "visibility": "INHERITED",
   "securityScheme": {},

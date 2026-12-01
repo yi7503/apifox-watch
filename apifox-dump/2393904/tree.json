@@ -932,7 +932,7 @@
               "status": "released",
               "responsibleId": 0,
               "customApiFields": {},
-              "editorId": 2400309
+              "editorId": 2795319
             }
           },
           {
@@ -1235,7 +1235,7 @@
                   "status": "released",
                   "responsibleId": 0,
                   "customApiFields": {},
-                  "editorId": 2400309
+                  "editorId": 2795319
                 }
               },
               {
@@ -1745,7 +1745,7 @@
   {
     "key": "apiDetailFolder.94972660",
     "type": "apiDetailFolder",
-    "name": "办税助手",
+    "name": "办税客户端助手",
     "moduleId": 306844,
     "children": [
       {
@@ -1787,31 +1787,31 @@
     ],
     "folder": {
       "id": 94972660,
-      "name": "办税助手",
+      "name": "办税客户端助手",
       "moduleId": 306844,
       "docId": 0,
       "parentId": 0,
       "projectBranchId": 0,
       "shareSettings": {},
-      "editorId": 1564651,
+      "editorId": 2795319,
       "type": "http"
     }
   },
   {
     "key": "apiDetailFolder.17492639",
     "type": "apiDetailFolder",
-    "name": "办税小号业务",
+    "name": "办税安全助手",
     "moduleId": 306844,
     "children": [
       {
         "key": "doc.2906513",
         "type": "doc",
-        "name": "办税小号申请和操作全流程指引",
+        "name": "办税安全助手-申请和操作全流程指引",
         "moduleId": 306844,
         "children": [],
         "doc": {
           "id": 2906513,
-          "name": "办税小号申请和操作全流程指引",
+          "name": "办税安全助手-申请和操作全流程指引",
           "moduleId": 306844,
           "folderId": 17492639,
           "tags": [],
@@ -1821,22 +1821,207 @@
       {
         "key": "doc.2857028",
         "type": "doc",
-        "name": "办税小号-常见问题",
+        "name": "办税安全助手-常见问题",
         "moduleId": 306844,
         "children": [],
         "doc": {
           "id": 2857028,
-          "name": "办税小号-常见问题",
+          "name": "办税安全助手-常见问题",
           "moduleId": 306844,
           "folderId": 17492639,
           "tags": [],
           "sidebarTitle": ""
         }
+      },
+      {
+        "key": "apiDetailFolder.36843702",
+        "type": "apiDetailFolder",
+        "name": "《办税安全助手License》订单管理",
+        "moduleId": 306844,
+        "children": [
+          {
+            "key": "apiDetail.94067222",
+            "type": "apiDetail",
+            "name": "《办税安全助手License》订单开通通知回调",
+            "moduleId": 306844,
+            "children": [],
+            "api": {
+              "id": 94067222,
+              "name": "《办税安全助手License》订单开通通知回调",
+              "moduleId": 306844,
+              "type": "http",
+              "method": "post",
+              "path": "/客户提供的订单开通通知地址",
+              "folderId": 36843702,
+              "tags": [],
+              "status": "released",
+              "responsibleId": 0,
+              "customApiFields": {},
+              "editorId": 2795319
+            }
+          },
+          {
+            "key": "apiDetail.92013219",
+            "type": "apiDetail",
+            "name": "申请《办税安全助手License》订单",
+            "moduleId": 306844,
+            "children": [],
+            "api": {
+              "id": 92013219,
+              "name": "申请《办税安全助手License》订单",
+              "moduleId": 306844,
+              "type": "http",
+              "method": "post",
+              "path": "/v2/public/sjhm/createBsxhOrder",
+              "folderId": 36843702,
+              "tags": [],
+              "status": "released",
+              "responsibleId": 0,
+              "customApiFields": {},
+              "editorId": 2795319
+            }
+          },
+          {
+            "key": "apiDetail.92020134",
+            "type": "apiDetail",
+            "name": "查询《办税安全助手License》订单详情",
+            "moduleId": 306844,
+            "children": [],
+            "api": {
+              "id": 92020134,
+              "name": "查询《办税安全助手License》订单详情",
+              "moduleId": 306844,
+              "type": "http",
+              "method": "post",
+              "path": "/v2/public/sjhm/queryBsxhOrder",
+              "folderId": 36843702,
+              "tags": [],
+              "status": "released",
+              "responsibleId": 0,
+              "customApiFields": {},
+              "editorId": 2795319
+            }
+          },
+          {
+            "key": "apiDetail.154344961",
+            "type": "apiDetail",
+            "name": "配置《办税安全助手License》订单开通通知地址",
+            "moduleId": 306844,
+            "children": [],
+            "api": {
+              "id": 154344961,
+              "name": "配置《办税安全助手License》订单开通通知地址",
+              "moduleId": 306844,
+              "type": "http",
+              "method": "post",
+              "path": "/v2/public/sjhm/editBsxhOrderPushUrlConfig",
+              "folderId": 36843702,
+              "tags": [],
+              "status": "released",
+              "responsibleId": 0,
+              "customApiFields": {},
+              "editorId": 2795319
+            }
+          }
+        ],
+        "folder": {
+          "id": 36843702,
+          "name": "《办税安全助手License》订单管理",
+          "moduleId": 306844,
+          "docId": 0,
+          "parentId": 17492639,
+          "projectBranchId": 0,
+          "shareSettings": {},
+          "editorId": 2795319,
+          "type": "http"
+        }
+      },
+      {
+        "key": "apiDetailFolder.36843727",
+        "type": "apiDetailFolder",
+        "name": "《办税安全助手License》短信管理",
+        "moduleId": 306844,
+        "children": [
+          {
+            "key": "apiDetail.91843602",
+            "type": "apiDetail",
+            "name": "《办税安全助手License》短信通知回调",
+            "moduleId": 306844,
+            "children": [],
+            "api": {
+              "id": 91843602,
+              "name": "《办税安全助手License》短信通知回调",
+              "moduleId": 306844,
+              "type": "http",
+              "method": "post",
+              "path": "/客户提供的小号短信通知地址",
+              "folderId": 36843727,
+              "tags": [],
+              "status": "released",
+              "responsibleId": 0,
+              "customApiFields": {},
+              "editorId": 2795319
+            }
+          },
+          {
+            "key": "apiDetail.91844768",
+            "type": "apiDetail",
+            "name": "配置《办税安全助手License》短信通知地址",
+            "moduleId": 306844,
+            "children": [],
+            "api": {
+              "id": 91844768,
+              "name": "配置《办税安全助手License》短信通知地址",
+              "moduleId": 306844,
+              "type": "http",
+              "method": "post",
+              "path": "/v2/public/sjhm/editPushSmsConfig",
+              "folderId": 36843727,
+              "tags": [],
+              "status": "released",
+              "responsibleId": 0,
+              "customApiFields": {},
+              "editorId": 2795319
+            }
+          },
+          {
+            "key": "apiDetail.88262035",
+            "type": "apiDetail",
+            "name": "查询《办税安全助手License》验证码",
+            "moduleId": 306844,
+            "children": [],
+            "api": {
+              "id": 88262035,
+              "name": "查询《办税安全助手License》验证码",
+              "moduleId": 306844,
+              "type": "http",
+              "method": "post",
+              "path": "/v2/public/sjhm/queryNote",
+              "folderId": 36843727,
+              "tags": [],
+              "status": "released",
+              "responsibleId": 0,
+              "customApiFields": {},
+              "editorId": 2795319
+            }
+          }
+        ],
+        "folder": {
+          "id": 36843727,
+          "name": "《办税安全助手License》短信管理",
+          "moduleId": 306844,
+          "docId": 0,
+          "parentId": 17492639,
+          "projectBranchId": 0,
+          "shareSettings": {},
+          "editorId": 2795319,
+          "type": "http"
+        }
       }
     ],
     "folder": {
       "id": 17492639,
-      "name": "办税小号业务",
+      "name": "办税安全助手",
       "moduleId": 306844,
       "docId": 0,
       "parentId": 0,
@@ -2048,7 +2233,7 @@
                       "status": "released",
                       "responsibleId": 0,
                       "customApiFields": {},
-                      "editorId": 1564651
+                      "editorId": 3099717
                     }
                   }
                 ],
@@ -2159,7 +2344,7 @@
                       "status": "released",
                       "responsibleId": 1426961,
                       "customApiFields": {},
-                      "editorId": 2795319
+                      "editorId": 3099717
                     }
                   },
                   {
@@ -2464,12 +2649,12 @@
               {
                 "key": "apiDetail.67646592",
                 "type": "apiDetail",
-                "name": "区块链发票(云南)",
+                "name": "区块链发票(云南)-暂停服务",
                 "moduleId": 306844,
                 "children": [],
                 "api": {
                   "id": 67646592,
-                  "name": "区块链发票(云南)",
+                  "name": "区块链发票(云南)-暂停服务",
                   "moduleId": 306844,
                   "type": "http",
                   "method": "post",
@@ -2745,6 +2930,66 @@
         "moduleId": 306844,
         "children": [
           {
+            "key": "doc.9596203",
+            "type": "doc",
+            "name": "简介-对接指引",
+            "moduleId": 306844,
+            "children": [],
+            "doc": {
+              "id": 9596203,
+              "name": "简介-对接指引",
+              "moduleId": 306844,
+              "folderId": 19773344,
+              "tags": [],
+              "sidebarTitle": ""
+            }
+          },
+          {
+            "key": "doc.9651490",
+            "type": "doc",
+            "name": "开票-业务码表",
+            "moduleId": 306844,
+            "children": [],
+            "doc": {
+              "id": 9651490,
+              "name": "开票-业务码表",
+              "moduleId": 306844,
+              "folderId": 19773344,
+              "tags": [],
+              "sidebarTitle": ""
+            }
+          },
+          {
+            "key": "doc.9596199",
+            "type": "doc",
+            "name": "开票-CODE码表",
+            "moduleId": 306844,
+            "children": [],
+            "doc": {
+              "id": 9596199,
+              "name": "开票-CODE码表",
+              "moduleId": 306844,
+              "folderId": 19773344,
+              "tags": [],
+              "sidebarTitle": ""
+            }
+          },
+          {
+            "key": "doc.2815824",
+            "type": "doc",
+            "name": "开票-接入示例",
+            "moduleId": 306844,
+            "children": [],
+            "doc": {
+              "id": 2815824,
+              "name": "开票-接入示例",
+              "moduleId": 306844,
+              "folderId": 19773344,
+              "tags": [],
+              "sidebarTitle": ""
+            }
+          },
+          {
             "key": "doc.8829378",
             "type": "doc",
             "name": "数电开票-常见问题",
@@ -2760,125 +3005,11 @@
             }
           },
           {
-            "key": "apiDetailFolder.98239354",
-            "type": "apiDetailFolder",
-            "name": "数电开票-回调接口",
-            "moduleId": 306844,
-            "children": [
-              {
-                "key": "apiDetail.100012793",
-                "type": "apiDetail",
-                "name": "异步请求结果查询",
-                "moduleId": 306844,
-                "children": [],
-                "api": {
-                  "id": 100012793,
-                  "name": "异步请求结果查询",
-                  "moduleId": 306844,
-                  "type": "http",
-                  "method": "post",
-                  "path": "/v2/invoice/qdfp/asynResult",
-                  "folderId": 98239354,
-                  "tags": [
-                    "本地化"
-                  ],
-                  "status": "released",
-                  "responsibleId": 0,
-                  "customApiFields": {},
-                  "editorId": 2683110
-                }
-              },
-              {
-                "key": "apiDetail.100012794",
-                "type": "apiDetail",
-                "name": "业务请求回调通知",
-                "moduleId": 306844,
-                "children": [],
-                "api": {
-                  "id": 100012794,
-                  "name": "业务请求回调通知",
-                  "moduleId": 306844,
-                  "type": "http",
-                  "method": "post",
-                  "path": "/服务商CallbackURL地址",
-                  "folderId": 98239354,
-                  "tags": [],
-                  "status": "released",
-                  "responsibleId": 0,
-                  "customApiFields": {},
-                  "editorId": 2683110
-                }
-              },
-              {
-                "key": "apiDetail.100012795",
-                "type": "apiDetail",
-                "name": "扫脸认证回调通知",
-                "moduleId": 306844,
-                "children": [],
-                "api": {
-                  "id": 100012795,
-                  "name": "扫脸认证回调通知",
-                  "moduleId": 306844,
-                  "type": "http",
-                  "method": "post",
-                  "path": "/服务商CallbackURL地址",
-                  "folderId": 98239354,
-                  "tags": [],
-                  "status": "released",
-                  "responsibleId": 0,
-                  "customApiFields": {},
-                  "editorId": 2683110
-                }
-              }
-            ],
-            "folder": {
-              "id": 98239354,
-              "name": "数电开票-回调接口",
-              "moduleId": 306844,
-              "docId": 0,
-              "parentId": 19773344,
-              "projectBranchId": 0,
-              "shareSettings": {},
-              "editorId": 2683110,
-              "type": "http"
-            }
-          },
-          {
             "key": "apiDetailFolder.58669408",
             "type": "apiDetailFolder",
-            "name": "说明",
+            "name": "开票业务附录",
             "moduleId": 306844,
             "children": [
-              {
-                "key": "doc.2815824",
-                "type": "doc",
-                "name": "简介",
-                "moduleId": 306844,
-                "children": [],
-                "doc": {
-                  "id": 2815824,
-                  "name": "简介",
-                  "moduleId": 306844,
-                  "folderId": 58669408,
-                  "tags": [],
-                  "sidebarTitle": ""
-                }
-              },
-              {
-                "key": "doc.4533173",
-                "type": "doc",
-                "name": "接入指引",
-                "moduleId": 306844,
-                "children": [],
-                "doc": {
-                  "id": 4533173,
-                  "name": "接入指引",
-                  "moduleId": 306844,
-                  "folderId": 58669408,
-                  "tags": [],
-                  "sidebarTitle": ""
-                }
-              },
               {
                 "key": "doc.8256394",
                 "type": "doc",
@@ -2927,37 +3058,140 @@
             ],
             "folder": {
               "id": 58669408,
-              "name": "说明",
+              "name": "开票业务附录",
               "moduleId": 306844,
               "docId": 0,
               "parentId": 19773344,
               "projectBranchId": 0,
               "shareSettings": {},
-              "editorId": 2683110,
+              "editorId": 3600994,
+              "type": "http"
+            }
+          },
+          {
+            "key": "apiDetailFolder.98239354",
+            "type": "apiDetailFolder",
+            "name": "数电开票回调接口",
+            "moduleId": 306844,
+            "children": [
+              {
+                "key": "apiDetail.100012794",
+                "type": "apiDetail",
+                "name": "业务请求回调通知",
+                "moduleId": 306844,
+                "children": [],
+                "api": {
+                  "id": 100012794,
+                  "name": "业务请求回调通知",
+                  "moduleId": 306844,
+                  "type": "http",
+                  "method": "post",
+                  "path": "/服务商CallbackURL地址",
+                  "folderId": 98239354,
+                  "tags": [],
+                  "status": "released",
+                  "responsibleId": 0,
+                  "customApiFields": {},
+                  "editorId": 3099717
+                }
+              },
+              {
+                "key": "apiDetail.100012795",
+                "type": "apiDetail",
+                "name": "扫脸认证回调通知",
+                "moduleId": 306844,
+                "children": [],
+                "api": {
+                  "id": 100012795,
+                  "name": "扫脸认证回调通知",
+                  "moduleId": 306844,
+                  "type": "http",
+                  "method": "post",
+                  "path": "/服务商CallbackURL地址",
+                  "folderId": 98239354,
+                  "tags": [],
+                  "status": "released",
+                  "responsibleId": 0,
+                  "customApiFields": {},
+                  "editorId": 3099717
+                }
+              }
+            ],
+            "folder": {
+              "id": 98239354,
+              "name": "数电开票回调接口",
+              "moduleId": 306844,
+              "docId": 0,
+              "parentId": 19773344,
+              "projectBranchId": 0,
+              "shareSettings": {},
+              "editorId": 3600994,
+              "type": "http"
+            }
+          },
+          {
+            "key": "apiDetailFolder.19773348",
+            "type": "apiDetailFolder",
+            "name": "异步请求结果查询",
+            "moduleId": 306844,
+            "children": [
+              {
+                "key": "apiDetail.100012793",
+                "type": "apiDetail",
+                "name": "异步请求结果查询",
+                "moduleId": 306844,
+                "children": [],
+                "api": {
+                  "id": 100012793,
+                  "name": "异步请求结果查询",
+                  "moduleId": 306844,
+                  "type": "http",
+                  "method": "post",
+                  "path": "/v2/invoice/qdfp/asynResult",
+                  "folderId": 19773348,
+                  "tags": [
+                    "本地化"
+                  ],
+                  "status": "released",
+                  "responsibleId": 0,
+                  "customApiFields": {},
+                  "editorId": 1564651
+                }
+              }
+            ],
+            "folder": {
+              "id": 19773348,
+              "name": "异步请求结果查询",
+              "moduleId": 306844,
+              "docId": 0,
+              "parentId": 19773344,
+              "projectBranchId": 0,
+              "shareSettings": {},
+              "editorId": 1564651,
               "type": "http"
             }
           },
           {
             "key": "apiDetailFolder.73681441",
             "type": "apiDetailFolder",
-            "name": "开票初始配置",
+            "name": "发票开具业务前置",
             "moduleId": 306844,
             "children": [
               {
                 "key": "apiDetailFolder.73682316",
                 "type": "apiDetailFolder",
-                "name": "企业信息",
+                "name": "企业信息查询",
                 "moduleId": 306844,
                 "children": [
                   {
                     "key": "apiDetail.100012778",
                     "type": "apiDetail",
-                    "name": "企业基本信息",
+                    "name": "企业基本信息查询",
                     "moduleId": 306844,
                     "children": [],
                     "api": {
                       "id": 100012778,
-                      "name": "企业基本信息",
+                      "name": "企业基本信息查询",
                       "moduleId": 306844,
                       "type": "http",
                       "method": "post",
@@ -2967,19 +3201,19 @@
                       "status": "released",
                       "responsibleId": 0,
                       "customApiFields": {},
-                      "editorId": 2795319
+                      "editorId": 3600994
                     }
                   }
                 ],
                 "folder": {
                   "id": 73682316,
-                  "name": "企业信息",
+                  "name": "企业信息查询",
                   "moduleId": 306844,
                   "docId": 0,
                   "parentId": 73681441,
                   "projectBranchId": 0,
                   "shareSettings": {},
-                  "editorId": 2795319,
+                  "editorId": 3600994,
                   "type": "http"
                 }
               },
@@ -3108,13 +3342,13 @@
             ],
             "folder": {
               "id": 73681441,
-              "name": "开票初始配置",
+              "name": "发票开具业务前置",
               "moduleId": 306844,
               "docId": 0,
               "parentId": 19773344,
               "projectBranchId": 0,
               "shareSettings": {},
-              "editorId": 2795319,
+              "editorId": 3600994,
               "type": "http"
             }
           },
@@ -3756,7 +3990,7 @@
                   "status": "released",
                   "responsibleId": 0,
                   "customApiFields": {},
-                  "editorId": 3099717
+                  "editorId": 1391922
                 }
               },
               {
@@ -3840,7 +4074,7 @@
                   "status": "released",
                   "responsibleId": 0,
                   "customApiFields": {},
-                  "editorId": 1564651
+                  "editorId": 3099717
                 }
               },
               {
@@ -4006,7 +4240,7 @@
                   "status": "released",
                   "responsibleId": 0,
                   "customApiFields": {},
-                  "editorId": 3099717
+                  "editorId": 1564651
                 }
               },
               {
@@ -4027,7 +4261,7 @@
                   "status": "released",
                   "responsibleId": 0,
                   "customApiFields": {},
-                  "editorId": 2795319
+                  "editorId": 3600994
                 }
               }
             ],
@@ -4382,7 +4616,7 @@
                       "status": "released",
                       "responsibleId": 0,
                       "customApiFields": {},
-                      "editorId": 3099717
+                      "editorId": 3600994
                     }
                   },
                   {
@@ -4446,6 +4680,27 @@
                       "responsibleId": 0,
                       "customApiFields": {},
                       "editorId": 2706439
+                    }
+                  },
+                  {
+                    "key": "apiDetail.537721336",
+                    "type": "apiDetail",
+                    "name": "开票项目信息采集",
+                    "moduleId": 306844,
+                    "children": [],
+                    "api": {
+                      "id": 537721336,
+                      "name": "开票项目信息采集",
+                      "moduleId": 306844,
+                      "type": "http",
+                      "method": "post",
+                      "path": "/v2/invoice/qdfp/kpxmxxCj",
+                      "folderId": 23430606,
+                      "tags": [],
+                      "status": "released",
+                      "responsibleId": 0,
+                      "customApiFields": {},
+                      "editorId": 3600994
                     }
                   }
                 ],
@@ -5137,24 +5392,6 @@
               "editorId": 3099717,
               "type": "http"
             }
-          },
-          {
-            "key": "apiDetailFolder.19773348",
-            "type": "apiDetailFolder",
-            "name": "业务回调接口",
-            "moduleId": 306844,
-            "children": [],
-            "folder": {
-              "id": 19773348,
-              "name": "业务回调接口",
-              "moduleId": 306844,
-              "docId": 0,
-              "parentId": 19773344,
-              "projectBranchId": 0,
-              "shareSettings": {},
-              "editorId": 493984,
-              "type": "http"
-            }
           }
         ],
         "folder": {
@@ -5165,7 +5402,7 @@
           "parentId": 13281719,
           "projectBranchId": 0,
           "shareSettings": {},
-          "editorId": 1564651,
+          "editorId": 3600994,
           "type": "http"
         }
       },
@@ -5199,6 +5436,21 @@
             "doc": {
               "id": 8829379,
               "name": "认证-常见问题",
+              "moduleId": 306844,
+              "folderId": 13281906,
+              "tags": [],
+              "sidebarTitle": ""
+            }
+          },
+          {
+            "key": "doc.9572222",
+            "type": "doc",
+            "name": "认证-业务码表",
+            "moduleId": 306844,
+            "children": [],
+            "doc": {
+              "id": 9572222,
+              "name": "认证-业务码表",
               "moduleId": 306844,
               "folderId": 13281906,
               "tags": [],
@@ -5352,12 +5604,12 @@
                           {
                             "key": "apiDetail.120631810",
                             "type": "apiDetail",
-                            "name": "申请进项发票采集",
+                            "name": "申请增值税发票采集",
                             "moduleId": 306844,
                             "children": [],
                             "api": {
                               "id": 120631810,
-                              "name": "申请进项发票采集",
+                              "name": "申请增值税发票采集",
                               "moduleId": 306844,
                               "type": "http",
                               "method": "post",
@@ -5369,18 +5621,18 @@
                               "status": "released",
                               "responsibleId": 0,
                               "customApiFields": {},
-                              "editorId": 3099717
+                              "editorId": 3600994
                             }
                           },
                           {
                             "key": "apiDetail.120631815",
                             "type": "apiDetail",
-                            "name": "进项发票采集结果查询",
+                            "name": "增值税发票采集结果查询",
                             "moduleId": 306844,
                             "children": [],
                             "api": {
                               "id": 120631815,
-                              "name": "进项发票采集结果查询",
+                              "name": "增值税发票采集结果查询",
                               "moduleId": 306844,
                               "type": "http",
                               "method": "post",
@@ -5392,7 +5644,7 @@
                               "status": "released",
                               "responsibleId": 0,
                               "customApiFields": {},
-                              "editorId": 3099717
+                              "editorId": 3600994
                             }
                           }
                         ],
@@ -6272,6 +6524,73 @@
                     }
                   },
                   {
+                    "key": "apiDetailFolder.100619640",
+                    "type": "apiDetailFolder",
+                    "name": "变更属期",
+                    "moduleId": 306844,
+                    "children": [
+                      {
+                        "key": "apiDetail.541567364",
+                        "type": "apiDetail",
+                        "name": "税款所属期申请变更",
+                        "moduleId": 306844,
+                        "children": [],
+                        "api": {
+                          "id": 541567364,
+                          "name": "税款所属期申请变更",
+                          "moduleId": 306844,
+                          "type": "http",
+                          "method": "post",
+                          "path": "/v2/invoice/rz/skssqSqbg",
+                          "folderId": 100619640,
+                          "tags": [
+                            "发票认证",
+                            "发票云认证"
+                          ],
+                          "status": "released",
+                          "responsibleId": 0,
+                          "customApiFields": {},
+                          "editorId": 3600994
+                        }
+                      },
+                      {
+                        "key": "apiDetail.541567370",
+                        "type": "apiDetail",
+                        "name": "税款所属期变更结果查询",
+                        "moduleId": 306844,
+                        "children": [],
+                        "api": {
+                          "id": 541567370,
+                          "name": "税款所属期变更结果查询",
+                          "moduleId": 306844,
+                          "type": "http",
+                          "method": "post",
+                          "path": "/v2/invoice/rz/skssqSqbgjg",
+                          "folderId": 100619640,
+                          "tags": [
+                            "发票认证",
+                            "发票云认证"
+                          ],
+                          "status": "released",
+                          "responsibleId": 0,
+                          "customApiFields": {},
+                          "editorId": 3600994
+                        }
+                      }
+                    ],
+                    "folder": {
+                      "id": 100619640,
+                      "name": "变更属期",
+                      "moduleId": 306844,
+                      "docId": 0,
+                      "parentId": 21063652,
+                      "projectBranchId": 0,
+                      "shareSettings": {},
+                      "editorId": 3099717,
+                      "type": "http"
+                    }
+                  },
+                  {
                     "key": "apiDetailFolder.58717973",
                     "type": "apiDetailFolder",
                     "name": "统计确认",
@@ -7023,7 +7342,7 @@
                   "status": "released",
                   "responsibleId": 2118003,
                   "customApiFields": {},
-                  "editorId": 2683110
+                  "editorId": 3099717
                 }
               }
             ],
@@ -7065,7 +7384,7 @@
                   "status": "released",
                   "responsibleId": 0,
                   "customApiFields": {},
-                  "editorId": 3600994
+                  "editorId": 2118003
                 }
               },
               {
@@ -7109,7 +7428,7 @@
                   "status": "released",
                   "responsibleId": 0,
                   "customApiFields": {},
-                  "editorId": 3600994
+                  "editorId": 2118003
                 }
               }
             ],
@@ -7348,7 +7667,7 @@
                   "status": "released",
                   "responsibleId": 0,
                   "customApiFields": {},
-                  "editorId": 3600994
+                  "editorId": 2118003
                 }
               },
               {
@@ -7394,7 +7713,7 @@
                   "status": "released",
                   "responsibleId": 2118003,
                   "customApiFields": {},
-                  "editorId": 3600994
+                  "editorId": 2118003
                 }
               }
             ],
@@ -7557,7 +7876,7 @@
                   "status": "released",
                   "responsibleId": 0,
                   "customApiFields": {},
-                  "editorId": 2683110
+                  "editorId": 3099717
                 }
               }
             ],
@@ -7768,7 +8087,7 @@
                   "status": "released",
                   "responsibleId": 0,
                   "customApiFields": {},
-                  "editorId": 2683110
+                  "editorId": 3099717
                 }
               }
             ],
@@ -8150,6 +8469,114 @@
     }
   },
   {
+    "key": "apiDetailFolder.98521233",
+    "type": "apiDetailFolder",
+    "name": "海外发票业务",
+    "moduleId": 306844,
+    "children": [
+      {
+        "key": "apiDetailFolder.97775427",
+        "type": "apiDetailFolder",
+        "name": "海外发票查验",
+        "moduleId": 306844,
+        "children": [
+          {
+            "key": "doc.9640212",
+            "type": "doc",
+            "name": "简介-对接指引",
+            "moduleId": 306844,
+            "children": [],
+            "doc": {
+              "id": 9640212,
+              "name": "简介-对接指引",
+              "moduleId": 306844,
+              "folderId": 97775427,
+              "tags": [],
+              "sidebarTitle": ""
+            }
+          },
+          {
+            "key": "apiDetailFolder.97814497",
+            "type": "apiDetailFolder",
+            "name": "各国家查验参数",
+            "moduleId": 306844,
+            "children": [
+              {
+                "key": "doc.9565415",
+                "type": "doc",
+                "name": "MY（马来西亚）发票查验参数",
+                "moduleId": 306844,
+                "children": [],
+                "doc": {
+                  "id": 9565415,
+                  "name": "MY（马来西亚）发票查验参数",
+                  "moduleId": 306844,
+                  "folderId": 97814497,
+                  "tags": [],
+                  "sidebarTitle": ""
+                }
+              }
+            ],
+            "folder": {
+              "id": 97814497,
+              "name": "各国家查验参数",
+              "moduleId": 306844,
+              "docId": 0,
+              "parentId": 97775427,
+              "projectBranchId": 0,
+              "shareSettings": {},
+              "editorId": 3099717,
+              "type": "http"
+            }
+          },
+          {
+            "key": "apiDetail.525905249",
+            "type": "apiDetail",
+            "name": "海外电子发票查验",
+            "moduleId": 306844,
+            "children": [],
+            "api": {
+              "id": 525905249,
+              "name": "海外电子发票查验",
+              "moduleId": 306844,
+              "type": "http",
+              "method": "post",
+              "path": "/v2/invoice/global/check/checkOfSingleInvoice",
+              "folderId": 97775427,
+              "tags": [],
+              "status": "released",
+              "responsibleId": 0,
+              "customApiFields": {},
+              "editorId": 3600994
+            }
+          }
+        ],
+        "folder": {
+          "id": 97775427,
+          "name": "海外发票查验",
+          "moduleId": 306844,
+          "docId": 0,
+          "parentId": 98521233,
+          "projectBranchId": 0,
+          "shareSettings": {},
+          "editorId": 3600994,
+          "type": "http"
+        }
+      }
+    ],
+    "folder": {
+      "id": 98521233,
+      "name": "海外发票业务",
+      "moduleId": 306844,
+      "docId": 0,
+      "parentId": 0,
+      "projectBranchId": 0,
+      "shareSettings": {},
+      "editorId": 3600994,
+      "type": "http"
+    }
+  },
+  {
     "key": "apiDetailFolder.13281753",
     "type": "apiDetailFolder",
     "name": "国内申报业务",
@@ -8170,6 +8597,21 @@
             "doc": {
               "id": 2168925,
               "name": "简介-对接指引",
+              "moduleId": 306844,
+              "folderId": 13304132,
+              "tags": [],
+              "sidebarTitle": ""
+            }
+          },
+          {
+            "key": "doc.9740955",
+            "type": "doc",
+            "name": "支持能力汇总",
+            "moduleId": 306844,
+            "children": [],
+            "doc": {
+              "id": 9740955,
+              "name": "支持能力汇总",
               "moduleId": 306844,
               "folderId": 13304132,
               "tags": [],
@@ -8207,18 +8649,112 @@
             }
           },
           {
-            "key": "doc.9489649",
-            "type": "doc",
-            "name": "财产行为税对接指引",
+            "key": "apiDetailFolder.100371003",
+            "type": "apiDetailFolder",
+            "name": "各税种申报流程对接指引",
             "moduleId": 306844,
-            "children": [],
-            "doc": {
-              "id": 9489649,
-              "name": "财产行为税对接指引",
+            "children": [
+              {
+                "key": "doc.9740860",
+                "type": "doc",
+                "name": "增值税",
+                "moduleId": 306844,
+                "children": [],
+                "doc": {
+                  "id": 9740860,
+                  "name": "增值税",
+                  "moduleId": 306844,
+                  "folderId": 100371003,
+                  "tags": [],
+                  "sidebarTitle": ""
+                }
+              },
+              {
+                "key": "doc.9489649",
+                "type": "doc",
+                "name": "财产行为税对接指引",
+                "moduleId": 306844,
+                "children": [],
+                "doc": {
+                  "id": 9489649,
+                  "name": "财产行为税对接指引",
+                  "moduleId": 306844,
+                  "folderId": 100371003,
+                  "tags": [],
+                  "sidebarTitle": ""
+                }
+              },
+              {
+                "key": "doc.9740863",
+                "type": "doc",
+                "name": "财务报表",
+                "moduleId": 306844,
+                "children": [],
+                "doc": {
+                  "id": 9740863,
+                  "name": "财务报表",
+                  "moduleId": 306844,
+                  "folderId": 100371003,
+                  "tags": [],
+                  "sidebarTitle": ""
+                }
+              },
+              {
+                "key": "doc.9741354",
+                "type": "doc",
+                "name": "代扣代缴申报对接流程",
+                "moduleId": 306844,
+                "children": [],
+                "doc": {
+                  "id": 9741354,
+                  "name": "代扣代缴申报对接流程",
+                  "moduleId": 306844,
+                  "folderId": 100371003,
+                  "tags": [],
+                  "sidebarTitle": ""
+                }
+              },
+              {
+                "key": "doc.9741415",
+                "type": "doc",
+                "name": "异地业务对接流程 （账户中心-跨区域切换&特定主体登录）",
+                "moduleId": 306844,
+                "children": [],
+                "doc": {
+                  "id": 9741415,
+                  "name": "异地业务对接流程 （账户中心-跨区域切换&特定主体登录）",
+                  "moduleId": 306844,
+                  "folderId": 100371003,
+                  "tags": [],
+                  "sidebarTitle": ""
+                }
+              },
+              {
+                "key": "doc.9741416",
+                "type": "doc",
+                "name": "重点税源流程对接",
+                "moduleId": 306844,
+                "children": [],
+                "doc": {
+                  "id": 9741416,
+                  "name": "重点税源流程对接",
+                  "moduleId": 306844,
+                  "folderId": 100371003,
+                  "tags": [],
+                  "sidebarTitle": ""
+                }
+              }
+            ],
+            "folder": {
+              "id": 100371003,
+              "name": "各税种申报流程对接指引",
               "moduleId": 306844,
-              "folderId": 13304132,
-              "tags": [],
-              "sidebarTitle": ""
+              "docId": 0,
+              "parentId": 13304132,
+              "projectBranchId": 0,
+              "shareSettings": {},
+              "editorId": 1476015,
+              "type": "http"
             }
           },
           {
@@ -8332,24 +8868,246 @@
             "moduleId": 306844,
             "children": [
               {
-                "key": "apiDetail.66678749",
-                "type": "apiDetail",
-                "name": "发起采集企业税务信息",
+                "key": "doc.2150451",
+                "type": "doc",
+                "name": "简介",
                 "moduleId": 306844,
                 "children": [],
-                "api": {
-                  "id": 66678749,
-                  "name": "发起采集企业税务信息",
+                "doc": {
+                  "id": 2150451,
+                  "name": "简介",
                   "moduleId": 306844,
-                  "type": "http",
-                  "method": "post",
-                  "path": "/v2/public/org/loadOrgTaxInfo",
                   "folderId": 13281987,
                   "tags": [],
-                  "status": "released",
-                  "responsibleId": 0,
-                  "customApiFields": {},
-                  "editorId": 1442097
+                  "sidebarTitle": ""
+                }
+              },
+              {
+                "key": "apiDetailFolder.99636944",
+                "type": "apiDetailFolder",
+                "name": "企业信息查询",
+                "moduleId": 306844,
+                "children": [
+                  {
+                    "key": "doc.9741898",
+                    "type": "doc",
+                    "name": "简介",
+                    "moduleId": 306844,
+                    "children": [],
+                    "doc": {
+                      "id": 9741898,
+                      "name": "简介",
+                      "moduleId": 306844,
+                      "folderId": 99636944,
+                      "tags": [],
+                      "sidebarTitle": ""
+                    }
+                  },
+                  {
+                    "key": "apiDetail.66678749",
+                    "type": "apiDetail",
+                    "name": "发起采集企业税务信息",
+                    "moduleId": 306844,
+                    "children": [],
+                    "api": {
+                      "id": 66678749,
+                      "name": "发起采集企业税务信息",
+                      "moduleId": 306844,
+                      "type": "http",
+                      "method": "post",
+                      "path": "/v2/public/org/loadOrgTaxInfo",
+                      "folderId": 99636944,
+                      "tags": [],
+                      "status": "released",
+                      "responsibleId": 0,
+                      "customApiFields": {},
+                      "editorId": 1391922
+                    }
+                  },
+                  {
+                    "key": "apiDetail.66706506",
+                    "type": "apiDetail",
+                    "name": "查询企业信息",
+                    "moduleId": 306844,
+                    "children": [],
+                    "api": {
+                      "id": 66706506,
+                      "name": "查询企业信息",
+                      "moduleId": 306844,
+                      "type": "http",
+                      "method": "post",
+                      "path": "/v2/public/org/queryOrgInfo",
+                      "folderId": 99636944,
+                      "tags": [],
+                      "status": "released",
+                      "responsibleId": 0,
+                      "customApiFields": {},
+                      "editorId": 1476015
+                    }
+                  }
+                ],
+                "folder": {
+                  "id": 99636944,
+                  "name": "企业信息查询",
+                  "moduleId": 306844,
+                  "docId": 0,
+                  "parentId": 13281987,
+                  "projectBranchId": 0,
+                  "shareSettings": {},
+                  "editorId": 1476015,
+                  "type": "http"
+                }
+              },
+              {
+                "key": "apiDetailFolder.99636950",
+                "type": "apiDetailFolder",
+                "name": "新版增值税版本升级查询",
+                "moduleId": 306844,
+                "children": [
+                  {
+                    "key": "doc.9741865",
+                    "type": "doc",
+                    "name": "简介",
+                    "moduleId": 306844,
+                    "children": [],
+                    "doc": {
+                      "id": 9741865,
+                      "name": "简介",
+                      "moduleId": 306844,
+                      "folderId": 99636950,
+                      "tags": [],
+                      "sidebarTitle": ""
+                    }
+                  },
+                  {
+                    "key": "apiDetail.518018734",
+                    "type": "apiDetail",
+                    "name": "发起增值税版本升级查询",
+                    "moduleId": 306844,
+                    "children": [],
+                    "api": {
+                      "id": 518018734,
+                      "name": "发起增值税版本升级查询",
+                      "moduleId": 306844,
+                      "type": "http",
+                      "method": "post",
+                      "path": "/v2/tax/qys/loadVatVersionUpgrade",
+                      "folderId": 99636950,
+                      "tags": [],
+                      "status": "released",
+                      "responsibleId": 0,
+                      "customApiFields": {},
+                      "editorId": 1476015
+                    }
+                  },
+                  {
+                    "key": "apiDetail.518020369",
+                    "type": "apiDetail",
+                    "name": "增值税版本升级查询结果",
+                    "moduleId": 306844,
+                    "children": [],
+                    "api": {
+                      "id": 518020369,
+                      "name": "增值税版本升级查询结果",
+                      "moduleId": 306844,
+                      "type": "http",
+                      "method": "post",
+                      "path": "/v2/tax/qys/vatVersionUpgradeResult",
+                      "folderId": 99636950,
+                      "tags": [],
+                      "status": "released",
+                      "responsibleId": 0,
+                      "customApiFields": {},
+                      "editorId": 1476015
+                    }
+                  }
+                ],
+                "folder": {
+                  "id": 99636950,
+                  "name": "新版增值税版本升级查询",
+                  "moduleId": 306844,
+                  "docId": 0,
+                  "parentId": 13281987,
+                  "projectBranchId": 0,
+                  "shareSettings": {},
+                  "editorId": 1476015,
+                  "type": "http"
+                }
+              },
+              {
+                "key": "apiDetailFolder.99636957",
+                "type": "apiDetailFolder",
+                "name": "跨区域事项管理查询",
+                "moduleId": 306844,
+                "children": [
+                  {
+                    "key": "doc.9741864",
+                    "type": "doc",
+                    "name": "简介",
+                    "moduleId": 306844,
+                    "children": [],
+                    "doc": {
+                      "id": 9741864,
+                      "name": "简介",
+                      "moduleId": 306844,
+                      "folderId": 99636957,
+                      "tags": [],
+                      "sidebarTitle": ""
+                    }
+                  },
+                  {
+                    "key": "apiDetail.535955149",
+                    "type": "apiDetail",
+                    "name": "发起跨区域涉税事项报告任务",
+                    "moduleId": 306844,
+                    "children": [],
+                    "api": {
+                      "id": 535955149,
+                      "name": "发起跨区域涉税事项报告任务",
+                      "moduleId": 306844,
+                      "type": "http",
+                      "method": "post",
+                      "path": "/v2/tax/qys/loadKqySssxbg",
+                      "folderId": 99636957,
+                      "tags": [],
+                      "status": "released",
+                      "responsibleId": 0,
+                      "customApiFields": {},
+                      "editorId": 1476015
+                    }
+                  },
+                  {
+                    "key": "apiDetail.535955395",
+                    "type": "apiDetail",
+                    "name": "获取跨区域涉税事项报告任务结果",
+                    "moduleId": 306844,
+                    "children": [],
+                    "api": {
+                      "id": 535955395,
+                      "name": "获取跨区域涉税事项报告任务结果",
+                      "moduleId": 306844,
+                      "type": "http",
+                      "method": "post",
+                      "path": "/v2/tax/qys/kqySssxbgResult",
+                      "folderId": 99636957,
+                      "tags": [],
+                      "status": "released",
+                      "responsibleId": 0,
+                      "customApiFields": {},
+                      "editorId": 1442097
+                    }
+                  }
+                ],
+                "folder": {
+                  "id": 99636957,
+                  "name": "跨区域事项管理查询",
+                  "moduleId": 306844,
+                  "docId": 0,
+                  "parentId": 13281987,
+                  "projectBranchId": 0,
+                  "shareSettings": {},
+                  "editorId": 1476015,
+                  "type": "http"
                 }
               },
               {
@@ -8371,90 +9129,6 @@
                   "responsibleId": 0,
                   "customApiFields": {},
                   "editorId": 1564651
-                }
-              },
-              {
-                "key": "apiDetail.66706506",
-                "type": "apiDetail",
-                "name": "查询企业信息",
-                "moduleId": 306844,
-                "children": [],
-                "api": {
-                  "id": 66706506,
-                  "name": "查询企业信息",
-                  "moduleId": 306844,
-                  "type": "http",
-                  "method": "post",
-                  "path": "/v2/public/org/queryOrgInfo",
-                  "folderId": 13281987,
-                  "tags": [],
-                  "status": "released",
-                  "responsibleId": 0,
-                  "customApiFields": {},
-                  "editorId": 1442097
-                }
-              },
-              {
-                "key": "apiDetail.66708152",
-                "type": "apiDetail",
-                "name": "批量设置会计准则制度",
-                "moduleId": 306844,
-                "children": [],
-                "api": {
-                  "id": 66708152,
-                  "name": "批量设置会计准则制度",
-                  "moduleId": 306844,
-                  "type": "http",
-                  "method": "post",
-                  "path": "/v2/tax/qys/batchAccountingStandard",
-                  "folderId": 13281987,
-                  "tags": [],
-                  "status": "released",
-                  "responsibleId": 0,
-                  "customApiFields": {},
-                  "editorId": 1442097
-                }
-              },
-              {
-                "key": "apiDetail.518018734",
-                "type": "apiDetail",
-                "name": "发起增值税版本升级查询",
-                "moduleId": 306844,
-                "children": [],
-                "api": {
-                  "id": 518018734,
-                  "name": "发起增值税版本升级查询",
-                  "moduleId": 306844,
-                  "type": "http",
-                  "method": "post",
-                  "path": "/v2/tax/qys/loadVatVersionUpgrade",
-                  "folderId": 13281987,
-                  "tags": [],
-                  "status": "released",
-                  "responsibleId": 0,
-                  "customApiFields": {},
-                  "editorId": 1442097
-                }
-              },
-              {
-                "key": "apiDetail.518020369",
-                "type": "apiDetail",
-                "name": "增值税版本升级查询结果",
-                "moduleId": 306844,
-                "children": [],
-                "api": {
-                  "id": 518020369,
-                  "name": "增值税版本升级查询结果",
-                  "moduleId": 306844,
-                  "type": "http",
-                  "method": "post",
-                  "path": "/v2/tax/qys/vatVersionUpgradeResult",
-                  "folderId": 13281987,
-                  "tags": [],
-                  "status": "released",
-                  "responsibleId": 0,
-                  "customApiFields": {},
-                  "editorId": 1442097
                 }
               }
             ],
@@ -8617,21 +9291,6 @@
                 }
               },
               {
-                "key": "doc.7747562",
-                "type": "doc",
-                "name": "申报不同业务对接流程",
-                "moduleId": 306844,
-                "children": [],
-                "doc": {
-                  "id": 7747562,
-                  "name": "申报不同业务对接流程",
-                  "moduleId": 306844,
-                  "folderId": 13282000,
-                  "tags": [],
-                  "sidebarTitle": ""
-                }
-              },
-              {
                 "key": "apiDetail.67298736",
                 "type": "apiDetail",
                 "name": "上传各税种申报表数据",
@@ -8649,7 +9308,7 @@
                   "status": "released",
                   "responsibleId": 0,
                   "customApiFields": {},
-                  "editorId": 1910680
+                  "editorId": 1442097
                 }
               },
               {
@@ -8691,7 +9350,7 @@
                   "status": "released",
                   "responsibleId": 0,
                   "customApiFields": {},
-                  "editorId": 1476015
+                  "editorId": 1442097
                 }
               }
             ],
@@ -9026,6 +9685,128 @@
                 }
               },
               {
+                "key": "apiDetailFolder.98644792",
+                "type": "apiDetailFolder",
+                "name": "新版增值税本年累计数",
+                "moduleId": 306844,
+                "children": [
+                  {
+                    "key": "apiDetail.530789467",
+                    "type": "apiDetail",
+                    "name": "获取本年累计数任务",
+                    "moduleId": 306844,
+                    "children": [],
+                    "api": {
+                      "id": 530789467,
+                      "name": "获取本年累计数任务",
+                      "moduleId": 306844,
+                      "type": "http",
+                      "method": "post",
+                      "path": "/v2/tax/qys/loadVatBnlj",
+                      "folderId": 98644792,
+                      "tags": [],
+                      "status": "released",
+                      "responsibleId": 0,
+                      "customApiFields": {},
+                      "editorId": 1442097
+                    }
+                  },
+                  {
+                    "key": "apiDetail.530794211",
+                    "type": "apiDetail",
+                    "name": "获取本年累计数任务结果",
+                    "moduleId": 306844,
+                    "children": [],
+                    "api": {
+                      "id": 530794211,
+                      "name": "获取本年累计数任务结果",
+                      "moduleId": 306844,
+                      "type": "http",
+                      "method": "post",
+                      "path": "/v2/tax/qys/vatBnljResult",
+                      "folderId": 98644792,
+                      "tags": [],
+                      "status": "released",
+                      "responsibleId": 0,
+                      "customApiFields": {},
+                      "editorId": 1442097
+                    }
+                  }
+                ],
+                "folder": {
+                  "id": 98644792,
+                  "name": "新版增值税本年累计数",
+                  "moduleId": 306844,
+                  "docId": 0,
+                  "parentId": 13530188,
+                  "projectBranchId": 0,
+                  "shareSettings": {},
+                  "editorId": 1442097,
+                  "type": "http"
+                }
+              },
+              {
+                "key": "apiDetailFolder.99816755",
+                "type": "apiDetailFolder",
+                "name": "增值税-期末留抵退税意愿补充填报",
+                "moduleId": 306844,
+                "children": [
+                  {
+                    "key": "apiDetail.537263158",
+                    "type": "apiDetail",
+                    "name": "发起增值税-期末留抵退税意愿补充填报任务",
+                    "moduleId": 306844,
+                    "children": [],
+                    "api": {
+                      "id": 537263158,
+                      "name": "发起增值税-期末留抵退税意愿补充填报任务",
+                      "moduleId": 306844,
+                      "type": "http",
+                      "method": "post",
+                      "path": "/v2/tax/qys/loadVatBnlj",
+                      "folderId": 99816755,
+                      "tags": [],
+                      "status": "released",
+                      "responsibleId": 0,
+                      "customApiFields": {},
+                      "editorId": 1442097
+                    }
+                  },
+                  {
+                    "key": "apiDetail.537263159",
+                    "type": "apiDetail",
+                    "name": "获取增值税-期末留抵退税意愿补充填报任务结果",
+                    "moduleId": 306844,
+                    "children": [],
+                    "api": {
+                      "id": 537263159,
+                      "name": "获取增值税-期末留抵退税意愿补充填报任务结果",
+                      "moduleId": 306844,
+                      "type": "http",
+                      "method": "post",
+                      "path": "/v2/tax/qys/vatBnljResult",
+                      "folderId": 99816755,
+                      "tags": [],
+                      "status": "released",
+                      "responsibleId": 0,
+                      "customApiFields": {},
+                      "editorId": 1442097
+                    }
+                  }
+                ],
+                "folder": {
+                  "id": 99816755,
+                  "name": "增值税-期末留抵退税意愿补充填报",
+                  "moduleId": 306844,
+                  "docId": 0,
+                  "parentId": 13530188,
+                  "projectBranchId": 0,
+                  "shareSettings": {},
+                  "editorId": 1442097,
+                  "type": "http"
+                }
+              },
+              {
                 "key": "apiDetail.69497719",
                 "type": "apiDetail",
                 "name": "公共-初始化数据查询",
@@ -9062,7 +9843,7 @@
           {
             "key": "apiDetailFolder.87246661",
             "type": "apiDetailFolder",
-            "name": "算税",
+            "name": "算税 ",
             "moduleId": 306844,
             "children": [
               {
@@ -9110,7 +9891,7 @@
             ],
             "folder": {
               "id": 87246661,
-              "name": "算税",
+              "name": "算税 ",
               "moduleId": 306844,
               "docId": 0,
               "parentId": 13304132,
@@ -9159,7 +9940,7 @@
                   "status": "released",
                   "responsibleId": 0,
                   "customApiFields": {},
-                  "editorId": 1452584
+                  "editorId": 1476015
                 }
               },
               {
@@ -9332,7 +10113,7 @@
                   "status": "released",
                   "responsibleId": 0,
                   "customApiFields": {},
-                  "editorId": 1442097
+                  "editorId": 1476015
                 }
               },
               {
@@ -9502,7 +10283,7 @@
                   "status": "released",
                   "responsibleId": 0,
                   "customApiFields": {},
-                  "editorId": 1910680
+                  "editorId": 1442097
                 }
               },
               {
@@ -10234,7 +11015,7 @@
                       "status": "released",
                       "responsibleId": 0,
                       "customApiFields": {},
-                      "editorId": 1910680
+                      "editorId": 1476015
                     }
                   },
                   {
@@ -11097,12 +11878,12 @@
               {
                 "key": "doc.3898778",
                 "type": "doc",
-                "name": "cbnbData(财务报表年报文件上传报文)",
+                "name": "cbnbData(财务报表年报文件上传报文)--已废弃无需对接",
                 "moduleId": 306844,
                 "children": [],
                 "doc": {
                   "id": 3898778,
-                  "name": "cbnbData(财务报表年报文件上传报文)",
+                  "name": "cbnbData(财务报表年报文件上传报文)--已废弃无需对接",
                   "moduleId": 306844,
                   "folderId": 14012227,
                   "tags": [],
@@ -11230,21 +12011,6 @@
                 }
               },
               {
-                "key": "doc.9358821",
-                "type": "doc",
-                "name": "初始化数据说明",
-                "moduleId": 306844,
-                "children": [],
-                "doc": {
-                  "id": 9358821,
-                  "name": "初始化数据说明",
-                  "moduleId": 306844,
-                  "folderId": 14012227,
-                  "tags": [],
-                  "sidebarTitle": ""
-                }
-              },
-              {
                 "key": "apiDetailFolder.92774138",
                 "type": "apiDetailFolder",
                 "name": "2026新版增值税",
@@ -11259,6 +12025,21 @@
                     "doc": {
                       "id": 9285610,
                       "name": "2026增值税报文",
+                      "moduleId": 306844,
+                      "folderId": 92774138,
+                      "tags": [],
+                      "sidebarTitle": ""
+                    }
+                  },
+                  {
+                    "key": "doc.9358821",
+                    "type": "doc",
+                    "name": "初始化数据说明",
+                    "moduleId": 306844,
+                    "children": [],
+                    "doc": {
+                      "id": 9358821,
+                      "name": "初始化数据说明",
                       "moduleId": 306844,
                       "folderId": 92774138,
                       "tags": [],
@@ -11446,14 +12227,14 @@
                     }
                   },
                   {
-                    "key": "doc.9285645",
+                    "key": "doc.9700690",
                     "type": "doc",
-                    "name": "增值税码表",
+                    "name": "汇总纳税企业通用传递单",
                     "moduleId": 306844,
                     "children": [],
                     "doc": {
-                      "id": 9285645,
-                      "name": "增值税码表",
+                      "id": 9700690,
+                      "name": "汇总纳税企业通用传递单",
                       "moduleId": 306844,
                       "folderId": 92774138,
                       "tags": [],
@@ -11463,12 +12244,12 @@
                   {
                     "key": "doc.9567604",
                     "type": "doc",
-                    "name": "农产品初始化檔案",
+                    "name": "农产品名称初始化返回节点",
                     "moduleId": 306844,
                     "children": [],
                     "doc": {
                       "id": 9567604,
-                      "name": "农产品初始化檔案",
+                      "name": "农产品名称初始化返回节点",
                       "moduleId": 306844,
                       "folderId": 92774138,
                       "tags": [],
@@ -11476,27 +12257,24 @@
                     }
                   },
                   {
-                    "key": "apiDetailFolder.92774172",
-                    "type": "apiDetailFolder",
-                    "name": "码表",
+                    "key": "doc.9572034",
+                    "type": "doc",
+                    "name": "本年累计数查询",
                     "moduleId": 306844,
                     "children": [],
-                    "folder": {
-                      "id": 92774172,
-                      "name": "码表",
+                    "doc": {
+                      "id": 9572034,
+                      "name": "本年累计数查询",
                       "moduleId": 306844,
-                      "docId": 0,
-                      "parentId": 92774138,
-                      "projectBranchId": 0,
-                      "shareSettings": {},
-                      "editorId": 1442097,
-                      "type": "http"
+                      "folderId": 92774138,
+                      "tags": [],
+                      "sidebarTitle": ""
                     }
                   },
                   {
                     "key": "apiDetailFolder.97715918",
                     "type": "apiDetailFolder",
-                    "name": "农产品",
+                    "name": "农产品5张表单申报上传报文",
                     "moduleId": 306844,
                     "children": [
                       {
@@ -11577,7 +12355,41 @@
                     ],
                     "folder": {
                       "id": 97715918,
-                      "name": "农产品",
+                      "name": "农产品5张表单申报上传报文",
+                      "moduleId": 306844,
+                      "docId": 0,
+                      "parentId": 92774138,
+                      "projectBranchId": 0,
+                      "shareSettings": {},
+                      "editorId": 1476015,
+                      "type": "http"
+                    }
+                  },
+                  {
+                    "key": "apiDetailFolder.92774172",
+                    "type": "apiDetailFolder",
+                    "name": "码表",
+                    "moduleId": 306844,
+                    "children": [
+                      {
+                        "key": "doc.9285645",
+                        "type": "doc",
+                        "name": "增值税码表",
+                        "moduleId": 306844,
+                        "children": [],
+                        "doc": {
+                          "id": 9285645,
+                          "name": "增值税码表",
+                          "moduleId": 306844,
+                          "folderId": 92774172,
+                          "tags": [],
+                          "sidebarTitle": ""
+                        }
+                      }
+                    ],
+                    "folder": {
+                      "id": 92774172,
+                      "name": "码表",
                       "moduleId": 306844,
                       "docId": 0,
                       "parentId": 92774138,
@@ -11596,7 +12408,7 @@
                   "parentId": 14012227,
                   "projectBranchId": 0,
                   "shareSettings": {},
-                  "editorId": 1442097,
+                  "editorId": 1476015,
                   "type": "http"
                 }
               },
@@ -12330,7 +13142,7 @@
               "parentId": 13304132,
               "projectBranchId": 0,
               "shareSettings": {},
-              "editorId": 1442097,
+              "editorId": 1476015,
               "type": "http"
             }
           },
@@ -12422,7 +13234,491 @@
           "parentId": 13281753,
           "projectBranchId": 0,
           "shareSettings": {},
-          "editorId": 1391922,
+          "editorId": 1442097,
+          "type": "http"
+        }
+      },
+      {
+        "key": "apiDetailFolder.97431657",
+        "type": "apiDetailFolder",
+        "name": "申报增值产品",
+        "moduleId": 306844,
+        "children": [
+          {
+            "key": "doc.9543012",
+            "type": "doc",
+            "name": "简介",
+            "moduleId": 0,
+            "children": [],
+            "doc": {
+              "id": 9543012,
+              "name": "简介",
+              "moduleId": 0,
+              "folderId": 97431657,
+              "tags": [],
+              "sidebarTitle": ""
+            }
+          },
+          {
+            "key": "apiDetailFolder.97431658",
+            "type": "apiDetailFolder",
+            "name": "未开具发票扣除凭证清单",
+            "moduleId": 306844,
+            "children": [
+              {
+                "key": "doc.9676791",
+                "type": "doc",
+                "name": "简介-对接指引",
+                "moduleId": 306844,
+                "children": [],
+                "doc": {
+                  "id": 9676791,
+                  "name": "简介-对接指引",
+                  "moduleId": 306844,
+                  "folderId": 97431658,
+                  "tags": [],
+                  "sidebarTitle": ""
+                }
+              },
+              {
+                "key": "apiDetailFolder.99950552",
+                "type": "apiDetailFolder",
+                "name": "回调接口",
+                "moduleId": 306844,
+                "children": [
+                  {
+                    "key": "apiDetail.537988518",
+                    "type": "apiDetail",
+                    "name": "异步任务执行结果回调",
+                    "moduleId": 306844,
+                    "children": [],
+                    "api": {
+                      "id": 537988518,
+                      "name": "异步任务执行结果回调",
+                      "moduleId": 306844,
+                      "type": "http",
+                      "method": "post",
+                      "path": "/服务商CallbackURL地址",
+                      "folderId": 99950552,
+                      "tags": [],
+                      "status": "released",
+                      "responsibleId": 2118003,
+                      "customApiFields": {},
+                      "editorId": 3099717
+                    }
+                  }
+                ],
+                "folder": {
+                  "id": 99950552,
+                  "name": "回调接口",
+                  "moduleId": 306844,
+                  "docId": 0,
+                  "parentId": 97431658,
+                  "projectBranchId": 0,
+                  "shareSettings": {},
+                  "editorId": 2118003,
+                  "type": "http"
+                }
+              },
+              {
+                "key": "apiDetail.524086132",
+                "type": "apiDetail",
+                "name": "未票清单税款所属期查询",
+                "moduleId": 306844,
+                "children": [],
+                "api": {
+                  "id": 524086132,
+                  "name": "未票清单税款所属期查询",
+                  "moduleId": 306844,
+                  "type": "http",
+                  "method": "post",
+                  "path": "/v2/invoice/tax/surcharge/skssqQuery",
+                  "folderId": 97431658,
+                  "tags": [],
+                  "status": "released",
+                  "responsibleId": 2118003,
+                  "customApiFields": {},
+                  "editorId": 2118003
+                }
+              },
+              {
+                "key": "apiDetail.524078209",
+                "type": "apiDetail",
+                "name": "扣除项目清单查询",
+                "moduleId": 306844,
+                "children": [],
+                "api": {
+                  "id": 524078209,
+                  "name": "扣除项目清单查询",
+                  "moduleId": 306844,
+                  "type": "http",
+                  "method": "post",
+                  "path": "/v2/invoice/tax/surcharge/kcxmqdQuery",
+                  "folderId": 97431658,
+                  "tags": [],
+                  "status": "released",
+                  "responsibleId": 2118003,
+                  "customApiFields": {},
+                  "editorId": 3600994
+                }
+              },
+              {
+                "key": "apiDetail.524086315",
+                "type": "apiDetail",
+                "name": "未票清单列表查询",
+                "moduleId": 306844,
+                "children": [],
+                "api": {
+                  "id": 524086315,
+                  "name": "未票清单列表查询",
+                  "moduleId": 306844,
+                  "type": "http",
+                  "method": "post",
+                  "path": "/v2/invoice/tax/surcharge/wpqdListQuery",
+                  "folderId": 97431658,
+                  "tags": [],
+                  "status": "released",
+                  "responsibleId": 2118003,
+                  "customApiFields": {},
+                  "editorId": 2118003
+                }
+              },
+              {
+                "key": "apiDetail.524086382",
+                "type": "apiDetail",
+                "name": "未票清单新建",
+                "moduleId": 306844,
+                "children": [],
+                "api": {
+                  "id": 524086382,
+                  "name": "未票清单新建",
+                  "moduleId": 306844,
+                  "type": "http",
+                  "method": "post",
+                  "path": "/v2/invoice/tax/surcharge/wpqdCreate",
+                  "folderId": 97431658,
+                  "tags": [],
+                  "status": "released",
+                  "responsibleId": 2118003,
+                  "customApiFields": {},
+                  "editorId": 2118003
+                }
+              },
+              {
+                "key": "apiDetail.527734835",
+                "type": "apiDetail",
+                "name": "未票清单修改",
+                "moduleId": 306844,
+                "children": [],
+                "api": {
+                  "id": 527734835,
+                  "name": "未票清单修改",
+                  "moduleId": 306844,
+                  "type": "http",
+                  "method": "post",
+                  "path": "/v2/invoice/tax/surcharge/wpqdUpdate",
+                  "folderId": 97431658,
+                  "tags": [],
+                  "status": "released",
+                  "responsibleId": 2118003,
+                  "customApiFields": {},
+                  "editorId": 2118003
+                }
+              },
+              {
+                "key": "apiDetail.527735608",
+                "type": "apiDetail",
+                "name": "未票清单删除",
+                "moduleId": 306844,
+                "children": [],
+                "api": {
+                  "id": 527735608,
+                  "name": "未票清单删除",
+                  "moduleId": 306844,
+                  "type": "http",
+                  "method": "post",
+                  "path": "/v2/invoice/tax/surcharge/wpqdDelete",
+                  "folderId": 97431658,
+                  "tags": [],
+                  "status": "released",
+                  "responsibleId": 2118003,
+                  "customApiFields": {},
+                  "editorId": 2118003
+                }
+              },
+              {
+                "key": "apiDetail.524086450",
+                "type": "apiDetail",
+                "name": "关联扣除凭证列表查询",
+                "moduleId": 306844,
+                "children": [],
+                "api": {
+                  "id": 524086450,
+                  "name": "关联扣除凭证列表查询",
+                  "moduleId": 306844,
+                  "type": "http",
+                  "method": "post",
+                  "path": "/v2/invoice/tax/surcharge/glkcpzListQuery",
+                  "folderId": 97431658,
+                  "tags": [],
+                  "status": "released",
+                  "responsibleId": 2118003,
+                  "customApiFields": {},
+                  "editorId": 3600994
+                }
+              },
+              {
+                "key": "apiDetail.524086490",
+                "type": "apiDetail",
+                "name": "关联扣除凭证新建",
+                "moduleId": 306844,
+                "children": [],
+                "api": {
+                  "id": 524086490,
+                  "name": "关联扣除凭证新建",
+                  "moduleId": 306844,
+                  "type": "http",
+                  "method": "post",
+                  "path": "/v2/invoice/tax/surcharge/glkcpzCreate",
+                  "folderId": 97431658,
+                  "tags": [],
+                  "status": "released",
+                  "responsibleId": 2118003,
+                  "customApiFields": {},
+                  "editorId": 2118003
+                }
+              },
+              {
+                "key": "apiDetail.527738156",
+                "type": "apiDetail",
+                "name": "关联扣除凭证修改",
+                "moduleId": 306844,
+                "children": [],
+                "api": {
+                  "id": 527738156,
+                  "name": "关联扣除凭证修改",
+                  "moduleId": 306844,
+                  "type": "http",
+                  "method": "post",
+                  "path": "/v2/invoice/tax/surcharge/glkcpzUpdate",
+                  "folderId": 97431658,
+                  "tags": [],
+                  "status": "released",
+                  "responsibleId": 2118003,
+                  "customApiFields": {},
+                  "editorId": 2118003
+                }
+              },
+              {
+                "key": "apiDetail.527738320",
+                "type": "apiDetail",
+                "name": "关联扣除凭证删除",
+                "moduleId": 306844,
+                "children": [],
+                "api": {
+                  "id": 527738320,
+                  "name": "关联扣除凭证删除",
+                  "moduleId": 306844,
+                  "type": "http",
+                  "method": "post",
+                  "path": "/v2/invoice/tax/surcharge/glkcpzDelete",
+                  "folderId": 97431658,
+                  "tags": [],
+                  "status": "released",
+                  "responsibleId": 2118003,
+                  "customApiFields": {},
+                  "editorId": 2118003
+                }
+              },
+              {
+                "key": "apiDetail.533381422",
+                "type": "apiDetail",
+                "name": "未票清单用途统计确认",
+                "moduleId": 306844,
+                "children": [],
+                "api": {
+                  "id": 533381422,
+                  "name": "未票清单用途统计确认",
+                  "moduleId": 306844,
+                  "type": "http",
+                  "method": "post",
+                  "path": "/v2/invoice/tax/surcharge/tjtj",
+                  "folderId": 97431658,
+                  "tags": [
+                    "发票归集"
+                  ],
+                  "status": "released",
+                  "responsibleId": 2118003,
+                  "customApiFields": {},
+                  "editorId": 3600994
+                }
+              },
+              {
+                "key": "apiDetail.524078210",
+                "type": "apiDetail",
+                "name": "用途确认统计信息查询",
+                "moduleId": 306844,
+                "children": [],
+                "api": {
+                  "id": 524078210,
+                  "name": "用途确认统计信息查询",
+                  "moduleId": 306844,
+                  "type": "http",
+                  "method": "post",
+                  "path": "/v2/invoice/tax/surcharge/tjxxQuery",
+                  "folderId": 97431658,
+                  "tags": [
+                    "发票归集"
+                  ],
+                  "status": "released",
+                  "responsibleId": 2118003,
+                  "customApiFields": {},
+                  "editorId": 2118003
+                }
+              },
+              {
+                "key": "apiDetail.527733378",
+                "type": "apiDetail",
+                "name": "异步任务结果查询",
+                "moduleId": 306844,
+                "children": [],
+                "api": {
+                  "id": 527733378,
+                  "name": "异步任务结果查询",
+                  "moduleId": 306844,
+                  "type": "http",
+                  "method": "post",
+                  "path": "/v2/invoice/tax/surcharge/asynResult",
+                  "folderId": 97431658,
+                  "tags": [
+                    "发票归集"
+                  ],
+                  "status": "released",
+                  "responsibleId": 2118003,
+                  "customApiFields": {},
+                  "editorId": 2118003
+                }
+              }
+            ],
+            "folder": {
+              "id": 97431658,
+              "name": "未开具发票扣除凭证清单",
+              "moduleId": 306844,
+              "docId": 0,
+              "parentId": 97431657,
+              "projectBranchId": 0,
+              "shareSettings": {},
+              "editorId": 2118003,
+              "type": "http"
+            }
+          },
+          {
+            "key": "apiDetailFolder.99664663",
+            "type": "apiDetailFolder",
+            "name": "互联网平台收入聚合查询",
+            "moduleId": 306844,
+            "children": [
+              {
+                "key": "doc.9676795",
+                "type": "doc",
+                "name": "简介-对接指引",
+                "moduleId": 306844,
+                "children": [],
+                "doc": {
+                  "id": 9676795,
+                  "name": "简介-对接指引",
+                  "moduleId": 306844,
+                  "folderId": 99664663,
+                  "tags": [],
+                  "sidebarTitle": ""
+                }
+              },
+              {
+                "key": "apiDetail.536391876",
+                "type": "apiDetail",
+                "name": "企业注册",
+                "moduleId": 306844,
+                "children": [],
+                "api": {
+                  "id": 536391876,
+                  "name": "企业注册",
+                  "moduleId": 306844,
+                  "type": "http",
+                  "method": "post",
+                  "path": "/v2/iit/declare/getCompanyRegisterInfo",
+                  "folderId": 99664663,
+                  "tags": [],
+                  "status": "released",
+                  "responsibleId": 0,
+                  "customApiFields": {},
+                  "editorId": 1476015
+                }
+              },
+              {
+                "key": "apiDetail.536392652",
+                "type": "apiDetail",
+                "name": "申报账密创建及修改",
+                "moduleId": 306844,
+                "children": [],
+                "api": {
+                  "id": 536392652,
+                  "name": "申报账密创建及修改",
+                  "moduleId": 306844,
+                  "type": "http",
+                  "method": "post",
+                  "path": "/v2/iit/check/checkPassword",
+                  "folderId": 99664663,
+                  "tags": [],
+                  "status": "released",
+                  "responsibleId": 0,
+                  "customApiFields": {},
+                  "editorId": 1476015
+                }
+              },
+              {
+                "key": "apiDetail.536393982",
+                "type": "apiDetail",
+                "name": "互联网平台收入获取",
+                "moduleId": 306844,
+                "children": [],
+                "api": {
+                  "id": 536393982,
+                  "name": "互联网平台收入获取",
+                  "moduleId": 306844,
+                  "type": "http",
+                  "method": "post",
+                  "path": "/v2/hlwpt/data/getPlatformIncome",
+                  "folderId": 99664663,
+                  "tags": [],
+                  "status": "released",
+                  "responsibleId": 0,
+                  "customApiFields": {},
+                  "editorId": 1442097
+                }
+              }
+            ],
+            "folder": {
+              "id": 99664663,
+              "name": "互联网平台收入聚合查询",
+              "moduleId": 306844,
+              "docId": 0,
+              "parentId": 97431657,
+              "projectBranchId": 0,
+              "shareSettings": {},
+              "editorId": 1476015,
+              "type": "http"
+            }
+          }
+        ],
+        "folder": {
+          "id": 97431657,
+          "name": "申报增值产品",
+          "moduleId": 306844,
+          "docId": 0,
+          "parentId": 13281753,
+          "projectBranchId": 0,
+          "shareSettings": {},
+          "editorId": 1476015,
           "type": "http"
         }
       },
@@ -13107,7 +14403,7 @@
                       "status": "released",
                       "responsibleId": 0,
                       "customApiFields": {},
-                      "editorId": 3222025
+                      "editorId": 1452584
                     }
                   },
                   {
@@ -13563,7 +14859,7 @@
                       "status": "released",
                       "responsibleId": 0,
                       "customApiFields": {},
-                      "editorId": 3222025
+                      "editorId": 2795319
                     }
                   },
                   {
@@ -13584,7 +14880,7 @@
                       "status": "released",
                       "responsibleId": 0,
                       "customApiFields": {},
-                      "editorId": 493303
+                      "editorId": 2795319
                     }
                   },
                   {
@@ -14273,7 +15569,7 @@
                       "status": "released",
                       "responsibleId": 0,
                       "customApiFields": {},
-                      "editorId": 493303
+                      "editorId": 3222025
                     }
                   },
                   {
@@ -14569,12 +15865,12 @@
                   {
                     "key": "apiDetail.433483777",
                     "type": "apiDetail",
-                    "name": "个人代开发票明细查询",
+                    "name": "扣缴个税-个人代开发票明细查询",
                     "moduleId": 306844,
                     "children": [],
                     "api": {
                       "id": 433483777,
-                      "name": "个人代开发票明细查询",
+                      "name": "扣缴个税-个人代开发票明细查询",
                       "moduleId": 306844,
                       "type": "http",
                       "method": "post",
@@ -14584,7 +15880,49 @@
                       "status": "released",
                       "responsibleId": 0,
                       "customApiFields": {},
-                      "editorId": 493303
+                      "editorId": 3222025
+                    }
+                  },
+                  {
+                    "key": "apiDetail.541555015",
+                    "type": "apiDetail",
+                    "name": "扣缴增值税-个人代开发票明细查询",
+                    "moduleId": 306844,
+                    "children": [],
+                    "api": {
+                      "id": 541555015,
+                      "name": "扣缴增值税-个人代开发票明细查询",
+                      "moduleId": 306844,
+                      "type": "http",
+                      "method": "post",
+                      "path": "/v2/iit/kjzzs/grdkfpmxcx",
+                      "folderId": 59973166,
+                      "tags": [],
+                      "status": "released",
+                      "responsibleId": 0,
+                      "customApiFields": {},
+                      "editorId": 1452584
+                    }
+                  },
+                  {
+                    "key": "apiDetail.541555071",
+                    "type": "apiDetail",
+                    "name": "扣缴增值税-个人代开发票明细查询反馈",
+                    "moduleId": 306844,
+                    "children": [],
+                    "api": {
+                      "id": 541555071,
+                      "name": "扣缴增值税-个人代开发票明细查询反馈",
+                      "moduleId": 306844,
+                      "type": "http",
+                      "method": "post",
+                      "path": "/v2/iit/kjzzs/getGrdkfpmxcxFeedback",
+                      "folderId": 59973166,
+                      "tags": [],
+                      "status": "released",
+                      "responsibleId": 0,
+                      "customApiFields": {},
+                      "editorId": 1452584
                     }
                   }
                 ],
@@ -14596,7 +15934,7 @@
                   "parentId": 54463240,
                   "projectBranchId": 0,
                   "shareSettings": {},
-                  "editorId": 3222025,
+                  "editorId": 1452584,
                   "type": "http"
                 }
               },
@@ -16234,7 +17572,7 @@
                   "status": "released",
                   "responsibleId": 0,
                   "customApiFields": {},
-                  "editorId": 3222025
+                  "editorId": 493303
                 }
               },
               {
@@ -16359,27 +17697,6 @@
                   "responsibleId": 0,
                   "customApiFields": {},
                   "editorId": 493303
-                }
-              },
-              {
-                "key": "apiDetail.379944685",
-                "type": "apiDetail",
-                "name": "月度缴费工资调整 ",
-                "moduleId": 306844,
-                "children": [],
-                "api": {
-                  "id": 379944685,
-                  "name": "月度缴费工资调整 ",
-                  "moduleId": 306844,
-                  "type": "http",
-                  "method": "post",
-                  "path": "/v2/shbx/declare/adjustMonthlyPaymentSalary",
-                  "folderId": 71473594,
-                  "tags": [],
-                  "status": "released",
-                  "responsibleId": 0,
-                  "customApiFields": {},
-                  "editorId": 1442097
                 }
               },
               {
@@ -17783,7 +19100,7 @@
                       "status": "released",
                       "responsibleId": 0,
                       "customApiFields": {},
-                      "editorId": 3222025
+                      "editorId": 493303
                     }
                   },
                   {
@@ -18757,7 +20074,7 @@
       "parentId": 0,
       "projectBranchId": 0,
       "shareSettings": {},
-      "editorId": 2795319,
+      "editorId": 1442097,
       "type": "http"
     }
   },
@@ -19024,7 +20341,7 @@
                   "status": "released",
                   "responsibleId": 0,
                   "customApiFields": {},
-                  "editorId": 2118003
+                  "editorId": 2795319
                 }
               }
             ],
@@ -19841,11 +21158,41 @@
             }
           },
           {
+            "key": "doc.9746507",
+            "type": "doc",
+            "name": "支持能力汇总",
+            "moduleId": 306844,
+            "children": [],
+            "doc": {
+              "id": 9746507,
+              "name": "支持能力汇总",
+              "moduleId": 306844,
+              "folderId": 21360308,
+              "tags": [],
+              "sidebarTitle": ""
+            }
+          },
+          {
             "key": "apiDetailFolder.37608788",
             "type": "apiDetailFolder",
             "name": "业务码表",
             "moduleId": 306844,
             "children": [
+              {
+                "key": "doc.4223483",
+                "type": "doc",
+                "name": "解析表结构详情附录",
+                "moduleId": 306844,
+                "children": [],
+                "doc": {
+                  "id": 4223483,
+                  "name": "解析表结构详情附录",
+                  "moduleId": 306844,
+                  "folderId": 37608788,
+                  "tags": [],
+                  "sidebarTitle": ""
+                }
+              },
               {
                 "key": "doc.3017220",
                 "type": "doc",
@@ -19870,7 +21217,7 @@
               "parentId": 21360308,
               "projectBranchId": 0,
               "shareSettings": {},
-              "editorId": 2795319,
+              "editorId": 1476015,
               "type": "http"
             }
           },
@@ -19946,21 +21293,6 @@
             "moduleId": 306844,
             "children": [
               {
-                "key": "doc.4223483",
-                "type": "doc",
-                "name": "解析表结构详情附录",
-                "moduleId": 306844,
-                "children": [],
-                "doc": {
-                  "id": 4223483,
-                  "name": "解析表结构详情附录",
-                  "moduleId": 306844,
-                  "folderId": 96093556,
-                  "tags": [],
-                  "sidebarTitle": ""
-                }
-              },
-              {
                 "key": "apiDetail.148769453",
                 "type": "apiDetail",
                 "name": "发起企业数据采集",
@@ -19980,7 +21312,7 @@
                   "status": "released",
                   "responsibleId": 1910680,
                   "customApiFields": {},
-                  "editorId": 1476015
+                  "editorId": 1564651
                 }
               }
             ],
@@ -20045,7 +21377,7 @@
                   "status": "released",
                   "responsibleId": 887900,
                   "customApiFields": {},
-                  "editorId": 1476015
+                  "editorId": 1910680
                 }
               },
               {
@@ -20068,7 +21400,7 @@
                   "status": "released",
                   "responsibleId": 887900,
                   "customApiFields": {},
-                  "editorId": 1476015
+                  "editorId": 1910680
                 }
               },
               {
@@ -20116,7 +21448,7 @@
           "parentId": 28154721,
           "projectBranchId": 0,
           "shareSettings": {},
-          "editorId": 2795319,
+          "editorId": 1476015,
           "type": "http"
         }
       },
@@ -21033,7 +22365,7 @@
                       "status": "released",
                       "responsibleId": 0,
                       "customApiFields": {},
-                      "editorId": 2795319
+                      "editorId": 1564651
                     }
                   }
                 ],
@@ -21484,6 +22816,21 @@
         "name": "发票产品升级说明",
         "moduleId": 306844,
         "children": [
+          {
+            "key": "doc.9627270",
+            "type": "doc",
+            "name": "2026年10月发布内容",
+            "moduleId": 306844,
+            "children": [],
+            "doc": {
+              "id": 9627270,
+              "name": "2026年10月发布内容",
+              "moduleId": 306844,
+              "folderId": 36975595,
+              "tags": [],
+              "sidebarTitle": ""
+            }
+          },
           {
             "key": "doc.9522414",
             "type": "doc",
@@ -21958,6 +23305,36 @@
         "moduleId": 306844,
         "children": [
           {
+            "key": "doc.9759005",
+            "type": "doc",
+            "name": "2026年11月发布内容",
+            "moduleId": 306844,
+            "children": [],
+            "doc": {
+              "id": 9759005,
+              "name": "2026年11月发布内容",
+              "moduleId": 306844,
+              "folderId": 36975649,
+              "tags": [],
+              "sidebarTitle": ""
+            }
+          },
+          {
+            "key": "doc.9647497",
+            "type": "doc",
+            "name": "2026年10月发布内容",
+            "moduleId": 306844,
+            "children": [],
+            "doc": {
+              "id": 9647497,
+              "name": "2026年10月发布内容",
+              "moduleId": 306844,
+              "folderId": 36975649,
+              "tags": [],
+              "sidebarTitle": ""
+            }
+          },
+          {
             "key": "doc.9533345",
             "type": "doc",
             "name": "2026年9月发布内容",
@@ -22412,6 +23789,36 @@
         "moduleId": 306844,
         "children": [
           {
+            "key": "doc.9766604",
+            "type": "doc",
+            "name": "2026年11月发布内容",
+            "moduleId": 306844,
+            "children": [],
+            "doc": {
+              "id": 9766604,
+              "name": "2026年11月发布内容",
+              "moduleId": 306844,
+              "folderId": 51135865,
+              "tags": [],
+              "sidebarTitle": ""
+            }
+          },
+          {
+            "key": "doc.9647875",
+            "type": "doc",
+            "name": "2026年10月发布内容",
+            "moduleId": 306844,
+            "children": [],
+            "doc": {
+              "id": 9647875,
+              "name": "2026年10月发布内容",
+              "moduleId": 306844,
+              "folderId": 51135865,
+              "tags": [],
+              "sidebarTitle": ""
+            }
+          },
+          {
             "key": "doc.9403824",
             "type": "doc",
             "name": "2026年8月发布内容",
@@ -22625,6 +24032,21 @@
         "name": "个税升级说明",
         "moduleId": 306844,
         "children": [
+          {
+            "key": "doc.9648182",
+            "type": "doc",
+            "name": "2026年10月发版内容",
+            "moduleId": 306844,
+            "children": [],
+            "doc": {
+              "id": 9648182,
+              "name": "2026年10月发版内容",
+              "moduleId": 306844,
+              "folderId": 51136010,
+              "tags": [],
+              "sidebarTitle": ""
+            }
+          },
           {
             "key": "doc.9532009",
             "type": "doc",
@@ -22944,6 +24366,21 @@
         "name": "社保升级说明",
         "moduleId": 306844,
         "children": [
+          {
+            "key": "doc.9652660",
+            "type": "doc",
+            "name": "2026年10月发版内容",
+            "moduleId": 306844,
+            "children": [],
+            "doc": {
+              "id": 9652660,
+              "name": "2026年10月发版内容",
+              "moduleId": 306844,
+              "folderId": 70341429,
+              "tags": [],
+              "sidebarTitle": ""
+            }
+          },
           {
             "key": "doc.9532737",
             "type": "doc",
@@ -23350,6 +24787,36 @@
         "moduleId": 306844,
         "children": [
           {
+            "key": "doc.9711807",
+            "type": "doc",
+            "name": "2026年11月发布内容",
+            "moduleId": 306844,
+            "children": [],
+            "doc": {
+              "id": 9711807,
+              "name": "2026年11月发布内容",
+              "moduleId": 306844,
+              "folderId": 51136061,
+              "tags": [],
+              "sidebarTitle": ""
+            }
+          },
+          {
+            "key": "doc.9652807",
+            "type": "doc",
+            "name": "2026年10月发布内容",
+            "moduleId": 306844,
+            "children": [],
+            "doc": {
+              "id": 9652807,
+              "name": "2026年10月发布内容",
+              "moduleId": 306844,
+              "folderId": 51136061,
+              "tags": [],
+              "sidebarTitle": ""
+            }
+          },
+          {
             "key": "doc.9533372",
             "type": "doc",
             "name": "2026年9月发布内容 ",
@@ -23476,7 +24943,7 @@
       "parentId": 0,
       "projectBranchId": 0,
       "shareSettings": {},
-      "editorId": 1476015,
+      "editorId": 3222025,
       "type": "http"
     }
   },
@@ -23601,7 +25068,7 @@
                       "status": "released",
                       "responsibleId": 0,
                       "customApiFields": {},
-                      "editorId": 1564651
+                      "editorId": 2795319
                     }
                   }
                 ],
@@ -23660,7 +25127,7 @@
                       "status": "released",
                       "responsibleId": 0,
                       "customApiFields": {},
-                      "editorId": 1564651
+                      "editorId": 2795319
                     }
                   },
                   {

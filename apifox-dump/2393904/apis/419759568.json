@@ -337,12 +337,12 @@
             "xsf_dz": {
               "type": "string",
               "title": "销方地址",
-              "description": "开票方为二手车市场时必填；反向开具时必填。"
+              "description": "开票方为二手车市场/二手车拍卖企业时必填；反向开具时必填。"
             },
             "xsf_dh": {
               "type": "string",
               "title": "销方电话",
-              "description": "开票方为二手车市场时必填；反向开具时必填。"
+              "description": "开票方为二手车市场/二手车拍卖企业时必填；反向开具时必填。"
             },
             "xsf_yhmc": {
               "type": "string",
@@ -358,7 +358,7 @@
                 "null"
               ],
               "title": "购买方地址",
-              "description": "开票方为二手车市场时必填；正向开具时必填。"
+              "description": "开票方为二手车市场/二手车拍卖企业时必填；正向开具时必填。"
             },
             "gmf_dh": {
               "type": [
@@ -366,7 +366,7 @@
                 "null"
               ],
               "title": "购买方电话",
-              "description": "开票方为二手车市场时必填；正向开具时必填。"
+              "description": "开票方为二手车市场/二手车拍卖企业时必填；正向开具时必填。"
             },
             "gmf_yhmc": {
               "type": [
@@ -422,7 +422,7 @@
                 {
                   "value": "52",
                   "name": "反向开具",
-                  "description": ""
+                  "description": "仅二手车经营单位支持反向开具"
                 }
               ]
             },
@@ -452,136 +452,6 @@
             "skr": {
               "type": "string",
               "title": "收款人"
-            },
-            "cezslxDm": {
-              "type": "string",
-              "title": "差额开票代码 ",
-              "description": "01: 全额 \n02: 差额"
-            },
-            "cepzmxList": {
-              "type": "array",
-              "items": {
-                "type": "object",
-                "properties": {
-                  "fpdm": {
-                    "type": "string",
-                    "title": "发票代码"
-                  },
-                  "fphm": {
-                    "type": "string",
-                    "title": "数电票号码"
-                  },
-                  "zzfphm": {
-                    "type": "string",
-                    "title": "发票号码"
-                  },
-                  "pzhm": {
-                    "type": "string",
-                    "title": "凭证号码"
-                  },
-                  "kjrq": {
-                    "type": "string",
-                    "title": "开具日期"
-                  },
-                  "bz": {
-                    "type": "string",
-                    "title": "备注"
-                  },
-                  "bckcje": {
-                    "type": "string",
-                    "title": "本次扣除金额"
-                  },
-                  "pzhjje": {
-                    "type": "string",
-                    "title": "凭证合计金额"
-                  },
-                  "pzlx": {
-                    "type": "string",
-                    "title": "凭证类型",
-                    "enum": [
-                      "10",
-                      "11",
-                      "12",
-                      "13",
-                      "14",
-                      "15",
-                      "16",
-                      "05",
-                      "06",
-                      "09"
-                    ],
-                    "x-apifox-enum": [
-                      {
-                        "name": "",
-                        "value": "10",
-                        "description": "专用发票"
-                      },
-                      {
-                        "name": "",
-                        "value": "11",
-                        "description": "普通发票"
-                      },
-                      {
-                        "name": "",
-                        "value": "12",
-                        "description": "海关进口增值税专用缴款书"
-                      },
-                      {
-                        "name": "",
-                        "value": "13",
-                        "description": "航空运输电子客票行程单"
-                      },
-                      {
-                        "name": "",
-                        "value": "14",
-                        "description": "铁路电子客票"
-                      },
-                      {
-                        "name": "",
-                        "value": "15",
-                        "description": "税收完税证明（契税）"
-                      },
-                      {
-                        "name": "",
-                        "value": "16",
-                        "description": "中央非税收入统一票据（土地出让金）"
-                      },
-                      {
-                        "name": "",
-                        "value": "05",
-                        "description": "财政票据"
-                      },
-                      {
-                        "name": "",
-                        "value": "06",
-                        "description": "法院裁决书"
-                      },
-                      {
-                        "value": "09",
-                        "name": "",
-                        "description": "其他扣除凭证"
-                      }
-                    ]
-                  }
-                },
-                "x-apifox-orders": [
-                  "pzlx",
-                  "fphm",
-                  "fpdm",
-                  "zzfphm",
-                  "pzhm",
-                  "kjrq",
-                  "bz",
-                  "bckcje",
-                  "pzhjje"
-                ],
-                "required": [
-                  "bckcje",
-                  "pzhjje"
-                ]
-              },
-              "title": "差额明细列表",
-              "description": "1、凭证类型代码：10专用发票、11普通发票、12海关进口增值税专用缴款书、13航空运输电子客票行程单、14铁路电子客票、15税收完税证明（契税）、16中央非税收入统一票据（土地出让金）、05财政票据、06法院裁决书、09其他扣除凭证。专用发票栏包括电子发票服务平台和增值税发票管理系统开具的增值税专用发票（含电子）、机动车销售统一发票。普通发票栏包括电子发票服务平台和增值税发票管理系统开具的普通发票（含电子）、二手车销售统一发票。\n2、当凭证类型为“专用发票”、“普通发票”时，必须录入数电发票号码或发票代码、发票号码、开具日期、凭证合计金额、本次扣除金额。若为数电发票（含电子发票和纸质发票）时，则必须录入数电发票号码；若为税控发票时，必须录入发票代码、发票号码。\n3、当凭证类型为“海关进口增值税专用缴款书”时，必须录入凭证号码、开具日期、凭证合计金额、本次扣除金额。\n4、当凭证类型为“航空运输电子客票行程单”、“铁路电子客票”时，则必须录入数电发票号码、凭证合计金额、本次扣除金额。\n5、当凭证类型为“税收完税证明（契税）”时，必须录入凭证号码、凭证合计金额、本次扣除金额。\n6、当凭证类型为“中央非税收入统一票据（土地出让金）”时，必须录入发票代码、凭证号码、凭证合计金额、本次扣除金额。\n7、当凭证类型为“财政票据”、“法院裁决书”时，必须录入凭证号码、凭证合计金额、本次扣除金额。\n8、当凭证类型为“其他扣除凭证”时，必须录入凭证合计金额、本次扣除金额。其他扣除凭证“备注”录入凭证名称，包括：劳务派遣员工工资、福利和为其办理社会保险及住房公积金。\n9、开具日期：精确到日，示例“2022-02-01”。"
             },
             "wjgs": {
               "type": "string",
@@ -641,11 +511,6 @@
               },
               "title": "附加要素列表"
             },
-            "kdsbzConfirm": {
-              "type": "string",
-              "title": "建筑服务发生地与销售方注册地址不在同一县市提示",
-              "description": "\"0\" 弹出上述提示 \"1\"忽略提示开票 默认0"
-            },
             "sfzsgmfdzdh": {
               "type": "string",
               "title": "是否展示购买方地址电话 1 展示 0或空不展示"
@@ -653,44 +518,6 @@
             "sfzsxsfdzdh": {
               "type": "string",
               "title": "是否展示销售方地址电话 1 展示 0或空不展示"
-            },
-            "dfgtgmbq": {
-              "type": "string",
-              "title": "多方共同购买标识",
-              "description": "Y/N 不填默认N，不动产销售信息时使用"
-            },
-            "gtgmxxes": {
-              "type": "array",
-              "items": {
-                "type": "object",
-                "properties": {
-                  "gtgmf": {
-                    "type": "string",
-                    "title": "共同购买方"
-                  },
-                  "zjlx": {
-                    "type": "string",
-                    "description": " * 101,组织机构代码证      * 102,营业执照      * 103,税务登记证      * 199,其他单位证件      * 201,居民身份证      * 202,军官证      * 203,武警警官证      * 204,士兵证      * 205,军队离退休干部证      * 206,残疾人证      * 207,残疾军人证（1-8级）      * 208,外国护照      * 210,港澳居民来往内地通行证      * 212,中华人民共和国往来港澳通行证      * 213,台湾居民来往大陆通行证      * 214,大陆居民往来台湾通行证      * 215,外国人居留证      * 216,外交官证      * 217,使（领事）馆证      * 218,海员证      * 219,香港永久性居民身份证      * 220,台湾身份证      * 221,澳门特别行政区永久性居民身份证      * 222,外国人身份证件      * 224,就业失业登记证      * 225,退休证      * 226,离休证      * 227,中国护照      * 228,城镇退役士兵自谋职业证      * 229,随军家属身份证明      * 230,中国人民解放军军官转业证书      * 231,中国人民解放军义务兵退出现役证      * 232,中国人民解放军士官退出现役证      * 233,外国人永久居留身份证（外国人永久居留证）      * 234,就业创业证      * 235,香港特别行政区护照      * 236,澳门特别行政区护照      * 237,中华人民共和国港澳居民居住证      * 238,中华人民共和国台湾居民居住证      * 239,《中华人民共和国外国人工作许可证》（A类）      * 240,《中华人民共和国外国人工作许可证》（B类）      * 241,《中华人民共和国外国人工作许可证》（C类）      * 291,医学出生证明      * 299,其他个人证件",
-                    "title": "证件类型     "
-                  },
-                  "zjhm": {
-                    "type": "string",
-                    "title": "证件号码"
-                  }
-                },
-                "x-apifox-orders": [
-                  "gtgmf",
-                  "zjlx",
-                  "zjhm"
-                ],
-                "required": [
-                  "gtgmf",
-                  "zjlx",
-                  "zjhm"
-                ]
-              },
-              "title": "多方共同购买方信息",
-              "description": "不动产销售信息选中多方购买标识此项必填"
             },
             "zfxxes": {
               "type": "array",
@@ -2302,11 +2129,6 @@
               "type": "string",
               "title": "经办人纳税人识别号"
             },
-            "jazslxDm": {
-              "type": "string",
-              "title": "减按征收类型代码",
-              "description": "01：个人出租住房；03：销售自己使用过的固定资产；05: 住房租赁；"
-            },
             "fpdm": {
               "type": "string",
               "title": "发票代码",
@@ -2360,12 +2182,8 @@
             "fhr",
             "skr",
             "hsslbs",
-            "jazslxDm",
             "gfxx_confirm",
             "kjje_confirm",
-            "kdsbzConfirm",
-            "dfgtgmbq",
-            "gtgmxxes",
             "zfxxes",
             "xmmx",
             "01KJBZZV4V9D45F3SNKVT7K90Z",
@@ -2374,8 +2192,6 @@
             "sfzsxsfyhzh",
             "sfzsgmfdzdh",
             "sfzsxsfdzdh",
-            "cezslxDm",
-            "cepzmxList",
             "wjgs",
             "fjxxList",
             "jbrxm",
@@ -2626,7 +2442,7 @@
     "value": "// 获取自动 Mock 出来的数据\r\n//var responseJson = $$.mockResponse.json();\r\n\r\nvar responseJson = {\r\n\t\"kplx\": \"0\",\r\n\t\"kplsh\": \"202407211032369994199505\",\r\n\t\"gmfNsrsbh\": \"913717247242887403\",\r\n\t\"gmfNsrmc\": \"华夏天地测试有限公司\",\r\n\t\"xsfNsrsbh\": \"91110103445668409Q\",\r\n\t\"xsfNsrmc\": \"华夏测试有限公司\",\r\n\t\"fplxdm\": \"030\",\r\n\t\"kprq\": \"\",\r\n\t\"jshj\": 5499.22,\r\n\t\"fphm\": \"\",\r\n\t\"pdf_url\": \"http://qxy-oss-robot-product.oss-cn-beijing.aliyuncs.com/ARCHIVE/dzfp_25952000000193124888_%E5%8D%8E%E5%A4%8F%E6%B5%8B%E8%AF%95%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8_0250917105310.pdf?Expires=1768450871&OSSAccessKeyId=<ALIBABA_ACCESS_KEY_ID>&Signature=ohqhrow3OBpVaVOchQVyiguQB%2F0%3D\",\r\n\t\"ofd_url\": \"http://qxy-oss-robot-product.oss-cn-beijing.aliyuncs.com/ARCHIVE/dzfp_25952000000193124888_%E5%8D%8E%E5%A4%8F%E6%B5%8B%E8%AF%95%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8_0250917105310.ofd?Expires=1768449469&OSSAccessKeyId=<ALIBABA_ACCESS_KEY_ID>&Signature=YthNLaDzcv9XPKl%2BZALiUxXNVoE%3D\",\r\n\t\"xml_url\": \"http://qxy-oss-robot-product.oss-cn-beijing.aliyuncs.com/ARCHIVE/dzfp_25952000000193124888_%E5%8D%8E%E5%A4%8F%E6%B5%8B%E8%AF%95%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8_0250917105310.zip?Expires=1768451030&OSSAccessKeyId=<ALIBABA_ACCESS_KEY_ID>&Signature=wORRt6vupfgiaL6jIrPN%2FwFY790%3D\"\r\n\t\r\n};\r\nlet numberArray = [1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0];\r\nvar randomstr = \"\";\r\nfor(var i = 0;i<18;i++){\r\n\tvar index = Math.floor(Math.random(0,9)*10);\r\n\trandomstr = randomstr + numberArray[index];\r\n}\r\nvar fphm = '99' + randomstr;\r\n//var fphm = '99' + '' + Math.floor(Math.random() * 1000000000000000000);\r\nvar kplsh = Math.floor(Math.random() * 1000000000000000000000000).toLocaleString().replace(/,/g,\"\");\r\nconst now = new Date();\r\nconst timezoneOffset = now.getTimezoneOffset(); // 本地与 UTC 的分钟差\r\nconst shkOffset = 480; // 纽约为 UTC-5，单位为分钟\r\nconst shDate = new Date(now.getTime() + (timezoneOffset + shkOffset) * 60000);\r\nconst year = shDate.getFullYear().toString().padStart(4, '0');\r\nconst month = (shDate.getMonth() + 1).toString().padStart(2, '0');\r\nconst day = shDate.getDate().toString().padStart(2, '0');\r\nconst hour = shDate.getHours().toString().padStart(2, '0');\r\nconst minute = shDate.getMinutes().toString().padStart(2, '0');\r\nconst second = shDate.getSeconds().toString().padStart(2, '0');\r\nvar kprq = `${year}-${month}-${day} ${hour}:${minute}:${second}`;\r\nresponseJson.kprq = kprq;\r\nresponseJson.fphm = fphm;\r\nresponseJson.kplsh = kplsh;\r\n// 将修改后的 json 写入 $$.mockResponse\r\n$$.mockResponse.setBody(responseJson);"
   },
   "createdAt": "2026-02-26T02:55:59.000Z",
-  "updatedAt": "2026-07-14T09:00:21.000Z",
+  "updatedAt": "2026-11-02T09:09:02.000Z",
   "creatorId": 3099717,
   "editorId": 3099717,
   "creatorUserId": 3099717,

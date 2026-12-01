@@ -1,0 +1,345 @@
+{
+  "id": 536393982,
+  "name": "互联网平台收入获取",
+  "type": "http",
+  "serverId": "",
+  "preProcessors": [
+    {
+      "type": "commonScript",
+      "data": [
+        408221
+      ],
+      "defaultEnable": true,
+      "enable": true,
+      "id": "oOEiBQe4cBNQLuV9jOeU1",
+      "executionTiming": "prerequest"
+    }
+  ],
+  "postProcessors": [],
+  "inheritPreProcessors": {},
+  "inheritPostProcessors": {},
+  "description": "## 接口描述\n\n \n\n## 错误码\n\n| **错误代码** | **错误信息**\t | **解决方案**|\n| --- | --- | --- |\n| 4003 | 没有找到对应的企业！ |\n| 4002 | aggOrgId请求参数不能为空！ |\n| 4111 | 纳税人税号不能为空！|\n| 4111 | 地区编号不能为空！|",
+  "operationId": "",
+  "sourceUrl": "",
+  "method": "post",
+  "path": "/v2/hlwpt/data/getPlatformIncome",
+  "tags": [],
+  "status": "released",
+  "requestBody": {
+    "type": "application/json",
+    "parameters": [],
+    "jsonSchema": {
+      "type": "object",
+      "properties": {
+        "aggOrgId": {
+          "type": "string",
+          "description": "订购产品息接口返回的 aggOrgId",
+          "title": "企业ID"
+        },
+        "accountId": {
+          "type": "string",
+          "title": "账号id"
+        },
+        "cxnyq": {
+          "type": "string",
+          "title": "请求月份起",
+          "description": "格式：yyyyMM ，不小于202507且不支持起止时间跨年"
+        },
+        "cxnyz": {
+          "type": "string",
+          "title": "请求月份止\t",
+          "description": "格式：yyyyMM ，不小于202507且不支持起止时间跨年"
+        }
+      },
+      "required": [
+        "aggOrgId",
+        "accountId",
+        "cxnyq",
+        "cxnyz"
+      ],
+      "x-apifox-orders": [
+        "aggOrgId",
+        "accountId",
+        "cxnyq",
+        "cxnyz"
+      ]
+    },
+    "required": false,
+    "mediaType": "",
+    "examples": [],
+    "oasExtensions": ""
+  },
+  "parameters": {
+    "query": [],
+    "path": [],
+    "cookie": [],
+    "header": [
+      {
+        "required": true,
+        "description": "",
+        "type": "string",
+        "id": "QC9t2uwmMc",
+        "enable": true,
+        "name": "Content-Type",
+        "sampleValue": "application/json"
+      },
+      {
+        "required": true,
+        "description": "通过调用access_token接口返回的access_token值",
+        "type": "string",
+        "id": "HDGNYv524W",
+        "enable": true,
+        "name": "access_token",
+        "sampleValue": "{{access_token}}"
+      },
+      {
+        "required": true,
+        "description": "当前时间转为的毫秒数",
+        "type": "string",
+        "id": "H0dlkTCZDB",
+        "enable": true,
+        "name": "req_date",
+        "sampleValue": "{{req_date}}"
+      },
+      {
+        "required": true,
+        "description": "签名算法得到的签名",
+        "type": "string",
+        "id": "m3kJkPvWbv",
+        "enable": true,
+        "name": "req_sign",
+        "sampleValue": "{{req_sign}}"
+      }
+    ]
+  },
+  "commonParameters": {
+    "query": [],
+    "body": [],
+    "cookie": [],
+    "header": [
+      {
+        "name": "Content-Type"
+      },
+      {
+        "name": "access_token"
+      },
+      {
+        "name": "req_date"
+      },
+      {
+        "name": "req_sign"
+      }
+    ]
+  },
+  "auth": {},
+  "responses": [
+    {
+      "id": 590394116,
+      "name": "成功",
+      "code": 200,
+      "contentType": "json",
+      "jsonSchema": {
+        "type": "object",
+        "x-apifox-refs": {},
+        "x-apifox-orders": [
+          "reqId",
+          "code",
+          "success",
+          "message",
+          "data"
+        ],
+        "properties": {
+          "code": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "title": "错误码",
+            "description": "错误码"
+          },
+          "data": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "description": "数据（按月返回的收入/开票/工资统计行）",
+            "items": {
+              "type": "object",
+              "x-apifox-refs": {},
+              "x-apifox-orders": [
+                "ssyf",
+                "byzzsr",
+                "byfpkj",
+                "byptbssr",
+                "zzssrze",
+                "yysr",
+                "fpkjze",
+                "ptbssrze",
+                "byfpjsze",
+                "bygxkj",
+                "fpjsze",
+                "gxkjhj"
+              ],
+              "properties": {
+                "ssyf": {
+                  "type": "string",
+                  "title": "所属月份",
+                  "description": "年月，格式 yyyy-MM，如 2026-07"
+                },
+                "byzzsr": {
+                  "type": "string",
+                  "title": "本月增值税申报收入",
+                  "description": "数值，保留两位小数"
+                },
+                "byfpkj": {
+                  "type": "string",
+                  "title": "本月发票开具收入",
+                  "description": "数值，保留两位小数"
+                },
+                "byptbssr": {
+                  "type": "string",
+                  "title": "本月平台报送收入",
+                  "description": "数值，保留两位小数"
+                },
+                "zzssrze": {
+                  "type": "string",
+                  "title": "本年累计增值税申报收入",
+                  "description": "数值，保留两位小数"
+                },
+                "yysr": {
+                  "type": "string",
+                  "title": "本年累计企业所得税申报收入",
+                  "description": "数值，保留两位小数"
+                },
+                "fpkjze": {
+                  "type": "string",
+                  "title": "本年发票开具收入",
+                  "description": "数值，保留两位小数"
+                },
+                "ptbssrze": {
+                  "type": "string",
+                  "title": "本年累计平台报送收入",
+                  "description": "数值，保留两位小数"
+                },
+                "byfpjsze": {
+                  "type": "string",
+                  "title": "本月发票接收金额",
+                  "description": "数值，保留两位小数"
+                },
+                "bygxkj": {
+                  "type": "string",
+                  "title": "本月工资申报金额",
+                  "description": "数值，保留两位小数"
+                },
+                "fpjsze": {
+                  "type": "string",
+                  "title": "本年累计发票接收金额",
+                  "description": "数值，保留两位小数"
+                },
+                "gxkjhj": {
+                  "type": "string",
+                  "title": "本年累计工资申报金额",
+                  "description": "数值，保留两位小数"
+                }
+              },
+              "required": [
+                "ssyf",
+                "byzzsr",
+                "byfpkj",
+                "byptbssr",
+                "zzssrze",
+                "yysr",
+                "fpkjze",
+                "ptbssrze",
+                "byfpjsze",
+                "bygxkj",
+                "fpjsze",
+                "gxkjhj"
+              ]
+            }
+          },
+          "success": {
+            "type": "boolean",
+            "title": "是否成功标记",
+            "description": "接口是否成功（是否发生业务异常）"
+          },
+          "reqId": {
+            "type": "string",
+            "title": "请求id",
+            "description": "由服务器端生成的唯一标识，对应每次请求。排查接口异常时，可提供该字段方便定位"
+          },
+          "message": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "title": "错误信息"
+          }
+        },
+        "required": [
+          "code",
+          "success",
+          "reqId",
+          "message"
+        ]
+      },
+      "itemSchema": {},
+      "description": "",
+      "mediaType": "",
+      "headers": [],
+      "oasExtensions": ""
+    }
+  ],
+  "responseExamples": [
+    {
+      "name": "成功示例",
+      "responseId": 590394116,
+      "data": "{\n    \"reqId\": \"3f8a2c61d94b4e07b6d5c2a8f1e90347\",\n    \"code\": \"2000\",\n    \"success\": true,\n    \"message\": \"成功\",\n    \"data\": [\n        {\n            \"ssyf\": \"2026-07\",\n            \"byzzsr\": 152380.50,\n            \"byfpkj\": 160215.78,\n            \"byptbssr\": 8900.00,\n            \"zzssrze\": 986420.35,\n            \"yysr\": 125000.00,\n            \"fpkjze\": 1042380.62,\n            \"ptbssrze\": 61550.00,\n            \"byfpjsze\": 205430.91,\n            \"bygxkj\": 78560.00,\n            \"fpjsze\": 1332450.18,\n            \"gxkjhj\": 549920.00\n        },\n        {\n            \"ssyf\": \"2026-08\",\n            \"byzzsr\": 148760.25,\n            \"byfpkj\": 155932.46,\n            \"byptbssr\": 9200.00,\n            \"zzssrze\": 1135180.60,\n            \"yysr\": 125000.00,\n            \"fpkjze\": 1198313.08,\n            \"ptbssrze\": 70750.00,\n            \"byfpjsze\": 198650.34,\n            \"bygxkj\": 78560.00,\n            \"fpjsze\": 1531100.52,\n            \"gxkjhj\": 628480.00\n        },\n        {\n            \"ssyf\": \"2026-09\",\n            \"byzzsr\": 161204.88,\n            \"byfpkj\": 170356.20,\n            \"byptbssr\": 8800.00,\n            \"zzssrze\": 1296385.48,\n            \"yysr\": 125000.00,\n            \"fpkjze\": 1368669.28,\n            \"ptbssrze\": 79550.00,\n            \"byfpjsze\": 213876.05,\n            \"bygxkj\": 78560.00,\n            \"fpjsze\": 1744976.57,\n            \"gxkjhj\": 707040.00\n        },\n        {\n            \"ssyf\": \"2026-10\",\n            \"byzzsr\": 158930.42,\n            \"byfpkj\": 163418.55,\n            \"byptbssr\": 9100.00,\n            \"zzssrze\": 1455315.90,\n            \"yysr\": 209300.00,\n            \"fpkjze\": 1532087.83,\n            \"ptbssrze\": 88650.00,\n            \"byfpjsze\": 207540.60,\n            \"bygxkj\": 78560.00,\n            \"fpjsze\": 1952517.17,\n            \"gxkjhj\": 785600.00\n        }\n    ]\n}",
+      "description": "",
+      "oasKey": "",
+      "oasExtensions": "",
+      "id": 463916531
+    },
+    {
+      "name": "异常示例",
+      "responseId": 590394116,
+      "data": "{\n    \"code\": \"4999\",\n    \"success\": false,\n    \"message\": \"获取登记序号返回信息有误\",\n    \"reqId\": \"9cf320a3c91e4fac97cb671f40756d53\"\n}\n{\n    \"code\": \"4002\",\n    \"success\": false,\n    \"message\": \"aggOrgId请求参数不能为空！\",\n    \"reqId\": \"c1543b641ff9488ab1f39a13fb198c6a\"\n}\n",
+      "description": "",
+      "oasKey": "",
+      "oasExtensions": "",
+      "id": 463922982
+    },
+    {
+      "name": "企业不存在",
+      "responseId": 590394116,
+      "data": "{\n    \"code\": \"4999\",\n    \"success\": false,\n    \"message\": \"局端接口返回异常:企业信息不存在\",\n    \"data\": null,\n    \"timestamp\": \"2023-10-03 17:49:31\",\n    \"reqId\": \"aad502a5c66zzzzz67856574e4789a5c\"\n}",
+      "id": "01a1a0d1-5456-772d-8061-eefe19ace9e0"
+    }
+  ],
+  "codeSamples": [],
+  "projectId": 2393904,
+  "moduleId": 306844,
+  "folderId": 99664663,
+  "ordering": 65,
+  "responsibleId": 0,
+  "commonResponseStatus": {},
+  "advancedSettings": {
+    "disabledSystemHeaders": {},
+    "isDefaultUrlEncoding": 1
+  },
+  "customApiFields": {},
+  "oasExtensions": "",
+  "mockScript": {
+    "enable": false
+  },
+  "createdAt": "2026-11-13T03:21:32.000Z",
+  "updatedAt": "2026-11-18T03:22:13.000Z",
+  "creatorId": 1442097,
+  "editorId": 1442097,
+  "creatorUserId": 1442097,
+  "editorUserId": 1442097,
+  "responseChildren": [],
+  "visibility": "INHERITED",
+  "securityScheme": {},
+  "callbacks": ""
+}

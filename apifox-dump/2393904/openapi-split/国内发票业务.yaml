@@ -26,6 +26,7 @@ tags:
 - name: 国内发票业务 / 发票认证 / 电票平台-异步认证 / 托管模式认证 / 农产品发票业务 / 代开农场品发票录入
 - name: 国内发票业务 / 发票认证 / 电票平台-异步认证 / 托管模式认证 / 农产品发票业务 / 农产品发票处理
 - name: 国内发票业务 / 发票认证 / 电票平台-异步认证 / 托管模式认证 / 农产品发票业务 / 农产品发票采集
+- name: 国内发票业务 / 发票认证 / 电票平台-异步认证 / 托管模式认证 / 变更属期
 - name: 国内发票业务 / 发票认证 / 电票平台-异步认证 / 托管模式认证 / 抵扣和退税类勾选 / 代扣代缴完税凭证勾选
 - name: 国内发票业务 / 发票认证 / 电票平台-异步认证 / 托管模式认证 / 抵扣和退税类勾选 / 增值税发票勾选
 - name: 国内发票业务 / 发票认证 / 电票平台-异步认证 / 托管模式认证 / 抵扣和退税类勾选 / 海关缴款书勾选
@@ -38,15 +39,16 @@ tags:
 - name: 国内发票业务 / 发票认证 / 电票平台-异步认证 / 托管模式认证 / 进项数据采集 / 海关缴款书采集
 - name: 国内发票业务 / 发票认证 / 认证-回调接口
 - name: 国内发票业务 / 数电开票 / 发票交付
+- name: 国内发票业务 / 数电开票 / 发票开具业务前置 / 企业信息查询
+- name: 国内发票业务 / 数电开票 / 发票开具业务前置 / 扫脸认证查询和设置
+- name: 国内发票业务 / 数电开票 / 发票开具业务前置 / 税务APP及国家网络身份认证APP扫码
 - name: 国内发票业务 / 数电开票 / 发票额度调整
 - name: 国内发票业务 / 数电开票 / 已开发票信息查询
 - name: 国内发票业务 / 数电开票 / 开票信息维护 / 客户信息维护
 - name: 国内发票业务 / 数电开票 / 开票信息维护 / 附加信息维护
 - name: 国内发票业务 / 数电开票 / 开票信息维护 / 项目信息维护
-- name: 国内发票业务 / 数电开票 / 开票初始配置 / 企业信息
-- name: 国内发票业务 / 数电开票 / 开票初始配置 / 扫脸认证查询和设置
-- name: 国内发票业务 / 数电开票 / 开票初始配置 / 税务APP及国家网络身份认证APP扫码
-- name: 国内发票业务 / 数电开票 / 数电开票-回调接口
+- name: 国内发票业务 / 数电开票 / 异步请求结果查询
+- name: 国内发票业务 / 数电开票 / 数电开票回调接口
 - name: 国内发票业务 / 数电开票 / 数电纸质相关接口
 - name: 国内发票业务 / 数电开票 / 机动车业务
 - name: 国内发票业务 / 数电开票 / 特定要素开票前置 / 不动产
@@ -79,7 +81,7 @@ paths:
       summary: 获取人脸识别二维码
       operationId: api-100012772
       tags:
-      - 国内发票业务 / 数电开票 / 开票初始配置 / 税务APP及国家网络身份认证APP扫码
+      - 国内发票业务 / 数电开票 / 发票开具业务前置 / 税务APP及国家网络身份认证APP扫码
       description: |-
         1.通过本接口可获取需要税务APP扫脸认证的二维码信息；
         2.接口调用成功后需请求「获取人脸识别结果」接口，方可完成整个扫脸认证流程；
@@ -209,7 +211,7 @@ paths:
       summary: 获取人脸识别结果
       operationId: api-100012773
       tags:
-      - 国内发票业务 / 数电开票 / 开票初始配置 / 税务APP及国家网络身份认证APP扫码
+      - 国内发票业务 / 数电开票 / 发票开具业务前置 / 税务APP及国家网络身份认证APP扫码
       description: 通过本接口可获取当前登录用户人脸识别的结果
       parameters:
       - name: Content-Type
@@ -332,7 +334,7 @@ paths:
       summary: 扫脸认证时长查询
       operationId: api-100012774
       tags:
-      - 国内发票业务 / 数电开票 / 开票初始配置 / 扫脸认证查询和设置
+      - 国内发票业务 / 数电开票 / 发票开具业务前置 / 扫脸认证查询和设置
       description: |
         通过本接口可获取当前登录纳税人的税局扫脸认证时长和当前是否需要扫脸等信息。
 
@@ -477,10 +479,10 @@ paths:
       x-apifox-status: released
   /v2/invoice/qdfp/qyjbxxcx:
     post:
-      summary: 企业基本信息
+      summary: 企业基本信息查询
       operationId: api-100012778
       tags:
-      - 国内发票业务 / 数电开票 / 开票初始配置 / 企业信息
+      - 国内发票业务 / 数电开票 / 发票开具业务前置 / 企业信息查询
       description: |-
         通过本接口获取当前登录的企业基本信息，
         本接口数据从局端实时获取，企享云未做任何加工处理。
@@ -1266,6 +1268,7 @@ paths:
                           je:
                             type: string
                             title: 金额
+                            description: 保留两位小数
                           sl:
                             type: string
                             title: 税率
@@ -1703,7 +1706,7 @@ paths:
                         properties:
                           fpdm:
                             type: string
-                            title: 发票代码
+                            title: 发票代码/凭证代码
                           fphm:
                             type: string
                             title: 数电票号码
@@ -3645,7 +3648,7 @@ paths:
                         description: ''
                       - value: 2-二手车市场发起
                         name: ''
-                        description: 仅适用于经营性质包含二手车市场性质的企业
+                        description: ''
                     wjgs:
                       type: string
                       description: （OFD,PDF,XML,EWM)多个以,隔开
@@ -3679,6 +3682,15 @@ paths:
                         - vin
                       title: VIN码信息
                       description: 当蓝字发票为汇总开具的机动车专用发票，且红冲原因为开票有误或销货退回时，必填。
+                    bizType:
+                      type: string
+                      title: 业务类型
+                      enum:
+                      - yjhc
+                      x-apifox-enum:
+                      - value: yjhc
+                        name: 一键红冲
+                        description: ''
                   required:
                   - lzKprq
                   - hcyydm
@@ -3697,6 +3709,7 @@ paths:
                   - bfhc
                   - ly_ddbh
                   - vinInfos
+                  - bizType
               required:
               - nsrsbh
               - data
@@ -3919,7 +3932,13 @@ paths:
                           - hzfphm
                           - lzfphm
                         title: 已红冲发票信息
-                        description: 如果发票已经红冲，返回所有红字发票信息
+                        description: 如果发票已经红冲，返回所有红字发票信息（一张蓝票存在多次部分红冲，该字段会返回多条红冲信息）
+                      hjje:
+                        type: string
+                        title: 被红冲蓝字发票合计金额
+                      hjse:
+                        type: string
+                        title: 被红冲蓝字发票合计税额
                     required:
                     - hzuuid
                     - gmfNsrsbh
@@ -3943,6 +3962,8 @@ paths:
                     - jshj
                     - hzfpxx
                     - hzkjBz
+                    - hjje
+                    - hjse
                     - yhcfps
                     - hzfpCode
                     - hzfpMsg
@@ -5121,26 +5142,37 @@ paths:
                     fplxdm:
                       type: string
                       title: 发票类型代码
-                      description: 为空则查询所有数电专票和普票
-                      enum:
-                      - '030'
-                      - '032'
-                      x-apifox:
-                        enumDescriptions:
-                          '030': 数电普通发票
-                          '032': 数电专用发票
+                      description: |-
+                        增值税纸质专用发票： "004";
+                        增值税纸质普通发票："007";
+                        增值税纸质普通发票（卷式发票）："025";
+                        增值税电子普通发票："026";
+                        增值税电子专用发票："028";
+                        全面数字化电子普通发票："030";
+                        全面数字化电子专用发票："032";
+                        机动车发票："005"
+                        数电发票（铁路电子客票）: "51";
+                        数电发票（航空运输电子客票行程单）: "61";
+                        数电发票（机动车销售统一发票）: "83";
+                        数电发票（二手车销售统一发票）: "70";
+                        数电纸质发票（机动车销售统一发票）: "87";
+                        数电纸质发票（二手车销售统一发票）: "88";
+                        数电纸质发票（增值税专用发票）: "84";
+                        数电纸质发票（普通发票）: "85";
+                        数电发票（通行费发票）: "8208"。
+                        为空查询全部发票类型。
                     cxyf:
                       type: string
                       title: 查询月份
-                      description: (条件必填，cxyf和cxrqqz二选一)yyyy-MM
+                      description: 条件必填，cxyf和cxrqq&cxrqz二选一，格式：yyyy-MM
                     cxrqq:
                       type: string
                       title: 查询日期起
-                      description: (条件必填，按季度,年度查询,cxyf和cxrqqz二选一)yyyy-MM
+                      description: 条件必填，按季度,年度查询,cxyf和cxrqq&cxrqz二选一，格式：yyyy-MM，注意cxrqq和cxrqz必须为一个季度或一个年度的起止区间
                     cxrqz:
                       type: string
                       title: 查询日期止
-                      description: (条件必填，按季度，年度查询,cxyf和cxrqqz二选一)yyyy-MM
+                      description: 条件必填，按季度,年度查询,cxyf和cxrqq&cxrqz二选一，格式：yyyy-MM，注意cxrqq和cxrqz必须为一个季度或一个年度的起止区间
                   x-apifox-orders:
                   - fplxdm
                   - cxyf
@@ -5159,8 +5191,14 @@ paths:
                 01HMB9PQQW2XTV48QG40AJWNP4:
                   $ref: '#/definitions/79273658'
             examples:
-              example_0:
-                summary: ''
+              按月查询:
+                summary: 按月查询
+                value: null
+              按季度查询:
+                summary: 按季度查询
+                value: null
+              按年查询:
+                summary: 按年查询
                 value: null
       responses:
         '200':
@@ -5420,7 +5458,7 @@ paths:
                     kprq:
                       title: 开票日期
                       type: string
-                      description: 包含时间 yyyy-MM-dd HH:mm:ss
+                      description: 包含时间 yyyy-MM-dd HH:mm:ss，注意：时分秒要传准确的或传00:00:00 ，传错误的时分秒税局会返回系统异常
                     ly_ddbh:
                       type: string
                       title: 来源单编号
@@ -6146,7 +6184,7 @@ paths:
       summary: 异步请求结果查询
       operationId: api-100012793
       tags:
-      - 国内发票业务 / 数电开票 / 数电开票-回调接口
+      - 国内发票业务 / 数电开票 / 异步请求结果查询
       description: 获取异步请求下的业务处理结果。
       parameters:
       - name: Content-Type
@@ -6366,7 +6404,7 @@ paths:
       summary: 业务请求回调通知
       operationId: api-100012794
       tags:
-      - 国内发票业务 / 数电开票 / 数电开票-回调接口
+      - 国内发票业务 / 数电开票 / 数电开票回调接口
       description: |-
         当ISV配置了回调地址后，所有异步处理结果将通过回调地址通知到ISV。
         调用方式:  HTTP POST
@@ -6456,11 +6494,16 @@ paths:
                   x-apifox-orders: []
                   title: 业务返回结果
                   description: JSON格式，具体内容请参考每个业务接口的回应消息说明
+                nsrsbh:
+                  type: string
+                  title: 纳税人识别号
               required:
               - returnCode
               - returnMsg
               - request
+              - nsrsbh
               x-apifox-orders:
+              - nsrsbh
               - returnCode
               - returnMsg
               - returnBody
@@ -6503,7 +6546,7 @@ paths:
       summary: 扫脸认证回调通知
       operationId: api-100012795
       tags:
-      - 国内发票业务 / 数电开票 / 数电开票-回调接口
+      - 国内发票业务 / 数电开票 / 数电开票回调接口
       description: |-
         根据电子税局安全要求，发票开具、红冲等操作前，开票员需要进行人脸识别安全验证，以确保当前开具发票的为开票员本人。
         当服务商在调用发票开具或红冲接口时，且开票员未及时进行扫脸时，服务商可使用本回调接口来提醒开票员进行扫脸操作
@@ -6604,11 +6647,15 @@ paths:
                   - kprId
                   - kprMobile
                   - nsrsbh
+                nsrsbh:
+                  type: string
+                  title: 纳税人识别号
               required:
               - returnCode
               - returnMsg
               - request
               x-apifox-orders:
+              - nsrsbh
               - returnCode
               - returnMsg
               - returnBody
@@ -6718,7 +6765,7 @@ paths:
                         gxflx:
                           type: string
                           title: 购销方类型
-                          description: 0：我是销方，1：我是购方，2：我是二手车市场
+                          description: 0：我是销方，1：我是购方，2：我是二手车市场/二手车拍卖企业
                           enum:
                           - '0'
                           - '1'
@@ -6732,7 +6779,7 @@ paths:
                             description: 我是购方
                           - value: '2'
                             name: ''
-                            description: 我是二手车市场
+                            description: 我是二手车市场/二手车拍卖企业
                         hzqrztDm:
                           type:
                           - string
@@ -9234,7 +9281,7 @@ paths:
                               description: Y是 /  N否
                             zzstsgl:
                               type: string
-                              title: 增值税简易计税类型
+                              title: 优惠政策类型
                               description: |-
                                 "01"："简易征收"
                                 "03": "免税"
@@ -10790,7 +10837,7 @@ paths:
       x-apifox-status: released
   /v2/invoice/rz/sqJxfpCj:
     post:
-      summary: 申请进项发票采集
+      summary: 申请增值税发票采集
       operationId: api-120631810
       tags:
       - 国内发票业务 / 发票认证 / 电票平台-异步认证 / 托管模式认证 / 进项数据采集 / 增值税发票采集
@@ -10886,24 +10933,10 @@ paths:
                           01K5E2H4Z2VJ5JZ4YDZB3PEDF7:
                             $ref: '#/definitions/104050184'
                     required: []
-              examples:
-                同步超时转异步示例:
-                  summary: 同步超时转异步示例
-                  value:
-                    reqId: 0dd7f306967a44dfbfe251b8c5b5c240
-                    code: '2000'
-                    success: true
-                    message: null
-                    data:
-                      action: sqJxfpCj
-                      code: FprzSyncToAsync
-                      message: 业务处理超时,本次请求已自动转为异步方式，可通过taskId查询异步结果
-                      taskId: 534457481415296
-                      nsrsbh: 91************2G
       x-apifox-status: released
   /v2/invoice/rz/jxfpCjjg:
     post:
-      summary: 进项发票采集结果查询
+      summary: 增值税发票采集结果查询
       operationId: api-120631815
       tags:
       - 国内发票业务 / 发票认证 / 电票平台-异步认证 / 托管模式认证 / 进项数据采集 / 增值税发票采集
@@ -11737,7 +11770,7 @@ paths:
       summary: 扫脸认证时长设置
       operationId: api-142321778
       tags:
-      - 国内发票业务 / 数电开票 / 开票初始配置 / 扫脸认证查询和设置
+      - 国内发票业务 / 数电开票 / 发票开具业务前置 / 扫脸认证查询和设置
       description: |-
         可通过此接口设置税局扫脸认证时长。
 
@@ -18275,6 +18308,7 @@ paths:
                       gmfzrrbz:
                         type: string
                         title: 购买方自然人标志
+                        description: Y：是；N：否。空：表示无法从税局获取到购方自然人标识。
                       ofd_url:
                         type: string
                         title: 红字发票ofd文件
@@ -18314,8 +18348,6 @@ paths:
                     - gmfmc
                     - hzqrdbh
                     - tdyslxDm
-                    - gmfzrrbz
-                    - bzxx
                     - hzuuid
                     - hzHjse
                     - hzHjje
@@ -18973,6 +19005,7 @@ paths:
                   - 11，增值税普通发票（卷票）
                   - 14，通行费发票
                   - 15，二手车统一销售发票
+                  - 17，海关缴款书
                   - 81，电子发票(增值税专用发票)
                   - 82，电子发票(增值税普通发票)
                   - 84，纸质发票(增值税专用发票)
@@ -19010,6 +19043,9 @@ paths:
                     value: 15，二手车统一销售发票
                     description: ''
                   - name: ''
+                    value: 17，海关缴款书
+                    description: ''
+                  - name: ''
                     value: 81，电子发票(增值税专用发票)
                     description: ''
                   - name: ''
@@ -19039,8 +19075,8 @@ paths:
                   - name: ''
                     value: 61，数电票(航空)
                     description: ''
-                  - name: ''
-                    value: 8208，数电票(通行费发票)
+                  - value: 8208，数电票(通行费发票)
+                    name: ''
                     description: ''
                 jxxbz:
                   type: string
@@ -20538,7 +20574,11 @@ paths:
                 errorMsg:
                   type: string
                   title: 失败原因
+                nsrsbh:
+                  type: string
+                  title: 纳税人识别号
               x-apifox-orders:
+              - nsrsbh
               - taskId
               - status
               - errorMsg
@@ -20546,6 +20586,7 @@ paths:
               - taskId
               - status
               - errorMsg
+              - nsrsbh
             examples:
               example_0:
                 summary: ''
@@ -20801,7 +20842,11 @@ paths:
                     - errorCode
                     - jxxbz
                     - status
+                nsrsbh:
+                  type: string
+                  title: 纳税人识别号
               x-apifox-orders:
+              - nsrsbh
               - taskId
               - status
               - errorMsg
@@ -20810,6 +20855,7 @@ paths:
               - taskId
               - status
               - errorMsg
+              - nsrsbh
             examples:
               example_0:
                 summary: ''
@@ -22759,11 +22805,16 @@ paths:
                   x-apifox-orders: []
                   title: 业务返回结果
                   description: JSON格式，具体内容请参考每个业务接口的回应消息说明
+                nsrsbh:
+                  type: string
+                  title: 纳税人识别号
               required:
               - returnCode
               - returnMsg
               - request
+              - nsrsbh
               x-apifox-orders:
+              - nsrsbh
               - returnCode
               - returnMsg
               - returnBody
@@ -46595,6 +46646,7 @@ paths:
                         - bdcTdysfpList
                         - hkysdzkpxcd
                         - tldzkpxcd
+                        - 01M6G2VY4WFB6SKM8FM17W0D0P
                         - 01KY48Z16Z701TT0D9670PV7KS
                         - 01KY48XQ1CTY097H0FR00QN1KS
                         title: 发票详情
@@ -46606,11 +46658,15 @@ paths:
                             $ref: '#/definitions/270850708'
                           01KY48Z16Z701TT0D9670PV7KS:
                             $ref: '#/definitions/270874361'
+                          01M6G2VY4WFB6SKM8FM17W0D0P:
+                            $ref: '#/definitions/325823443'
                     x-apifox-orders:
                     - fpmx
                     - gxxx
                     - rzxx
                     - hcxxList
+                    x-apifox-refs: {}
+                    required: []
                   success:
                     type: boolean
                   reqId:
@@ -50653,11 +50709,11 @@ paths:
                     xsf_dz:
                       type: string
                       title: 销方地址
-                      description: 开票方为二手车市场时必填；反向开具时必填。
+                      description: 开票方为二手车市场/二手车拍卖企业时必填；反向开具时必填。
                     xsf_dh:
                       type: string
                       title: 销方电话
-                      description: 开票方为二手车市场时必填；反向开具时必填。
+                      description: 开票方为二手车市场/二手车拍卖企业时必填；反向开具时必填。
                     xsf_yhmc:
                       type: string
                       title: 销方开户银行
@@ -50669,13 +50725,13 @@ paths:
                       - string
                       - 'null'
                       title: 购买方地址
-                      description: 开票方为二手车市场时必填；正向开具时必填。
+                      description: 开票方为二手车市场/二手车拍卖企业时必填；正向开具时必填。
                     gmf_dh:
                       type:
                       - string
                       - 'null'
                       title: 购买方电话
-                      description: 开票方为二手车市场时必填；正向开具时必填。
+                      description: 开票方为二手车市场/二手车拍卖企业时必填；正向开具时必填。
                     gmf_yhmc:
                       type:
                       - string
@@ -50714,7 +50770,7 @@ paths:
                         description: ''
                       - value: '52'
                         name: 反向开具
-                        description: ''
+                        description: 仅二手车经营单位支持反向开具
                     kjje_confirm:
                       type: string
                       title: 大金额信息确认
@@ -50735,108 +50791,6 @@ paths:
                     skr:
                       type: string
                       title: 收款人
-                    cezslxDm:
-                      type: string
-                      title: '差额开票代码 '
-                      description: "01: 全额 \n02: 差额"
-                    cepzmxList:
-                      type: array
-                      items:
-                        type: object
-                        properties:
-                          fpdm:
-                            type: string
-                            title: 发票代码
-                          fphm:
-                            type: string
-                            title: 数电票号码
-                          zzfphm:
-                            type: string
-                            title: 发票号码
-                          pzhm:
-                            type: string
-                            title: 凭证号码
-                          kjrq:
-                            type: string
-                            title: 开具日期
-                          bz:
-                            type: string
-                            title: 备注
-                          bckcje:
-                            type: string
-                            title: 本次扣除金额
-                          pzhjje:
-                            type: string
-                            title: 凭证合计金额
-                          pzlx:
-                            type: string
-                            title: 凭证类型
-                            enum:
-                            - '10'
-                            - '11'
-                            - '12'
-                            - '13'
-                            - '14'
-                            - '15'
-                            - '16'
-                            - '05'
-                            - '06'
-                            - 09
-                            x-apifox-enum:
-                            - name: ''
-                              value: '10'
-                              description: 专用发票
-                            - name: ''
-                              value: '11'
-                              description: 普通发票
-                            - name: ''
-                              value: '12'
-                              description: 海关进口增值税专用缴款书
-                            - name: ''
-                              value: '13'
-                              description: 航空运输电子客票行程单
-                            - name: ''
-                              value: '14'
-                              description: 铁路电子客票
-                            - name: ''
-                              value: '15'
-                              description: 税收完税证明（契税）
-                            - name: ''
-                              value: '16'
-                              description: 中央非税收入统一票据（土地出让金）
-                            - name: ''
-                              value: '05'
-                              description: 财政票据
-                            - name: ''
-                              value: '06'
-                              description: 法院裁决书
-                            - value: 09
-                              name: ''
-                              description: 其他扣除凭证
-                        x-apifox-orders:
-                        - pzlx
-                        - fphm
-                        - fpdm
-                        - zzfphm
-                        - pzhm
-                        - kjrq
-                        - bz
-                        - bckcje
-                        - pzhjje
-                        required:
-                        - bckcje
-                        - pzhjje
-                      title: 差额明细列表
-                      description: |-
-                        1、凭证类型代码：10专用发票、11普通发票、12海关进口增值税专用缴款书、13航空运输电子客票行程单、14铁路电子客票、15税收完税证明（契税）、16中央非税收入统一票据（土地出让金）、05财政票据、06法院裁决书、09其他扣除凭证。专用发票栏包括电子发票服务平台和增值税发票管理系统开具的增值税专用发票（含电子）、机动车销售统一发票。普通发票栏包括电子发票服务平台和增值税发票管理系统开具的普通发票（含电子）、二手车销售统一发票。
-                        2、当凭证类型为“专用发票”、“普通发票”时，必须录入数电发票号码或发票代码、发票号码、开具日期、凭证合计金额、本次扣除金额。若为数电发票（含电子发票和纸质发票）时，则必须录入数电发票号码；若为税控发票时，必须录入发票代码、发票号码。
-                        3、当凭证类型为“海关进口增值税专用缴款书”时，必须录入凭证号码、开具日期、凭证合计金额、本次扣除金额。
-                        4、当凭证类型为“航空运输电子客票行程单”、“铁路电子客票”时，则必须录入数电发票号码、凭证合计金额、本次扣除金额。
-                        5、当凭证类型为“税收完税证明（契税）”时，必须录入凭证号码、凭证合计金额、本次扣除金额。
-                        6、当凭证类型为“中央非税收入统一票据（土地出让金）”时，必须录入发票代码、凭证号码、凭证合计金额、本次扣除金额。
-                        7、当凭证类型为“财政票据”、“法院裁决书”时，必须录入凭证号码、凭证合计金额、本次扣除金额。
-                        8、当凭证类型为“其他扣除凭证”时，必须录入凭证合计金额、本次扣除金额。其他扣除凭证“备注”录入凭证名称，包括：劳务派遣员工工资、福利和为其办理社会保险及住房公积金。
-                        9、开具日期：精确到日，示例“2022-02-01”。
                     wjgs:
                       type: string
                       title: 版式文件格式
@@ -50877,45 +50831,12 @@ paths:
                         - fjxxmc
                         - fjxxnr
                       title: 附加要素列表
-                    kdsbzConfirm:
-                      type: string
-                      title: 建筑服务发生地与销售方注册地址不在同一县市提示
-                      description: '"0" 弹出上述提示 "1"忽略提示开票 默认0'
                     sfzsgmfdzdh:
                       type: string
                       title: 是否展示购买方地址电话 1 展示 0或空不展示
                     sfzsxsfdzdh:
                       type: string
                       title: 是否展示销售方地址电话 1 展示 0或空不展示
-                    dfgtgmbq:
-                      type: string
-                      title: 多方共同购买标识
-                      description: Y/N 不填默认N，不动产销售信息时使用
-                    gtgmxxes:
-                      type: array
-                      items:
-                        type: object
-                        properties:
-                          gtgmf:
-                            type: string
-                            title: 共同购买方
-                          zjlx:
-                            type: string
-                            description: ' * 101,组织机构代码证      * 102,营业执照      * 103,税务登记证      * 199,其他单位证件      * 201,居民身份证      * 202,军官证      * 203,武警警官证      * 204,士兵证      * 205,军队离退休干部证      * 206,残疾人证      * 207,残疾军人证（1-8级）      * 208,外国护照      * 210,港澳居民来往内地通行证      * 212,中华人民共和国往来港澳通行证      * 213,台湾居民来往大陆通行证      * 214,大陆居民往来台湾通行证      * 215,外国人居留证      * 216,外交官证      * 217,使（领事）馆证      * 218,海员证      * 219,香港永久性居民身份证      * 220,台湾身份证      * 221,澳门特别行政区永久性居民身份证      * 222,外国人身份证件      * 224,就业失业登记证      * 225,退休证      * 226,离休证      * 227,中国护照      * 228,城镇退役士兵自谋职业证      * 229,随军家属身份证明      * 230,中国人民解放军军官转业证书      * 231,中国人民解放军义务兵退出现役证      * 232,中国人民解放军士官退出现役证      * 233,外国人永久居留身份证（外国人永久居留证）      * 234,就业创业证      * 235,香港特别行政区护照      * 236,澳门特别行政区护照      * 237,中华人民共和国港澳居民居住证      * 238,中华人民共和国台湾居民居住证      * 239,《中华人民共和国外国人工作许可证》（A类）      * 240,《中华人民共和国外国人工作许可证》（B类）      * 241,《中华人民共和国外国人工作许可证》（C类）      * 291,医学出生证明      * 299,其他个人证件'
-                            title: '证件类型     '
-                          zjhm:
-                            type: string
-                            title: 证件号码
-                        x-apifox-orders:
-                        - gtgmf
-                        - zjlx
-                        - zjhm
-                        required:
-                        - gtgmf
-                        - zjlx
-                        - zjhm
-                      title: 多方共同购买方信息
-                      description: 不动产销售信息选中多方购买标识此项必填
                     zfxxes:
                       type: array
                       items:
@@ -51991,10 +51912,6 @@ paths:
                     jbrzrrnsrsbh:
                       type: string
                       title: 经办人纳税人识别号
-                    jazslxDm:
-                      type: string
-                      title: 减按征收类型代码
-                      description: '01：个人出租住房；03：销售自己使用过的固定资产；05: 住房租赁；'
                     fpdm:
                       type: string
                       title: 发票代码
@@ -52043,12 +51960,8 @@ paths:
                   - fhr
                   - skr
                   - hsslbs
-                  - jazslxDm
                   - gfxx_confirm
                   - kjje_confirm
-                  - kdsbzConfirm
-                  - dfgtgmbq
-                  - gtgmxxes
                   - zfxxes
                   - xmmx
                   - 01KJBZZV4V9D45F3SNKVT7K90Z
@@ -52057,8 +51970,6 @@ paths:
                   - sfzsxsfyhzh
                   - sfzsgmfdzdh
                   - sfzsxsfdzdh
-                  - cezslxDm
-                  - cepzmxList
                   - wjgs
                   - fjxxList
                   - jbrxm
@@ -52280,10 +52191,10 @@ paths:
                   description: |
                     不填默认为1
                   enum:
-                  - 0:查询数据加工后的进项税额转出记录，syncBz必须为“0”
+                  - 0:查询数据加工后的进项税额转出记录，异步查询接口才支持
                   - 1:查询电子发票服务平台统计的进项税额转出记录
                   x-apifox-enum:
-                  - value: 0:查询数据加工后的进项税额转出记录，syncBz必须为“0”
+                  - value: 0:查询数据加工后的进项税额转出记录，异步查询接口才支持
                     name: ''
                     description: ''
                   - value: 1:查询电子发票服务平台统计的进项税额转出记录
@@ -56744,7 +56655,17 @@ paths:
                                 sqBz=1时：通过电票平台查询获取的发票税额；
                             zclx:
                               type: string
-                              title: 发票类型代码
+                              title: 转出类型
+                              enum:
+                              - '1'
+                              - '2'
+                              x-apifox-enum:
+                              - value: '1'
+                                name: 红字专用发票信息表注明的进项税额转出
+                                description: ''
+                              - value: '2'
+                                name: 异常凭证进项税额转出‌
+                                description: ''
                             fphm:
                               type: string
                               title: 税控发票、数电纸质发票号码
@@ -58038,7 +57959,11 @@ paths:
                   type: string
                   title: 失败原因
                   description: 失败原因
+                nsrsbh:
+                  type: string
+                  title: 纳税人识别号
               x-apifox-orders:
+              - nsrsbh
               - taskId
               - status
               - errorMsg
@@ -58046,6 +57971,7 @@ paths:
               - taskId
               - status
               - errorMsg
+              - nsrsbh
             examples:
               example_0:
                 summary: ''
@@ -58078,6 +58004,297 @@ paths:
                   value:
                     code: '2000'
                     msg: 成功
+      x-apifox-status: released
+  /v2/invoice/qdfp/kpxmxxCj:
+    post:
+      summary: 开票项目信息采集
+      operationId: api-537721336
+      tags:
+      - 国内发票业务 / 数电开票 / 开票信息维护 / 项目信息维护
+      description: 开票项目分类信息及商品信息采集
+      parameters:
+      - name: Content-Type
+        in: header
+        required: false
+        schema:
+          type: string
+      - name: access_token
+        in: header
+        required: false
+        schema:
+          type: string
+      - name: req_date
+        in: header
+        required: false
+        schema:
+          type: string
+      - name: req_sign
+        in: header
+        required: false
+        schema:
+          type: string
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                nsrsbh:
+                  type: string
+                  title: 税号
+                data:
+                  type: object
+                  properties: {}
+                  x-apifox-orders: []
+                  title: ''
+              required:
+              - nsrsbh
+              - data
+              x-apifox-orders:
+              - nsrsbh
+              - data
+              - 01HMB8QD0TNJ0EVS0FJ9GTTZY8
+              x-apifox-refs:
+                01HMB8QD0TNJ0EVS0FJ9GTTZY8:
+                  $ref: '#/definitions/79273658'
+            examples:
+              example_0:
+                summary: ''
+                value: null
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type:
+                    - object
+                    - 'null'
+                    properties:
+                      jsonUrl:
+                        type: string
+                        title: 数据文件
+                        description: |-
+                          数据json文件地址，有效期7天；
+                          文件内容格式
+                          {
+                            "spflData": [], // 商品分类内容数组，参考查询商品分类接口返回结果
+                            "spmxData": [] // 商品信息内容数组，参考查询商品接口返回结果
+                          }
+                    x-apifox-orders:
+                    - jsonUrl
+                    required:
+                    - jsonUrl
+                required:
+                - data
+                x-apifox-orders:
+                - data
+                - 01HRHAFKNAFJJ68R4RKX6R3XEQ
+                x-apifox-refs:
+                  01HRHAFKNAFJJ68R4RKX6R3XEQ:
+                    $ref: '#/definitions/85577914'
+              examples:
+                示例 1:
+                  summary: 示例 1
+                  value:
+                    code: '2000'
+                    data:
+                      jsonUrl: https://qyx-oss-release.oss-cn-beijing-internal.aliyuncs.com/inv-ssue/kp-xmxx-cj/d8ba7187-92dc-4396-8633-401698caf848.json?Expires=1795511198&OSSAccessKeyId=<ALIBABA_ACCESS_KEY_ID>&Signature=v3DuaDXSHJyVfwEm%2B4yKYMK66yY%3D
+                    success: true
+                    message: null
+                    timestamp: '2026-11-17 17:06:39'
+                    reqId: 18a5576b1692bf0d6834b7e119e95147
+      x-apifox-status: released
+  /v2/invoice/rz/skssqSqbg:
+    post:
+      summary: 税款所属期申请变更
+      operationId: api-541567364
+      tags:
+      - 国内发票业务 / 发票认证 / 电票平台-异步认证 / 托管模式认证 / 变更属期
+      description: |-
+        ## 接口描述
+        该接口用于申请企业电子发票服务平台（发票云）税款所属期申请变更。
+      parameters:
+      - name: access_token
+        in: header
+        required: true
+        description: 通过调用access_token接口返回的access_token值
+        schema:
+          type: string
+        example: '{{access_token}}'
+      - name: req_date
+        in: header
+        required: true
+        description: 当前时间转为的毫秒数
+        schema:
+          type: string
+        example: '{{req_date}}'
+      - name: req_sign
+        in: header
+        required: true
+        description: 签名算法得到的签名
+        schema:
+          type: string
+        example: '{{req_sign}}'
+      - name: Content-Type
+        in: header
+        required: false
+        schema:
+          type: string
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              x-apifox-refs:
+                01M8AWD5VCVVXB5HB2ZDM3H92N:
+                  $ref: '#/definitions/332242471'
+              properties: {}
+              x-apifox-orders:
+              - 01M8AWD5VCVVXB5HB2ZDM3H92N
+              required: []
+            examples:
+              example_0:
+                summary: ''
+                value: null
+              同步请求示例:
+                summary: 同步请求示例
+                value: null
+      responses:
+        '200':
+          description: 同步超时转异步
+          content:
+            application/json:
+              schema:
+                title: ''
+                type: object
+                properties: {}
+                x-apifox-orders:
+                - 01K5G0B145TMMDYS8W0FNM9F10
+                required: []
+                x-apifox-refs:
+                  01K5G0B145TMMDYS8W0FNM9F10:
+                    $ref: '#/definitions/35327531'
+                    x-apifox-overrides:
+                      data:
+                        type:
+                        - object
+                        - 'null'
+                        properties: {}
+                        title: 业务数据
+                        x-apifox-orders:
+                        - 01K5G0B9MNBGA3GM5TF6G2QC36
+                        required: []
+                        x-apifox-refs:
+                          01K5G0B9MNBGA3GM5TF6G2QC36:
+                            $ref: '#/definitions/104050184'
+                    required: []
+              examples:
+                示例 1:
+                  summary: 示例 1
+                  value:
+                    reqId: 0dd7f306967a44dfbfe251b8c5b5c240
+                    code: '2000'
+                    success: true
+                    message: null
+                    data:
+                      action: skssqsqbg
+                      code: FprzSyncToAsync
+                      message: 业务处理超时,本次请求已自动转为异步方式，可通过taskId查询异步结果
+                      taskId: 534457481415296
+                      nsrsbh: 91************2G
+      x-apifox-status: released
+  /v2/invoice/rz/skssqSqbgjg:
+    post:
+      summary: 税款所属期变更结果查询
+      operationId: api-541567370
+      tags:
+      - 国内发票业务 / 发票认证 / 电票平台-异步认证 / 托管模式认证 / 变更属期
+      description: |-
+        ## 接口描述
+        该接口用于查询企业电子发票服务平台（发票云）税款所属期变更结果查询。
+      parameters:
+      - name: access_token
+        in: header
+        required: true
+        description: 通过调用access_token接口返回的access_token值
+        schema:
+          type: string
+        example: '{{access_token}}'
+      - name: req_date
+        in: header
+        required: true
+        description: 当前时间转为的毫秒数
+        schema:
+          type: string
+        example: '{{req_date}}'
+      - name: req_sign
+        in: header
+        required: true
+        description: 签名算法得到的签名
+        schema:
+          type: string
+        example: '{{req_sign}}'
+      - name: Content-Type
+        in: header
+        required: false
+        schema:
+          type: string
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: '#/definitions/332281016'
+            examples:
+              example_0:
+                summary: ''
+                value: null
+      responses:
+        '200':
+          description: '成功响应 '
+          content:
+            application/json:
+              schema:
+                type: object
+                x-apifox-refs:
+                  01H68N1RMMJEPJS2CNP52NS9EZ:
+                    $ref: '#/definitions/35327531'
+                    x-apifox-overrides:
+                      data:
+                        type:
+                        - object
+                        - 'null'
+                        properties: {}
+                        title: 业务数据
+                        x-apifox-orders:
+                        - 01M8AWPQPCAM6J331RHAAQAWEH
+                        required: []
+                        x-apifox-refs:
+                          01M8AWPQPCAM6J331RHAAQAWEH:
+                            $ref: '#/definitions/332249226'
+                    required: []
+                x-apifox-orders:
+                - 01H68N1RMMJEPJS2CNP52NS9EZ
+                properties: {}
+              examples:
+                成功示例:
+                  summary: 成功示例
+                  value:
+                    reqId: 1accd95fefc343319163afcc2bb5879c
+                    code: '2000'
+                    success: true
+                    message: null
+                    data:
+                      nsrsbh: 91****************3N
+                      skssq: '202610'
+                      bgjg: Y
+                      zt: 3
       x-apifox-status: released
   /v2/invoice/cy/qklfpCy:
     post:
@@ -58570,12 +58787,15 @@ paths:
       x-apifox-status: released
   /v2/invoice/cy/qklfpCy#67646592:
     post:
-      summary: 区块链发票(云南)
+      summary: 区块链发票(云南)-暂停服务
       operationId: api-67646592
       tags:
       - 国内发票业务 / 票据查验 / 区块链发票查验
-      description: |
-        支持云南省区块链发票查验，与[云南区块链发票查验](https://yunnan.chinatax.gov.cn/col/col8041/index.html)保持一致。
+      description: |-
+        :::caution
+        因云南省税务门户区块链发票查验上游服务长时间异常、无法正常调用，我方对应的云南区块链发票查验 API 能力自2026年11月14日起临时暂停对外提供服务。
+        我们将持续跟进云南省税务平台的恢复进度，一旦上游区块链查验恢复服务，将第一时间恢复本 API。
+        :::
       parameters:
       - name: access_token
         in: header

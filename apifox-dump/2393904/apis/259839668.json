@@ -34,7 +34,7 @@
         "skssq": {
           "type": "string",
           "title": "所属期",
-          "description": "格式YYYYMM"
+          "description": "格式YYYYMM\n\t\n若传入则返回所属期当月的个人养金数据；\n年度和所属期必须有一个有数据；\n年度和所属期都传，则以年度为准"
         },
         "rylb": {
           "type": "array",
@@ -51,6 +51,11 @@
         "accountId": {
           "type": "string",
           "title": "账号ID"
+        },
+        "nd": {
+          "type": "string",
+          "title": "年度",
+          "description": "格式 YYYY\n传入年度，则返回本年度截止当前属期，\n年度和所属期必须有一个有数据；\n年度和所属期都传，则以年度为准"
         }
       },
       "x-apifox-refs": {},
@@ -58,10 +63,10 @@
         "aggOrgId",
         "accountId",
         "skssq",
+        "nd",
         "rylb"
       ],
       "required": [
-        "skssq",
         "accountId",
         "aggOrgId"
       ]
@@ -236,11 +241,11 @@
   "oasExtensions": "",
   "mockScript": {},
   "createdAt": "2025-02-12T03:41:54.000Z",
-  "updatedAt": "2025-12-24T07:16:29.000Z",
+  "updatedAt": "2026-11-26T12:06:19.000Z",
   "creatorId": 1452584,
-  "editorId": 3222025,
+  "editorId": 1452584,
   "creatorUserId": 1452584,
-  "editorUserId": 3222025,
+  "editorUserId": 1452584,
   "responseChildren": [],
   "visibility": "INHERITED",
   "securityScheme": {},
