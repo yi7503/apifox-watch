@@ -1,0 +1,211 @@
+{
+  "id": 540266579,
+  "name": "发起从业人员代办申报任务",
+  "type": "http",
+  "serverId": "",
+  "preProcessors": [
+    {
+      "type": "commonScript",
+      "data": [
+        408221
+      ],
+      "defaultEnable": true,
+      "enable": true,
+      "id": "HyfGxjPtvvYA2pk0feIMK",
+      "executionTiming": "prerequest"
+    }
+  ],
+  "postProcessors": [],
+  "inheritPreProcessors": {},
+  "inheritPostProcessors": {},
+  "description": "从业人员代办申报明细数据导入，支持新增、变更（更正申报）、作废；",
+  "operationId": "",
+  "sourceUrl": "",
+  "method": "post",
+  "path": "/v2/hlwptdb/bs/cyrydbsb",
+  "tags": [],
+  "status": "released",
+  "requestBody": {
+    "type": "application/json",
+    "parameters": [],
+    "jsonSchema": {
+      "type": "object",
+      "properties": {
+        "aggOrgId": {
+          "type": "string",
+          "title": "企业id"
+        },
+        "accountId": {
+          "type": "string",
+          "title": "账号id",
+          "description": "多账户场景"
+        },
+        "skssqq": {
+          "type": "string",
+          "title": "税款所属期起",
+          "description": "格式：年月日"
+        },
+        "skssqz": {
+          "type": "string",
+          "title": "税款所属期止",
+          "description": "格式：年月日"
+        },
+        "bslx": {
+          "type": "string",
+          "title": "申报类型",
+          "description": "1 新增，2 变更 ，3 作废"
+        },
+        "fileId": {
+          "type": "string",
+          "title": "上传文件id",
+          "description": "只支持传单个，客户先将文件快速开始的文件预上传，上传到文件服务上，上传成功后会返回ossKey"
+        }
+      },
+      "required": [
+        "aggOrgId",
+        "accountId",
+        "skssqq",
+        "skssqz",
+        "bslx",
+        "fileId"
+      ],
+      "x-apifox-orders": [
+        "aggOrgId",
+        "accountId",
+        "skssqq",
+        "skssqz",
+        "bslx",
+        "fileId"
+      ]
+    },
+    "required": false,
+    "mediaType": "",
+    "examples": [
+      {
+        "name": "请求参数",
+        "value": "{\r\n    \"aggOrgId\": \"5565035592714944\",\r\n    \"accountId\": \"5565036631116480\",\r\n    \"skssqq\": \"2026-11-01\",\r\n    \"skssqz\": \"2026-11-30\",\r\n    \"bslx\": \"1\",\r\n    \"fileId\": \"custom/10001999/9c079a8dac62469a8c077c442869c259.csv\"\r\n}",
+        "mediaType": "application/json"
+      }
+    ],
+    "oasExtensions": ""
+  },
+  "parameters": {
+    "query": []
+  },
+  "commonParameters": {
+    "query": [],
+    "body": [],
+    "cookie": [],
+    "header": [
+      {
+        "name": "Content-Type"
+      },
+      {
+        "name": "access_token"
+      },
+      {
+        "name": "req_date"
+      },
+      {
+        "name": "req_sign"
+      }
+    ]
+  },
+  "auth": {},
+  "responses": [
+    {
+      "id": 789981527,
+      "name": "成功",
+      "code": 200,
+      "contentType": "json",
+      "jsonSchema": {
+        "type": "object",
+        "properties": {
+          "reqId": {
+            "type": "string",
+            "description": "请求唯一标识ID，用于追踪和定位请求",
+            "title": "请求唯一标识ID"
+          },
+          "code": {
+            "type": "string",
+            "description": "错误码",
+            "title": "错误码"
+          },
+          "success": {
+            "type": "boolean",
+            "description": "请求是否成功的标记，true表示成功，false表示失败",
+            "title": "请求是否成功的标记"
+          },
+          "message": {
+            "type": "string",
+            "description": "错误信息，成功时通常返回'查询成功'等提示，失败时返回具体错误原因",
+            "title": "错误信息"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "taskId": {
+                "type": "string",
+                "title": "任务ID"
+              }
+            },
+            "x-apifox-orders": [
+              "taskId"
+            ]
+          }
+        },
+        "required": [
+          "reqId",
+          "code",
+          "success",
+          "message"
+        ],
+        "x-apifox-orders": [
+          "reqId",
+          "code",
+          "success",
+          "message",
+          "data"
+        ]
+      },
+      "itemSchema": {},
+      "description": "",
+      "mediaType": "",
+      "headers": []
+    }
+  ],
+  "responseExamples": [
+    {
+      "name": "成功示例",
+      "responseId": 789981527,
+      "data": "{\n    \"reqId\": \"57ea8c2c8b3f436bb890d8d24e6ba0e7\",\n    \"code\": \"SUCCESS\",\n    \"success\": true,\n    \"message\": \"成功\",\n    \"data\": {\n        \"taskId\": \"696488594763008\"\n    }\n}",
+      "description": "",
+      "oasKey": "",
+      "oasExtensions": "",
+      "id": 715340452
+    }
+  ],
+  "codeSamples": [],
+  "projectId": 2393904,
+  "moduleId": 306844,
+  "folderId": 100376067,
+  "ordering": 0,
+  "responsibleId": 0,
+  "commonResponseStatus": {},
+  "advancedSettings": {
+    "disabledSystemHeaders": {}
+  },
+  "customApiFields": {},
+  "oasExtensions": "",
+  "mockScript": {},
+  "createdAt": "2026-11-23T08:50:29.000Z",
+  "updatedAt": "2026-12-17T12:03:03.000Z",
+  "creatorId": 1442097,
+  "editorId": 1442097,
+  "creatorUserId": 1442097,
+  "editorUserId": 1442097,
+  "responseChildren": [],
+  "visibility": "INHERITED",
+  "securityScheme": {},
+  "callbacks": ""
+}

@@ -49,6 +49,7 @@
     },
     "required": false,
     "mediaType": "",
+    "oasExtensions": "",
     "examples": [
       {
         "value": "{\n    \"taskId\": 1775402338988437500,\n    \"nsrsbh\": \"91440300********\"\n}",
@@ -56,8 +57,7 @@
         "description": "",
         "name": "根据任务ID查询请求返回数据"
       }
-    ],
-    "oasExtensions": ""
+    ]
   },
   "parameters": {},
   "commonParameters": {
@@ -169,7 +169,23 @@
                     },
                     "zclx": {
                       "type": "string",
-                      "title": "发票类型代码"
+                      "title": "转出类型",
+                      "enum": [
+                        "1",
+                        "2"
+                      ],
+                      "x-apifox-enum": [
+                        {
+                          "value": "1",
+                          "name": "红字专用发票信息表注明的进项税额转出",
+                          "description": ""
+                        },
+                        {
+                          "value": "2",
+                          "name": "异常凭证进项税额转出‌",
+                          "description": ""
+                        }
+                      ]
                     },
                     "fphm": {
                       "type": "string",
@@ -343,11 +359,11 @@
   "oasExtensions": "",
   "mockScript": {},
   "createdAt": "2026-08-06T02:12:57.000Z",
-  "updatedAt": "2026-10-20T08:44:15.000Z",
+  "updatedAt": "2026-12-21T06:54:18.000Z",
   "creatorId": 2118003,
-  "editorId": 3600994,
+  "editorId": 1442097,
   "creatorUserId": 2118003,
-  "editorUserId": 3600994,
+  "editorUserId": 1442097,
   "responseChildren": [],
   "visibility": "INHERITED",
   "securityScheme": {},

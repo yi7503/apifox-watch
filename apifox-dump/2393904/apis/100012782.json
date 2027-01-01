@@ -155,7 +155,8 @@
                   },
                   "je": {
                     "type": "string",
-                    "title": "金额"
+                    "title": "金额",
+                    "description": "保留两位小数"
                   },
                   "sl": {
                     "type": "string",
@@ -289,6 +290,10 @@
                     "type": "string",
                     "title": "折扣比例",
                     "description": "折扣行可以选择折扣方式为按比例折扣，取值范围为(0,100]%，自动折扣金额和税额。若同时折扣行传递金额参数，以金额方式为准"
+                  },
+                  "kce": {
+                    "type": "string",
+                    "title": "扣除额"
                   }
                 },
                 "x-apifox-orders": [
@@ -309,7 +314,8 @@
                   "tdzsfsdm",
                   "ssyhzclx",
                   "jzjtlxDm",
-                  "mtzlDm"
+                  "mtzlDm",
+                  "kce"
                 ],
                 "required": [
                   "fphxz",
@@ -485,12 +491,19 @@
                 "\"24\":\"报废产品收购\"",
                 "\"26\":\"金银首饰批发\"",
                 "\"27\":\"金银首饰零售\"",
+                "\"28\":\"金融商品转让\"",
                 "\"33\":\"黄金交易结算（交易所购入）\"",
                 "\"34\":\"黄金交易结算（交易所销售）\"",
                 "\"35\":\"会员单位投资性黄金\"",
                 "\"36\":\"会员单位非投资性黄金\"",
                 "\"37\":\"客户标准黄金\"",
-                "\"38\":\"金银首饰零售（个人）\""
+                "\"38\":\"金银首饰零售（个人）\"",
+                "\"39\":\"贵重首饰及珠宝玉石-零售\"",
+                "\"40\":\"贵重首饰及珠宝玉石-非零售\"",
+                "\"41\":\"贵重首饰及珠宝玉石-二手\"",
+                "\"42\":\"游艇-零售\"",
+                "\"43\":\"游艇-非零售\"",
+                "\"44\":\"游艇-二手\""
               ],
               "x-apifox-enum": [
                 {
@@ -624,6 +637,11 @@
                   "description": ""
                 },
                 {
+                  "value": "\"28\":\"金融商品转让\"",
+                  "name": "",
+                  "description": ""
+                },
+                {
                   "value": "\"33\":\"黄金交易结算（交易所购入）\"",
                   "name": "",
                   "description": ""
@@ -650,6 +668,36 @@
                 },
                 {
                   "value": "\"38\":\"金银首饰零售（个人）\"",
+                  "name": "",
+                  "description": ""
+                },
+                {
+                  "value": "\"39\":\"贵重首饰及珠宝玉石-零售\"",
+                  "name": "",
+                  "description": ""
+                },
+                {
+                  "value": "\"40\":\"贵重首饰及珠宝玉石-非零售\"",
+                  "name": "",
+                  "description": ""
+                },
+                {
+                  "value": "\"41\":\"贵重首饰及珠宝玉石-二手\"",
+                  "name": "",
+                  "description": ""
+                },
+                {
+                  "value": "\"42\":\"游艇-零售\"",
+                  "name": "",
+                  "description": ""
+                },
+                {
+                  "value": "\"43\":\"游艇-非零售\"",
+                  "name": "",
+                  "description": ""
+                },
+                {
+                  "value": "\"44\":\"游艇-二手\"",
                   "name": "",
                   "description": ""
                 }
@@ -745,7 +793,7 @@
                 "properties": {
                   "fpdm": {
                     "type": "string",
-                    "title": "发票代码"
+                    "title": "发票代码/凭证代码"
                   },
                   "fphm": {
                     "type": "string",
@@ -3160,10 +3208,10 @@
   "oasExtensions": "",
   "mockScript": {
     "enable": true,
-    "value": "// 获取自动 Mock 出来的数据\r\n//var responseJson = $$.mockResponse.json();\r\n\r\nvar responseJson = {\r\n\t\"kplx\": \"0\",\r\n\t\"kplsh\": \"202407211032369994199505\",\r\n\t\"gmfNsrsbh\": \"913717247242887403\",\r\n\t\"gmfNsrmc\": \"华夏天地测试有限公司\",\r\n\t\"xsfNsrsbh\": \"91110103445668409Q\",\r\n\t\"xsfNsrmc\": \"华夏测试有限公司\",\r\n\t\"fplxdm\": \"030\",\r\n\t\"kprq\": \"\",\r\n\t\"jshj\": 5499.22,\r\n\t\"fphm\": \"\",\r\n\t\"pdf_url\": \"https://qxy-oss-robot-product.oss-cn-beijing.aliyuncs.com/ARCHIVE/dzfp_25952000000193124888_%E5%8D%8E%E5%A4%8F%E6%B5%8B%E8%AF%95%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8_0250917105310.pdf\",\r\n\t\"ofd_url\": \"https://qxy-oss-robot-product.oss-cn-beijing.aliyuncs.com/ARCHIVE/dzfp_25952000000193124888_%E5%8D%8E%E5%A4%8F%E6%B5%8B%E8%AF%95%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8_0250917105310.ofd\",\r\n\t\"xml_url\": \"https://qxy-oss-robot-product.oss-cn-beijing.aliyuncs.com/ARCHIVE/dzfp_25952000000193124888_%E5%8D%8E%E5%A4%8F%E6%B5%8B%E8%AF%95%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8_0250917105310.zip\"\r\n\t\r\n};\r\nlet numberArray = [1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0];\r\nvar randomstr = \"\";\r\nfor(var i = 0;i<18;i++){\r\n\tvar index = Math.floor(Math.random(0,9)*10);\r\n\trandomstr = randomstr + numberArray[index];\r\n}\r\nvar fphm = '99' + randomstr;\r\n//var fphm = '99' + '' + Math.floor(Math.random() * 1000000000000000000);\r\nvar kplsh = Math.floor(Math.random() * 1000000000000000000000000).toLocaleString().replace(/,/g,\"\");\r\nconst now = new Date();\r\nconst timezoneOffset = now.getTimezoneOffset(); // 本地与 UTC 的分钟差\r\nconst shkOffset = 480; // 纽约为 UTC-5，单位为分钟\r\nconst shDate = new Date(now.getTime() + (timezoneOffset + shkOffset) * 60000);\r\nconst year = shDate.getFullYear().toString().padStart(4, '0');\r\nconst month = (shDate.getMonth() + 1).toString().padStart(2, '0');\r\nconst day = shDate.getDate().toString().padStart(2, '0');\r\nconst hour = shDate.getHours().toString().padStart(2, '0');\r\nconst minute = shDate.getMinutes().toString().padStart(2, '0');\r\nconst second = shDate.getSeconds().toString().padStart(2, '0');\r\nvar kprq = `${year}-${month}-${day} ${hour}:${minute}:${second}`;\r\nresponseJson.kprq = kprq;\r\nresponseJson.fphm = fphm;\r\nresponseJson.kplsh = kplsh;\r\n// 将修改后的 json 写入 $$.mockResponse\r\n$$.mockResponse.setBody(responseJson);"
+    "value": "// Apifox Mock 脚本：动态生成发票字段\r\n// 生效前提：仅对「智能 Mock」生效；Mock 期望 / 响应示例会绕过本脚本\r\n\r\n// 兼容新旧脚本引擎：新版 $$ / 旧版 fox\r\nvar mockApi = (typeof $$ !== \"undefined\" && $$.mockResponse) ? $$ :\r\n              (typeof fox !== \"undefined\" ? fox : null);\r\n\r\nvar responseJson = {\r\n  \"kplx\": \"0\",\r\n  \"kplsh\": \"202407211032369994199505\",\r\n  \"gmfNsrsbh\": \"913717247242887403\",\r\n  \"gmfNsrmc\": \"华夏天地测试有限公司\",\r\n  \"xsfNsrsbh\": \"91110103445668409Q\",\r\n  \"xsfNsrmc\": \"华夏测试有限公司\",\r\n  \"fplxdm\": \"030\",\r\n  \"kprq\": \"2024-03-01 04:49:19\",\r\n  \"jshj\": 5499.22,\r\n  \"fphm\": \"\",\r\n  \"pdf_url\": \"https://qxy-oss-robot-product.oss-cn-beijing.aliyuncs.com/ARCHIVE/dzfp_25952000000193124888_%E5%8D%8E%E5%A4%8F%E6%B5%8B%E8%AF%95%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8_0250917105310.pdf\",\r\n  \"ofd_url\": \"https://qxy-oss-robot-product.oss-cn-beijing.aliyuncs.com/ARCHIVE/dzfp_25952000000193124888_%E5%8D%8E%E5%A4%8F%E6%B5%8B%E8%AF%95%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8_0250917105310.ofd\",\r\n  \"xml_url\": \"https://qxy-oss-robot-product.oss-cn-beijing.aliyuncs.com/ARCHIVE/dzfp_25952000000193124888_%E5%8D%8E%E5%A4%8F%E6%B5%8B%E8%AF%95%E6%9C%89%E9%99%90%E5%85%AC%E5%8F%B8_0250917105310.zip\"\r\n};\r\n\r\nfunction randomDigits(length) {\r\n  var s = \"\";\r\n  for (var i = 0; i < length; i++) {\r\n    s += String(Math.floor(Math.random() * 10));\r\n  }\r\n  return s;\r\n}\r\n\r\nfunction pad(n) {\r\n  return n < 10 ? \"0\" + n : \"\" + n;\r\n}\r\n\r\ntry {\r\n  // 发票号码：99 + 18 位数字，共 20 位\r\n  responseJson.fphm = \"99\" + randomDigits(18);\r\n\r\n  // 开票流水号：24 位数字，避免大数精度丢失与 toLocaleString 异常\r\n  responseJson.kplsh = \"20\" + randomDigits(22);\r\n\r\n  // 开票日期：按 UTC+8 计算北京时间，不依赖运行机器时区\r\n  var bj = new Date(new Date().getTime() + 8 * 60 * 60 * 1000);\r\n  responseJson.kprq = bj.getUTCFullYear() + \"-\" + pad(bj.getUTCMonth() + 1) + \"-\" + pad(bj.getUTCDate()) +\r\n    \" \" + pad(bj.getUTCHours()) + \":\" + pad(bj.getUTCMinutes()) + \":\" + pad(bj.getUTCSeconds());\r\n} catch (e) {\r\n  // 出错时保留上面的固定兜底值，避免整个 Mock 请求失败\r\n}\r\n\r\nif (mockApi && mockApi.mockResponse) {\r\n  mockApi.mockResponse.setBody(responseJson);\r\n  mockApi.mockResponse.setCode(200);\r\n}\r\n"
   },
   "createdAt": "2024-07-24T07:28:14.000Z",
-  "updatedAt": "2026-10-28T04:04:38.000Z",
+  "updatedAt": "2026-12-30T07:59:47.000Z",
   "creatorId": 1793923,
   "editorId": 3099717,
   "creatorUserId": 1793923,

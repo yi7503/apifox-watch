@@ -1,0 +1,261 @@
+{
+  "id": 544559517,
+  "name": "增值税及附加税费异步算税",
+  "type": "http",
+  "serverId": "",
+  "preProcessors": [
+    {
+      "type": "commonScript",
+      "data": [
+        408221
+      ],
+      "defaultEnable": true,
+      "enable": true,
+      "id": "JWRKjzR7Pb1ff6Q8h30lU",
+      "executionTiming": "prerequest"
+    }
+  ],
+  "postProcessors": [],
+  "inheritPreProcessors": {},
+  "inheritPostProcessors": {},
+  "description": "## 接口描述\n该接口是异步接口。 \n\n## 错误码\n| **错误代码** | **错误信息**\t | **解决方案**|\n| --- | --- | --- |\n| 4003 | 没有找到对应的企业！ |\n| 4002 | aggOrgId请求参数不能为空！ |",
+  "operationId": "",
+  "sourceUrl": "",
+  "method": "post",
+  "path": "/v2/iit/zzsjfjs/asyncCalcIndividualIncomeTax",
+  "tags": [],
+  "status": "released",
+  "requestBody": {
+    "type": "application/json",
+    "parameters": [],
+    "jsonSchema": {
+      "type": "object",
+      "properties": {
+        "aggOrgId": {
+          "type": "string",
+          "title": "维护企业信息接口返回的 aggOrgId"
+        },
+        "skssq": {
+          "type": "string",
+          "title": "税款所属期",
+          "description": "格式YYYYMM年月"
+        },
+        "accountId": {
+          "type": "string",
+          "title": "账户ID"
+        },
+        "zzsjfjs": {
+          "type": "object",
+          "properties": {},
+          "x-apifox-orders": [
+            "01M8ZDDPQJQE7C1NQBHRV0KC1Z"
+          ],
+          "x-apifox-refs": {
+            "01M8ZDDPQJQE7C1NQBHRV0KC1Z": {
+              "$ref": "#/definitions/334294945",
+              "x-apifox-overrides": {
+                "nsrc": null,
+                "ykjzzs": null,
+                "xse": null,
+                "ykjfjsehj": null
+              }
+            }
+          },
+          "title": "增值税及附加税费\t"
+        }
+      },
+      "required": [
+        "aggOrgId",
+        "skssq",
+        "accountId",
+        "zzsjfjs"
+      ],
+      "x-apifox-orders": [
+        "aggOrgId",
+        "accountId",
+        "skssq",
+        "zzsjfjs"
+      ]
+    },
+    "required": false,
+    "mediaType": "",
+    "examples": [
+      {
+        "value": "{\n    \"aggOrgId\": \"1123456789\",\n    \"accountId\": \"1123456789\",\n    \"skssq\": \"202611\",\n    \"zzsjfjs\": {\n        \"zzsjfjslb\": [\n            {\n                \"xm\": \"李四\",\n                \"zzlx\": \"居民身份证\",\n                \"zzhm\": \"142303198805121567\",\n                \"kjywfsrq\": \"2026-11-20\",\n                \"ysjyxm\": \"软件开发服务\",\n                \"sfdkfp\": \"否\",\n                \"fphm\": \"\",\n                \"xse\": 8500,\n                \"gdzsl\": \"0.01\",\n                \"zzsjmxzdm\": \"小规模纳税人减按1%征收率征收增值税|0001011608\",\n                \"cswhjsssysl\": 0.05,\n                \"cswhjssjmxzdm\": \"增值税小规模纳税人城市维护建设税减征|0007049901\",\n                \"jyffjsysl\": 0.03,\n                \"jyffjjmxzdm\": \"月销售额不超过10万元的缴纳义务人免征教育费附加|0061042802\",\n                \"dfjyfjsysl\": 0.02,\n                \"dfjyfjjmxzdm\": \"月销售额不超过10万元的缴纳义务人免征地方教育附加|0099042802\",\n                \"bz\": \"个人软件外包服务，未代开发票\"\n            }\n        ]\n    }\n}",
+        "mediaType": "application/json",
+        "description": ""
+      }
+    ],
+    "oasExtensions": ""
+  },
+  "parameters": {
+    "query": [],
+    "path": [],
+    "cookie": [],
+    "header": [
+      {
+        "required": true,
+        "description": "",
+        "type": "string",
+        "id": "QC9t2uwmMc",
+        "enable": true,
+        "name": "Content-Type",
+        "sampleValue": "application/json"
+      },
+      {
+        "required": true,
+        "description": "通过调用access_token接口返回的access_token值",
+        "type": "string",
+        "id": "HDGNYv524W",
+        "enable": true,
+        "name": "access_token",
+        "sampleValue": "{{access_token}}"
+      },
+      {
+        "required": true,
+        "description": "当前时间转为的毫秒数",
+        "type": "string",
+        "id": "H0dlkTCZDB",
+        "enable": true,
+        "name": "req_date",
+        "sampleValue": "{{req_date}}"
+      },
+      {
+        "required": true,
+        "description": "签名算法得到的签名",
+        "type": "string",
+        "id": "m3kJkPvWbv",
+        "enable": true,
+        "name": "req_sign",
+        "sampleValue": "{{req_sign}}"
+      }
+    ]
+  },
+  "commonParameters": {
+    "query": [],
+    "body": [],
+    "cookie": [],
+    "header": [
+      {
+        "name": "Content-Type"
+      },
+      {
+        "name": "access_token"
+      },
+      {
+        "name": "req_date"
+      },
+      {
+        "name": "req_sign"
+      }
+    ]
+  },
+  "auth": {},
+  "responses": [
+    {
+      "id": 597228996,
+      "name": "成功",
+      "code": 200,
+      "contentType": "json",
+      "jsonSchema": {
+        "type": "object",
+        "x-apifox-refs": {
+          "01JH51ZWF4J5NMSD6DTGADM92A": {
+            "$ref": "#/definitions/141932940"
+          }
+        },
+        "x-apifox-orders": [
+          "reqId",
+          "code",
+          "success",
+          "message",
+          "01JH51ZWF4J5NMSD6DTGADM92A"
+        ],
+        "properties": {
+          "code": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "title": "错误码",
+            "description": "错误码"
+          },
+          "success": {
+            "description": "接口是否成功（是否发生业务异常）",
+            "type": "boolean",
+            "title": "是否成功标记"
+          },
+          "reqId": {
+            "description": "由服务器端生成的唯一标识，对应每次请求。排查接口异常时，可提供该字段方便定位",
+            "type": "string",
+            "title": "请求id"
+          },
+          "message": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "title": "错误信息"
+          }
+        },
+        "required": [
+          "code",
+          "success",
+          "reqId",
+          "message"
+        ]
+      },
+      "itemSchema": {},
+      "description": "",
+      "mediaType": "",
+      "headers": [],
+      "oasExtensions": ""
+    }
+  ],
+  "responseExamples": [
+    {
+      "name": "成功示例",
+      "responseId": 597228996,
+      "data": "{\n    \"code\": \"2000\",\n    \"success\": true,\n    \"reqId\": \"1065591abf904b3d92d2d747cc561ec8\",\n    \"data\": {\n        \"taskId\": \"1000000000000001304\"\n    }\n}",
+      "description": "",
+      "oasKey": "",
+      "oasExtensions": "",
+      "id": 466896570
+    },
+    {
+      "name": "异常示例",
+      "responseId": 597228996,
+      "data": "{\n    \"code\": \"4002\",\n    \"success\": false,\n    \"message\": \"aggOrgId请求参数不能为空！\",\n    \"reqId\": \"c1543b641ff9488ab1f39a13fb198c6a\"\n}",
+      "description": "",
+      "oasKey": "",
+      "oasExtensions": "",
+      "id": 466896571
+    }
+  ],
+  "codeSamples": [],
+  "projectId": 2393904,
+  "moduleId": 306844,
+  "folderId": 101311121,
+  "ordering": 51,
+  "responsibleId": 0,
+  "commonResponseStatus": {},
+  "advancedSettings": {
+    "disabledSystemHeaders": {},
+    "isDefaultUrlEncoding": 1
+  },
+  "customApiFields": {},
+  "oasExtensions": "",
+  "mockScript": {
+    "enable": false
+  },
+  "createdAt": "2026-12-04T02:05:50.000Z",
+  "updatedAt": "2026-12-09T02:00:02.000Z",
+  "creatorId": 1452584,
+  "editorId": 3222025,
+  "creatorUserId": 1452584,
+  "editorUserId": 3222025,
+  "responseChildren": [],
+  "visibility": "SHARED",
+  "securityScheme": {},
+  "callbacks": ""
+}

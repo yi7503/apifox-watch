@@ -1,0 +1,244 @@
+{
+  "id": 550613936,
+  "name": "代理出口企业受托出口情况汇总报告查询",
+  "type": "http",
+  "serverId": "",
+  "preProcessors": [],
+  "postProcessors": [],
+  "inheritPreProcessors": {},
+  "inheritPostProcessors": {},
+  "description": "## 接口描述\n\n代理出口企业受托出口情况汇总报告查询（异步任务）。\n先请求本接口返回 `taskId`，再通过「代理出口企业受托出口情况汇总报告结果查询」接口查询任务结果。\n\n## 请求参数\n\n| 参数 | 类型 | 必填 | 说明 |\n| --- | --- | --- | --- |\n| aggOrgId | Long | 是 | 企业ID |\n| accountId | Long | 是 | 账号ID |\n| bsqjlx | String | 是 | 报送期间类型：0=月度，1=季度 |\n| bsnd | String | 是 | 报送年度，如：2026 |\n| bsqj | String | 是 | 报送期间：1月 ，2月，3月，4月，5月，6月，7月，8月，9月，10月，11月，12月，1季度，2季度，3季度，4季度 |\n\n## 返回参数\n\n| 参数 | 说明 |\n| --- | --- |\n| code | 返回码 |\n| message | 返回信息 |\n| data.taskId | 任务ID（任务id） |\n\n## 业务规则\n\n1. 同一个税号同一个任务，不能同时发起任务，返回：存在进行中的任务。\n2. 请求参数必传校验，XXX字段必传。\n",
+  "operationId": "",
+  "sourceUrl": "",
+  "method": "POST",
+  "path": "/v2/tax/qys/loadWtckqkhzbQuery",
+  "tags": [],
+  "status": "released",
+  "requestBody": {
+    "type": "application/json",
+    "parameters": [],
+    "jsonSchema": {
+      "type": "object",
+      "properties": {
+        "aggOrgId": {
+          "type": "string",
+          "title": "企业ID",
+          "description": "必传，企业ID"
+        },
+        "accountId": {
+          "type": "string",
+          "title": "账号ID",
+          "description": "必传，账号ID"
+        },
+        "bsqjlx": {
+          "type": "string",
+          "title": "报送期间类型",
+          "description": "必传，0=月度 1=季度"
+        },
+        "bsnd": {
+          "type": "string",
+          "title": "报送年度",
+          "description": "必传，如：2026"
+        },
+        "bsqj": {
+          "type": "string",
+          "title": "报送期间",
+          "description": "必传；选项：1月 ，2月，3月，4月，5月，6月，7月，8月，9月，10月，11月，12月，1季度，2季度，3季度，4季度"
+        }
+      },
+      "required": [
+        "aggOrgId",
+        "bsqjlx",
+        "bsnd",
+        "bsqj"
+      ],
+      "x-apifox-orders": [
+        "aggOrgId",
+        "accountId",
+        "bsqjlx",
+        "bsnd",
+        "bsqj"
+      ]
+    },
+    "required": true,
+    "mediaType": "",
+    "examples": [
+      {
+        "value": "{\n  \"aggOrgId\": \"447000000000000200\",\n  \"accountId\": \"447000000000000201\",\n  \"bsqjlx\": \"0\",\n  \"bsnd\": \"2026\",\n  \"bsqj\": \"1月\"\n}",
+        "mediaType": "application/json",
+        "description": ""
+      }
+    ],
+    "oasExtensions": ""
+  },
+  "parameters": {
+    "query": [],
+    "path": [],
+    "cookie": [],
+    "header": [
+      {
+        "required": true,
+        "description": "",
+        "type": "string",
+        "id": "QC9t2uwmMc",
+        "enable": true,
+        "name": "Content-Type",
+        "sampleValue": "application/json"
+      },
+      {
+        "required": true,
+        "description": "通过调用access_token接口返回的access_token值",
+        "type": "string",
+        "id": "HDGNYv524W",
+        "enable": true,
+        "name": "access_token",
+        "sampleValue": "{{access_token}}"
+      },
+      {
+        "required": true,
+        "description": "当前时间转为的毫秒数",
+        "type": "string",
+        "id": "H0dlkTCZDB",
+        "enable": true,
+        "name": "req_date",
+        "sampleValue": "{{req_date}}"
+      },
+      {
+        "required": true,
+        "description": "签名算法得到的签名",
+        "type": "string",
+        "id": "m3kJkPvWbv",
+        "enable": true,
+        "name": "req_sign",
+        "sampleValue": "{{req_sign}}"
+      }
+    ]
+  },
+  "commonParameters": {
+    "query": [],
+    "body": [],
+    "cookie": [],
+    "header": [
+      {
+        "name": "Content-Type"
+      },
+      {
+        "name": "access_token"
+      },
+      {
+        "name": "req_date"
+      },
+      {
+        "name": "req_sign"
+      }
+    ]
+  },
+  "auth": {},
+  "responses": [
+    {
+      "id": 169469498,
+      "name": "成功",
+      "code": 200,
+      "contentType": "json",
+      "jsonSchema": {
+        "type": "object",
+        "x-apifox-refs": {},
+        "x-apifox-orders": [
+          "reqId",
+          "code",
+          "success",
+          "message",
+          "data"
+        ],
+        "properties": {
+          "reqId": {
+            "type": "string",
+            "title": "请求id",
+            "description": "由服务器端生成的唯一标识，对应每次请求"
+          },
+          "code": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "title": "错误码",
+            "description": "成功时为SUCCESS；参数校验失败为PARAMETER_ERROR等"
+          },
+          "success": {
+            "type": "boolean",
+            "title": "是否成功标记",
+            "description": "接口是否成功（是否发生业务异常）"
+          },
+          "message": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "title": "错误信息",
+            "description": "成功时为\"成功\"；失败时为错误提示"
+          },
+          "data": {
+            "type": "object",
+            "title": "返回数据",
+            "x-apifox-refs": {},
+            "x-apifox-orders": [
+              "taskId"
+            ],
+            "properties": {
+              "taskId": {
+                "type": "string",
+                "title": "任务ID",
+                "description": "异步任务ID，用于调用对应结果查询接口"
+              }
+            },
+            "required": [
+              "taskId"
+            ]
+          }
+        },
+        "required": [
+          "reqId",
+          "code",
+          "success",
+          "message"
+        ]
+      },
+      "itemSchema": {},
+      "description": "",
+      "mediaType": "",
+      "headers": []
+    }
+  ],
+  "responseExamples": [
+    {
+      "name": "成功（实测）",
+      "responseId": 169469498,
+      "data": "{\n    \"reqId\": \"6054157a26994d4e962630487bb62be1\",\n    \"code\": \"SUCCESS\",\n    \"success\": true,\n    \"message\": \"成功\",\n    \"data\": {\n        \"taskId\": \"698794873680128\"\n    }\n}",
+      "id": "01a29c92-02d2-74db-81a4-79d85f4fcf1b"
+    }
+  ],
+  "codeSamples": [],
+  "projectId": 2393904,
+  "moduleId": 306844,
+  "folderId": 102736366,
+  "ordering": 30,
+  "responsibleId": 0,
+  "commonResponseStatus": {},
+  "advancedSettings": {
+    "disabledSystemHeaders": {},
+    "isDefaultUrlEncoding": 1
+  },
+  "customApiFields": {},
+  "oasExtensions": "",
+  "mockScript": {},
+  "createdAt": "2026-12-22T03:10:22.000Z",
+  "updatedAt": "2026-12-30T13:34:51.000Z",
+  "creatorId": 1442097,
+  "editorId": 1476015,
+  "creatorUserId": 1442097,
+  "editorUserId": 1476015,
+  "responseChildren": [],
+  "visibility": "INHERITED",
+  "securityScheme": {},
+  "callbacks": ""
+}

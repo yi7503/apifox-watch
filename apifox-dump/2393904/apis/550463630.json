@@ -1,0 +1,110 @@
+{
+  "id": 550463630,
+  "name": "查询出口报关单详情",
+  "type": "http",
+  "serverId": "",
+  "preProcessors": [],
+  "postProcessors": [],
+  "inheritPreProcessors": {},
+  "inheritPostProcessors": {},
+  "description": "",
+  "operationId": "getDecDetail",
+  "sourceUrl": "",
+  "method": "post",
+  "path": "/v2/imex/getDecDetail",
+  "tags": [],
+  "status": "designing",
+  "requestBody": {
+    "type": "application/json",
+    "parameters": [],
+    "jsonSchema": {
+      "$ref": "#/definitions/338217546"
+    },
+    "required": false,
+    "mediaType": "",
+    "examples": [
+      {
+        "name": "示例 1",
+        "value": "{\r\n    \"nsrsbh\": \"866524121000064931\",\r\n    \"queryType\": \"0\",\r\n    \"collectDateStart\": \"2026-01-01\",\r\n    \"collectDateEnd\": \"2026-01-31\",\r\n    \"pageNo\": 1,\r\n    \"pageSize\": 50\r\n}",
+        "mediaType": "application/json"
+      }
+    ],
+    "oasExtensions": ""
+  },
+  "parameters": {},
+  "commonParameters": {
+    "query": [],
+    "body": [],
+    "cookie": [],
+    "header": [
+      {
+        "name": "Content-Type"
+      },
+      {
+        "name": "access_token"
+      },
+      {
+        "name": "req_date"
+      },
+      {
+        "name": "req_sign"
+      }
+    ]
+  },
+  "auth": {},
+  "responses": [
+    {
+      "id": 140951264,
+      "name": "成功",
+      "code": 200,
+      "contentType": "json",
+      "jsonSchema": {
+        "$ref": "#/definitions/338203799"
+      },
+      "itemSchema": {},
+      "description": "成功",
+      "mediaType": "",
+      "headers": []
+    }
+  ],
+  "responseExamples": [
+    {
+      "name": "同步示例",
+      "responseId": 140951264,
+      "data": "{\r\n    \"code\": \"2000\",\r\n    \"success\": true,\r\n    \"message\": null,\r\n    \"data\": {\r\n        \"rows\": [\r\n            {\r\n                \"additionInfo\": null,\r\n                \"agentCode\": \"1108919038\",\r\n                \"agentName\": \"****有限公司\",\r\n                \"agentScc\": \"866524121000064931\",\r\n                \"appCertCode\": \"\",\r\n                \"appCertName\": \"\",\r\n                \"applCopyQuan\": \"\",\r\n                \"applOri\": \"\",\r\n                \"attaDocuCdstr\": \"\",\r\n                \"billNo\": \"\",\r\n                \"billType\": \"\",\r\n                \"bonNo\": \"\",\r\n                \"ciqBillNo\": \"\",\r\n                \"ciqTrafMode\": \"7\",\r\n                \"cmplDschrgDt\": null,\r\n                \"cnsnTradeCode\": \"\",\r\n                \"cnsnTradeScc\": \"\",\r\n                \"collectDate\": \"2026-12-23\",\r\n                \"consigneeCname\": \"意大利常驻机构（单窗测试）\",\r\n                \"consigneeCode\": \"44E000****\",\r\n                \"consigneeEname\": \"\",\r\n                \"consignorCname\": \"\",\r\n                \"consignorCode\": \"\",\r\n                \"contaCount\": null,\r\n                \"contrNo\": \"\",\r\n                \"correlationDeclNo\": \"\",\r\n                \"correlationReasonFlag\": \"\",\r\n                \"correlationReasonFlagName\": \"\",\r\n                \"cusCiqNo\": \"I2026000103****\",\r\n                \"cusDecStatus\": \"7\",\r\n                \"cusDecStatusName\": \"审结\",\r\n                \"cusRemark\": \"0000000000000****\",\r\n                \"cusTradeCountry\": \"AFG\",\r\n                \"cusTradeCountryName\": \"阿富汗\",\r\n                \"cusTradeNationCode\": \"AFG\",\r\n                \"cusTradeNationCodeName\": \"阿富汗\",\r\n                \"cusTrafMode\": \"7\",\r\n                \"cusTrafModeName\": \"保税区  \",\r\n                \"cusVoyageNo\": \"\",\r\n                \"customMaster\": \"0101\",\r\n                \"customMasterName\": \"京机场关\",\r\n                \"customsField\": \"\",\r\n                \"customsFieldName\": \"\",\r\n                \"cutMode\": \"996\",\r\n                \"cutModeName\": \"进境物品按照货物征税\",\r\n                \"dDate\": \"2026-12-21\",\r\n                \"declGoodsEnames\": null,\r\n                \"declRegNo\": \"44E00****\",\r\n                \"despDate\": \"2026-12-12\",\r\n                \"despPortCode\": \"991101\",\r\n                \"despPortCodeName\": \"北京天竺综合保税区\",\r\n                \"distinatePort\": \"BMU000\",\r\n                \"distinatePortName\": \"百慕大\",\r\n                \"entryId\": \"010120261000****\",\r\n                \"entryType\": \"M\",\r\n                \"entryTypeName\": \"通关无纸化\",\r\n                \"feeCurr\": \"\",\r\n                \"feeMark\": \"\",\r\n                \"feeMarkName\": \"\",\r\n                \"feeRate\": null,\r\n                \"goodsPlace\": \"机场\",\r\n                \"grossWt\": 200,\r\n                \"iEDate\": \"2026-12-16\",\r\n                \"iEPort\": \"0101\",\r\n                \"iEPortName\": \"京机场关\",\r\n                \"inspOrgCode\": \"\",\r\n                \"inspOrgCodeName\": \"\",\r\n                \"insurCurr\": \"\",\r\n                \"insurMark\": \"\",\r\n                \"insurRate\": null,\r\n                \"isDisinfect\": null,\r\n                \"isDisinfectName\": null,\r\n                \"items\": [\r\n                    {\r\n                        \"ciqCode\": \"\",\r\n                        \"ciqCurr\": \"EUR\",\r\n                        \"ciqCurrName\": \"欧元\",\r\n                        \"ciqDestCode\": \"110101\",\r\n                        \"ciqDestCodeName\": \"北京市东城区\",\r\n                        \"ciqName\": \"\",\r\n                        \"codeTs\": \"7113191100\",\r\n                        \"contrItem\": null,\r\n                        \"controlClassifyCode\": null,\r\n                        \"controlExplainCode\": \"\",\r\n                        \"controlExplainModel\": \"\",\r\n                        \"controlExplainName\": \"\",\r\n                        \"cusCiqNo\": \"I20260001032****\",\r\n                        \"cusOriginCountry\": \"CHN\",\r\n                        \"cusOriginCountryName\": \"中国\",\r\n                        \"declGoodsEname\": \"\",\r\n                        \"declPrice\": 23000,\r\n                        \"declTotal\": 23000,\r\n                        \"destinationCountry\": \"USA\",\r\n                        \"destinationCountryName\": \"美国\",\r\n                        \"districtCode\": \"11019\",\r\n                        \"districtCodeName\": \"东城区\",\r\n                        \"dutyMode\": \"1\",\r\n                        \"dutyModeName\": \"照章征税\",\r\n                        \"exgNo\": \"\",\r\n                        \"exgVersion\": \"\",\r\n                        \"gModel\": \"1|3|1|1|1|1|1|1\",\r\n                        \"gName\": \"镶嵌钻石的黄金制首饰及其零件\",\r\n                        \"gNo\": 1,\r\n                        \"gQty\": 1,\r\n                        \"gUnit\": \"036\",\r\n                        \"gUnitName\": \"克\",\r\n                        \"origPlaceCode\": \"\",\r\n                        \"origPlaceCodeName\": \"\",\r\n                        \"qty1\": 1,\r\n                        \"qty2\": null,\r\n                        \"rcepOrigPlaceCode\": \"\",\r\n                        \"rcepOrigPlaceCodeName\": \"\",\r\n                        \"tradeCurr\": \"EUR\",\r\n                        \"tradeCurrName\": \"欧元\",\r\n                        \"unit1\": \"036\",\r\n                        \"unit1Name\": \"克\",\r\n                        \"unit2\": \"\",\r\n                        \"unit2Name\": \"\"\r\n                    },\r\n                    {\r\n                        \"ciqCode\": \"\",\r\n                        \"ciqCurr\": \"EUR\",\r\n                        \"ciqCurrName\": \"欧元\",\r\n                        \"ciqDestCode\": \"110101\",\r\n                        \"ciqDestCodeName\": \"北京市东城区\",\r\n                        \"ciqName\": \"\",\r\n                        \"codeTs\": \"7113192100\",\r\n                        \"contrItem\": null,\r\n                        \"controlClassifyCode\": null,\r\n                        \"controlExplainCode\": \"\",\r\n                        \"controlExplainModel\": \"\",\r\n                        \"controlExplainName\": \"\",\r\n                        \"cusCiqNo\": \"I20260001032****\",\r\n                        \"cusOriginCountry\": \"CHN\",\r\n                        \"cusOriginCountryName\": \"中国\",\r\n                        \"declGoodsEname\": \"\",\r\n                        \"declPrice\": 23000,\r\n                        \"declTotal\": 23000,\r\n                        \"destinationCountry\": \"USA\",\r\n                        \"destinationCountryName\": \"美国\",\r\n                        \"districtCode\": \"11019\",\r\n                        \"districtCodeName\": \"东城区\",\r\n                        \"dutyMode\": \"1\",\r\n                        \"dutyModeName\": \"照章征税\",\r\n                        \"exgNo\": \"\",\r\n                        \"exgVersion\": \"\",\r\n                        \"gModel\": \"1|3|1|1|1|1|1|1\",\r\n                        \"gName\": \"镶嵌钻石的铂金制首饰及其零件\",\r\n                        \"gNo\": 2,\r\n                        \"gQty\": 1,\r\n                        \"gUnit\": \"036\",\r\n                        \"gUnitName\": \"克\",\r\n                        \"origPlaceCode\": \"\",\r\n                        \"origPlaceCodeName\": \"\",\r\n                        \"qty1\": 1,\r\n                        \"qty2\": null,\r\n                        \"rcepOrigPlaceCode\": \"\",\r\n                        \"rcepOrigPlaceCodeName\": \"\",\r\n                        \"tradeCurr\": \"EUR\",\r\n                        \"tradeCurrName\": \"欧元\",\r\n                        \"unit1\": \"036\",\r\n                        \"unit1Name\": \"克\",\r\n                        \"unit2\": \"\",\r\n                        \"unit2Name\": \"\"\r\n                    },\r\n                    {\r\n                        \"ciqCode\": \"\",\r\n                        \"ciqCurr\": \"EUR\",\r\n                        \"ciqCurrName\": \"欧元\",\r\n                        \"ciqDestCode\": \"110101\",\r\n                        \"ciqDestCodeName\": \"北京市东城区\",\r\n                        \"ciqName\": \"\",\r\n                        \"codeTs\": \"7113192100\",\r\n                        \"contrItem\": null,\r\n                        \"controlClassifyCode\": null,\r\n                        \"controlExplainCode\": \"\",\r\n                        \"controlExplainModel\": \"\",\r\n                        \"controlExplainName\": \"\",\r\n                        \"cusCiqNo\": \"I202600010323****\",\r\n                        \"cusOriginCountry\": \"CHN\",\r\n                        \"cusOriginCountryName\": \"中国\",\r\n                        \"declGoodsEname\": \"\",\r\n                        \"declPrice\": 23000,\r\n                        \"declTotal\": 23000,\r\n                        \"destinationCountry\": \"USA\",\r\n                        \"destinationCountryName\": \"美国\",\r\n                        \"districtCode\": \"11019\",\r\n                        \"districtCodeName\": \"东城区\",\r\n                        \"dutyMode\": \"1\",\r\n                        \"dutyModeName\": \"照章征税\",\r\n                        \"exgNo\": \"\",\r\n                        \"exgVersion\": \"\",\r\n                        \"gModel\": \"1|3|1|1|1|1|11|1\",\r\n                        \"gName\": \"镶嵌钻石的铂金制首饰及其零件\",\r\n                        \"gNo\": 3,\r\n                        \"gQty\": 1,\r\n                        \"gUnit\": \"036\",\r\n                        \"gUnitName\": \"克\",\r\n                        \"origPlaceCode\": \"\",\r\n                        \"origPlaceCodeName\": \"\",\r\n                        \"qty1\": 1,\r\n                        \"qty2\": null,\r\n                        \"rcepOrigPlaceCode\": \"\",\r\n                        \"rcepOrigPlaceCodeName\": \"\",\r\n                        \"tradeCurr\": \"EUR\",\r\n                        \"tradeCurrName\": \"欧元\",\r\n                        \"unit1\": \"036\",\r\n                        \"unit1Name\": \"克\",\r\n                        \"unit2\": \"\",\r\n                        \"unit2Name\": \"\"\r\n                    },\r\n                    {\r\n                        \"ciqCode\": \"\",\r\n                        \"ciqCurr\": \"EUR\",\r\n                        \"ciqCurrName\": \"欧元\",\r\n                        \"ciqDestCode\": \"110101\",\r\n                        \"ciqDestCodeName\": \"北京市东城区\",\r\n                        \"ciqName\": \"\",\r\n                        \"codeTs\": \"7113111000\",\r\n                        \"contrItem\": null,\r\n                        \"controlClassifyCode\": null,\r\n                        \"controlExplainCode\": \"\",\r\n                        \"controlExplainModel\": \"\",\r\n                        \"controlExplainName\": \"\",\r\n                        \"cusCiqNo\": \"I20260001032****\",\r\n                        \"cusOriginCountry\": \"CHN\",\r\n                        \"cusOriginCountryName\": \"中国\",\r\n                        \"declGoodsEname\": \"\",\r\n                        \"declPrice\": 23000,\r\n                        \"declTotal\": 23000,\r\n                        \"destinationCountry\": \"USA\",\r\n                        \"destinationCountryName\": \"美国\",\r\n                        \"districtCode\": \"11019\",\r\n                        \"districtCodeName\": \"东城区\",\r\n                        \"dutyMode\": \"1\",\r\n                        \"dutyModeName\": \"照章征税\",\r\n                        \"exgNo\": \"\",\r\n                        \"exgVersion\": \"\",\r\n                        \"gModel\": \"1|3|1|1|1|1|1|1\",\r\n                        \"gName\": \"镶嵌钻石的银首饰及其零件\",\r\n                        \"gNo\": 4,\r\n                        \"gQty\": 1,\r\n                        \"gUnit\": \"036\",\r\n                        \"gUnitName\": \"克\",\r\n                        \"origPlaceCode\": \"\",\r\n                        \"origPlaceCodeName\": \"\",\r\n                        \"qty1\": 1,\r\n                        \"qty2\": null,\r\n                        \"rcepOrigPlaceCode\": \"\",\r\n                        \"rcepOrigPlaceCodeName\": \"\",\r\n                        \"tradeCurr\": \"EUR\",\r\n                        \"tradeCurrName\": \"欧元\",\r\n                        \"unit1\": \"036\",\r\n                        \"unit1Name\": \"克\",\r\n                        \"unit2\": \"\",\r\n                        \"unit2Name\": \"\"\r\n                    },\r\n                    {\r\n                        \"ciqCode\": \"\",\r\n                        \"ciqCurr\": \"EUR\",\r\n                        \"ciqCurrName\": \"欧元\",\r\n                        \"ciqDestCode\": \"110101\",\r\n                        \"ciqDestCodeName\": \"北京市东城区\",\r\n                        \"ciqName\": \"\",\r\n                        \"codeTs\": \"7113119090\",\r\n                        \"contrItem\": null,\r\n                        \"controlClassifyCode\": null,\r\n                        \"controlExplainCode\": \"\",\r\n                        \"controlExplainModel\": \"\",\r\n                        \"controlExplainName\": \"\",\r\n                        \"cusCiqNo\": \"I20260001032365217\",\r\n                        \"cusOriginCountry\": \"CHN\",\r\n                        \"cusOriginCountryName\": \"中国\",\r\n                        \"declGoodsEname\": \"\",\r\n                        \"declPrice\": 23000,\r\n                        \"declTotal\": 23000,\r\n                        \"destinationCountry\": \"USA\",\r\n                        \"destinationCountryName\": \"美国\",\r\n                        \"districtCode\": \"11019\",\r\n                        \"districtCodeName\": \"东城区\",\r\n                        \"dutyMode\": \"1\",\r\n                        \"dutyModeName\": \"照章征税\",\r\n                        \"exgNo\": \"\",\r\n                        \"exgVersion\": \"\",\r\n                        \"gModel\": \"1|3|1|1|1|1|1|1\",\r\n                        \"gName\": \"其他银首饰及其零件\",\r\n                        \"gNo\": 5,\r\n                        \"gQty\": 1,\r\n                        \"gUnit\": \"036\",\r\n                        \"gUnitName\": \"克\",\r\n                        \"origPlaceCode\": \"\",\r\n                        \"origPlaceCodeName\": \"\",\r\n                        \"qty1\": 1,\r\n                        \"qty2\": null,\r\n                        \"rcepOrigPlaceCode\": \"\",\r\n                        \"rcepOrigPlaceCodeName\": \"\",\r\n                        \"tradeCurr\": \"EUR\",\r\n                        \"tradeCurrName\": \"欧元\",\r\n                        \"unit1\": \"036\",\r\n                        \"unit1Name\": \"克\",\r\n                        \"unit2\": \"\",\r\n                        \"unit2Name\": \"\"\r\n                    }\r\n                ],\r\n                \"licenseNo\": \"\",\r\n                \"manualNo\": \"\",\r\n                \"markNo\": \"N/M\",\r\n                \"netWt\": 200,\r\n                \"noteS\": \"20261216111800001\",\r\n                \"orgCode\": \"\",\r\n                \"orgCodeName\": \"\",\r\n                \"origBoxFlag\": \"\",\r\n                \"origBoxFlagName\": \"\",\r\n                \"otherCurr\": \"\",\r\n                \"otherCurrName\": \"\",\r\n                \"otherMark\": \"\",\r\n                \"otherMarkName\": \"\",\r\n                \"otherRate\": null,\r\n                \"ownerCiqCode\": \"\",\r\n                \"ownerCode\": \"NO\",\r\n                \"ownerName\": \"10002000 张三\",\r\n                \"ownerScc\": \"NO\",\r\n                \"packNo\": 2,\r\n                \"preEntryId\": \"010120261000****\",\r\n                \"promiseItems\": \"00009\",\r\n                \"purpOrgCode\": \"5135\",\r\n                \"purpOrgCodeName\": \"天河海关\",\r\n                \"relativeId\": \"EM12345678\",\r\n                \"relmanNo\": \"\",\r\n                \"specDeclFlag\": \"0000\",\r\n                \"specPassFlag\": \"0000\",\r\n                \"supvModeCdde\": \"0110\",\r\n                \"supvModeCddeName\": \"一般贸易\",\r\n                \"trafName\": \"\",\r\n                \"transMode\": \"1\",\r\n                \"transModeName\": \"CIF\",\r\n                \"updateDate\": \"2026-12-21\",\r\n                \"wrapType\": \"06\",\r\n                \"wrapTypeName\": \"包/袋\"\r\n            }\r\n        ],\r\n        \"total\": 205\r\n    },\r\n    \"timestamp\": \"2026-12-23 15:40:37\",\r\n    \"reqId\": \"customs-imex89b9316d-a12d-4629-bdf1-f4e385bce5d1\"\r\n}",
+      "id": "01a298ba-e5d3-768d-b93a-6068a98642f4"
+    },
+    {
+      "name": "异步示例",
+      "responseId": 140951264,
+      "data": "{\r\n    \"code\": \"2000\",\r\n    \"message\": \"成功\",\r\n    \"success\": true,\r\n    \"data\": {\r\n        \"taskId\": \"2223223434234234\"\r\n    },\r\n    \"timestamp\": 1797858471,\r\n    \"reqId\": \"werqwrw3423453452345ddwf\"\r\n}",
+      "id": "01a298ba-e5d3-768d-b93a-641111c4c934"
+    }
+  ],
+  "codeSamples": [],
+  "projectId": 2393904,
+  "moduleId": 306844,
+  "folderId": 102298377,
+  "ordering": 50,
+  "responsibleId": 0,
+  "commonResponseStatus": {},
+  "advancedSettings": {
+    "disabledSystemHeaders": {},
+    "SSLValidate": false,
+    "followRedirects": true,
+    "enableJsonc": false
+  },
+  "customApiFields": {},
+  "oasExtensions": "",
+  "mockScript": {},
+  "createdAt": "2026-12-21T10:59:28.000Z",
+  "updatedAt": "2026-12-25T10:15:56.000Z",
+  "creatorId": 2118003,
+  "editorId": 2118003,
+  "creatorUserId": 2118003,
+  "editorUserId": 2118003,
+  "responseChildren": [],
+  "visibility": "INHERITED",
+  "securityScheme": {},
+  "callbacks": ""
+}

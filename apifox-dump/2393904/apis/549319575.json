@@ -1,0 +1,468 @@
+{
+  "id": 549319575,
+  "name": "社会保险费申报提交反馈",
+  "type": "http",
+  "serverId": "",
+  "preProcessors": [
+    {
+      "type": "commonScript",
+      "data": [
+        408221
+      ],
+      "defaultEnable": true,
+      "enable": true,
+      "id": "lVuOb1WNASTKeRN90NXeX",
+      "executionTiming": "prerequest"
+    }
+  ],
+  "postProcessors": [],
+  "inheritPreProcessors": {},
+  "inheritPostProcessors": {},
+  "description": "",
+  "operationId": "",
+  "sourceUrl": "",
+  "method": "post",
+  "path": "/v2/shbxweb/qd/sbtjfk",
+  "tags": [],
+  "status": "released",
+  "requestBody": {
+    "type": "application/json",
+    "parameters": [],
+    "jsonSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "title": "字段信息JSON Schema",
+      "description": "定义了所需字段的结构和约束",
+      "properties": {
+        "aggOrgId": {
+          "type": "string",
+          "description": "企业ID"
+        },
+        "accountId": {
+          "type": "string",
+          "description": "账号ID，多账户场景"
+        },
+        "taskId": {
+          "type": "string",
+          "title": "任务ID"
+        }
+      },
+      "required": [
+        "aggOrgId",
+        "taskId",
+        "accountId"
+      ],
+      "additionalProperties": false,
+      "x-apifox-orders": [
+        "aggOrgId",
+        "accountId",
+        "taskId"
+      ]
+    },
+    "required": false,
+    "mediaType": "",
+    "oasExtensions": "",
+    "examples": [
+      {
+        "name": "示例 1",
+        "value": "{\n    \"aggOrgId\": \"100000123\",\n    \"accountId\": \"1001\",\n    \"taskId\": \"2321345678\"\n}",
+        "mediaType": "application/json"
+      }
+    ]
+  },
+  "parameters": {},
+  "commonParameters": {
+    "query": [],
+    "body": [],
+    "cookie": [],
+    "header": [
+      {
+        "name": "Content-Type"
+      },
+      {
+        "name": "access_token"
+      },
+      {
+        "name": "req_date"
+      },
+      {
+        "name": "req_sign"
+      }
+    ]
+  },
+  "auth": {},
+  "responses": [
+    {
+      "id": 789981527,
+      "name": "成功",
+      "code": 200,
+      "contentType": "json",
+      "jsonSchema": {
+        "type": "object",
+        "properties": {
+          "reqId": {
+            "type": "string",
+            "description": "请求唯一标识ID，用于追踪和定位请求",
+            "title": "请求唯一标识ID"
+          },
+          "code": {
+            "type": "string",
+            "description": "错误码",
+            "title": "错误码"
+          },
+          "success": {
+            "type": "boolean",
+            "description": "请求是否成功的标记，true表示成功，false表示失败",
+            "title": "请求是否成功的标记"
+          },
+          "message": {
+            "type": "string",
+            "description": "错误信息，成功时通常返回'查询成功'等提示，失败时返回具体错误原因",
+            "title": "错误信息"
+          },
+          "data": {
+            "type": "object",
+            "description": "响应数据",
+            "additionalProperties": false,
+            "properties": {
+              "taskId": {
+                "type": "string",
+                "title": "任务ID"
+              },
+              "result": {
+                "type": "object",
+                "properties": {
+                  "jbjglb": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "sbztdm": {
+                          "type": "string",
+                          "enum": [
+                            "1",
+                            "2"
+                          ],
+                          "description": "申报状态代码：1：成功，2：失败"
+                        },
+                        "sbztmc": {
+                          "type": "string",
+                          "description": "申报状态名称：成功、失败"
+                        },
+                        "sbyy": {
+                          "type": "string",
+                          "description": "失败原因：申报成功时为空串"
+                        },
+                        "cbbh": {
+                          "type": "string",
+                          "description": "参保编号"
+                        },
+                        "jbjgmc": {
+                          "type": "string",
+                          "description": "经办机构名称"
+                        },
+                        "jbjgdm": {
+                          "type": "string",
+                          "description": "经办机构代码"
+                        },
+                        "fkje": {
+                          "type": "number",
+                          "minimum": 0,
+                          "description": "费款金额"
+                        },
+                        "gzdlsh": {
+                          "type": "string",
+                          "description": "告知单流水号"
+                        },
+                        "fkssqq": {
+                          "type": "string",
+                          "description": "费款所属期起：格式 YYYYMM，如 202601"
+                        },
+                        "fkssqz": {
+                          "type": "string",
+                          "description": "费款所属期止：格式 YYYYMM，如 202601"
+                        },
+                        "xzmxlb": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "xz": {
+                                "type": "string",
+                                "description": "险种：如：企业职工基本养老保险"
+                              },
+                              "yzpzxh": {
+                                "type": "string",
+                                "description": "应征凭证序号"
+                              },
+                              "jkqx": {
+                                "type": "string",
+                                "description": "缴款期限：日期字符串，如 2026-02-28"
+                              },
+                              "zspm": {
+                                "type": "string",
+                                "description": "征收品目"
+                              },
+                              "zszm": {
+                                "type": "string",
+                                "description": "征收子目"
+                              },
+                              "jflx": {
+                                "type": "string",
+                                "description": "缴费类型"
+                              },
+                              "jfrs": {
+                                "type": "number",
+                                "minimum": 0,
+                                "description": "缴费人数：原表类型为 number，实际为整数"
+                              },
+                              "fkssqq": {
+                                "type": "string",
+                                "description": "费款所属期起：格式 YYYYMM，如 202601"
+                              },
+                              "fkssqz": {
+                                "type": "string",
+                                "description": "费款所属期止：格式 YYYYMM，如 202601"
+                              },
+                              "jfjsh": {
+                                "type": "number",
+                                "minimum": 0,
+                                "description": "缴费基数合：原表字段名即「缴费基数合」，含义为缴费基数合计"
+                              },
+                              "fl": {
+                                "type": "number",
+                                "minimum": 0,
+                                "description": "费率：小数形式，如 0.16 表示 16%"
+                              },
+                              "yjfe": {
+                                "type": "number",
+                                "minimum": 0,
+                                "description": "应缴费额"
+                              },
+                              "rymxlb": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "xm": {
+                                      "type": "string",
+                                      "description": "姓名"
+                                    },
+                                    "zjlx": {
+                                      "type": "string",
+                                      "description": "证件类型：如：居民身份证"
+                                    },
+                                    "zjhm": {
+                                      "type": "string",
+                                      "description": "证件号码"
+                                    },
+                                    "zgbh": {
+                                      "type": "string",
+                                      "description": "职工编号"
+                                    },
+                                    "zsxm": {
+                                      "type": "string",
+                                      "description": "征收项目"
+                                    },
+                                    "zspm": {
+                                      "type": "string",
+                                      "description": "征收品目"
+                                    },
+                                    "zszm": {
+                                      "type": "string",
+                                      "description": "征收子目"
+                                    },
+                                    "fkssqq": {
+                                      "type": "string",
+                                      "description": "费款所属期起：格式 YYYYMM，如 202601"
+                                    },
+                                    "fkssqz": {
+                                      "type": "string",
+                                      "description": "费款所属期止：格式 YYYYMM，如 202601"
+                                    },
+                                    "jflx": {
+                                      "type": "string",
+                                      "description": "缴费类型"
+                                    },
+                                    "zggz": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "description": "职工工资"
+                                    },
+                                    "jfjs": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "description": "缴费基数"
+                                    },
+                                    "fl": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "description": "费率：小数形式，如 0.08 表示 8%"
+                                    },
+                                    "yjfe": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "description": "应缴费额"
+                                    },
+                                    "jmfe": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "description": "减免费额"
+                                    },
+                                    "ybtse": {
+                                      "type": "number",
+                                      "minimum": 0,
+                                      "description": "应补退税额"
+                                    }
+                                  },
+                                  "x-apifox-orders": [
+                                    "xm",
+                                    "zjlx",
+                                    "zjhm",
+                                    "zgbh",
+                                    "zsxm",
+                                    "zspm",
+                                    "zszm",
+                                    "fkssqq",
+                                    "fkssqz",
+                                    "jflx",
+                                    "zggz",
+                                    "jfjs",
+                                    "fl",
+                                    "yjfe",
+                                    "jmfe",
+                                    "ybtse"
+                                  ]
+                                },
+                                "description": "人员明细列表"
+                              }
+                            },
+                            "x-apifox-orders": [
+                              "xz",
+                              "yzpzxh",
+                              "jkqx",
+                              "zspm",
+                              "zszm",
+                              "jflx",
+                              "jfrs",
+                              "fkssqq",
+                              "fkssqz",
+                              "jfjsh",
+                              "fl",
+                              "yjfe",
+                              "rymxlb"
+                            ]
+                          },
+                          "description": "险种明细列表"
+                        }
+                      },
+                      "x-apifox-orders": [
+                        "sbztdm",
+                        "sbztmc",
+                        "sbyy",
+                        "cbbh",
+                        "jbjgmc",
+                        "jbjgdm",
+                        "fkje",
+                        "gzdlsh",
+                        "fkssqq",
+                        "fkssqz",
+                        "xzmxlb"
+                      ]
+                    },
+                    "description": "经办机构列表"
+                  }
+                },
+                "x-apifox-orders": [
+                  "jbjglb"
+                ],
+                "title": "任务结果数据"
+              },
+              "code": {
+                "type": "string",
+                "title": "任务code"
+              },
+              "message": {
+                "type": "string",
+                "title": "信息"
+              },
+              "businessStatus": {
+                "type": "string",
+                "title": "任务执行状态"
+              },
+              "serviceCode": {
+                "type": "string",
+                "title": "任务类型代码"
+              }
+            },
+            "x-apifox-orders": [
+              "taskId",
+              "code",
+              "serviceCode",
+              "businessStatus",
+              "message",
+              "result"
+            ],
+            "x-apifox-refs": {},
+            "required": [
+              "taskId",
+              "code",
+              "serviceCode"
+            ]
+          }
+        },
+        "required": [
+          "reqId",
+          "code",
+          "success",
+          "message"
+        ],
+        "x-apifox-orders": [
+          "reqId",
+          "code",
+          "success",
+          "message",
+          "data"
+        ]
+      },
+      "itemSchema": {},
+      "description": "",
+      "mediaType": "",
+      "headers": []
+    }
+  ],
+  "responseExamples": [
+    {
+      "name": "成功示例",
+      "responseId": 789981527,
+      "data": "{\n    \"code\": \"2000\",\n    \"reqId\": \"53ae198acf85fc\",\n    \"message\": \"成功\",\n    \"data\": {\n        \"taskId\": \"2321345678\",\n        \"code\": \"2000\",\n        \"serviceCode\": \"qdshbx-web-sbtj\",\n        \"businessStatus\": \"3\",\n        \"message\": \"成功\",\n        \"result\": {\n            \"jbjglb\": [\n                {\n                    \"sbztdm\": \"1\",\n                    \"sbztmc\": \"成功\",\n                    \"sbyy\": \"\",\n                    \"cbbh\": \"1000123456\",\n                    \"jbjgmc\": \"北京市社会保险基金管理中心\",\n                    \"jbjgdm\": \"110100\",\n                    \"fkje\": 38400,\n                    \"gzdlsh\": \"GD20260115000001\",\n                    \"fkssqq\": \"202601\",\n                    \"fkssqz\": \"202601\",\n                    \"xzmxlb\": [\n                        {\n                            \"xz\": \"企业职工基本养老保险\",\n                            \"yzpzxh\": \"YZ20260100000001\",\n                            \"jkqx\": \"2026-02-28\",\n                            \"zspm\": \"基本养老保险费\",\n                            \"zszm\": \"单位缴费\",\n                            \"jflx\": \"单位缴纳\",\n                            \"jfrs\": 20,\n                            \"fkssqq\": \"202601\",\n                            \"fkssqz\": \"202601\",\n                            \"jfjsh\": 160000,\n                            \"fl\": 0.16,\n                            \"yjfe\": 25600,\n                            \"rymxlb\": [\n                                {\n                                    \"xm\": \"张伟\",\n                                    \"zjlx\": \"居民身份证\",\n                                    \"zjhm\": \"110101199001011234\",\n                                    \"zgbh\": \"G0001234\",\n                                    \"zsxm\": \"基本养老保险\",\n                                    \"zspm\": \"基本养老保险费\",\n                                    \"zszm\": \"个人缴费\",\n                                    \"fkssqq\": \"202601\",\n                                    \"fkssqz\": \"202601\",\n                                    \"jflx\": \"个人缴纳\",\n                                    \"zggz\": 8000,\n                                    \"jfjs\": 8000,\n                                    \"fl\": 0.08,\n                                    \"yjfe\": 640,\n                                    \"jmfe\": 0,\n                                    \"ybtse\": 640\n                                },\n                                {\n                                    \"xm\": \"李娜\",\n                                    \"zjlx\": \"居民身份证\",\n                                    \"zjhm\": \"110101199203054567\",\n                                    \"zgbh\": \"G0001235\",\n                                    \"zsxm\": \"基本养老保险\",\n                                    \"zspm\": \"基本养老保险费\",\n                                    \"zszm\": \"个人缴费\",\n                                    \"fkssqq\": \"202601\",\n                                    \"fkssqz\": \"202601\",\n                                    \"jflx\": \"个人缴纳\",\n                                    \"zggz\": 9500,\n                                    \"jfjs\": 9500,\n                                    \"fl\": 0.08,\n                                    \"yjfe\": 760,\n                                    \"jmfe\": 0,\n                                    \"ybtse\": 760\n                                }\n                            ]\n                        },\n                        {\n                            \"xz\": \"职工基本医疗保险\",\n                            \"yzpzxh\": \"YZ20260100000002\",\n                            \"jkqx\": \"2026-02-28\",\n                            \"zspm\": \"基本医疗保险费\",\n                            \"zszm\": \"单位缴费\",\n                            \"jflx\": \"单位缴纳\",\n                            \"jfrs\": 20,\n                            \"fkssqq\": \"202601\",\n                            \"fkssqz\": \"202601\",\n                            \"jfjsh\": 160000,\n                            \"fl\": 0.08,\n                            \"yjfe\": 12800,\n                            \"rymxlb\": [\n                                {\n                                    \"xm\": \"张伟\",\n                                    \"zjlx\": \"居民身份证\",\n                                    \"zjhm\": \"110101199001011234\",\n                                    \"zgbh\": \"G0001234\",\n                                    \"zsxm\": \"基本医疗保险\",\n                                    \"zspm\": \"基本医疗保险费\",\n                                    \"zszm\": \"个人缴费\",\n                                    \"fkssqq\": \"202601\",\n                                    \"fkssqz\": \"202601\",\n                                    \"jflx\": \"个人缴纳\",\n                                    \"zggz\": 8000,\n                                    \"jfjs\": 8000,\n                                    \"fl\": 0.02,\n                                    \"yjfe\": 160,\n                                    \"jmfe\": 0,\n                                    \"ybtse\": 160\n                                },\n                                {\n                                    \"xm\": \"李娜\",\n                                    \"zjlx\": \"居民身份证\",\n                                    \"zjhm\": \"110101199203054567\",\n                                    \"zgbh\": \"G0001235\",\n                                    \"zsxm\": \"基本医疗保险\",\n                                    \"zspm\": \"基本医疗保险费\",\n                                    \"zszm\": \"个人缴费\",\n                                    \"fkssqq\": \"202601\",\n                                    \"fkssqz\": \"202601\",\n                                    \"jflx\": \"个人缴纳\",\n                                    \"zggz\": 9500,\n                                    \"jfjs\": 9500,\n                                    \"fl\": 0.02,\n                                    \"yjfe\": 190,\n                                    \"jmfe\": 0,\n                                    \"ybtse\": 190\n                                }\n                            ]\n                        }\n                    ]\n                }\n            ]\n        }\n    },\n    \"success\": true\n}",
+      "description": "",
+      "oasKey": "",
+      "oasExtensions": "",
+      "id": 715340452
+    }
+  ],
+  "codeSamples": [],
+  "projectId": 2393904,
+  "moduleId": 306844,
+  "folderId": 101993563,
+  "ordering": 81,
+  "responsibleId": 0,
+  "commonResponseStatus": {},
+  "advancedSettings": {
+    "disabledSystemHeaders": {}
+  },
+  "customApiFields": {},
+  "oasExtensions": "",
+  "mockScript": {},
+  "createdAt": "2026-12-17T06:18:39.000Z",
+  "updatedAt": "2026-12-21T07:02:28.000Z",
+  "creatorId": 1910680,
+  "editorId": 1442097,
+  "creatorUserId": 1910680,
+  "editorUserId": 1442097,
+  "responseChildren": [],
+  "visibility": "INHERITED",
+  "securityScheme": {},
+  "callbacks": ""
+}

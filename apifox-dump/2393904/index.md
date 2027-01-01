@@ -2,7 +2,7 @@
 
 - domain: `openapi.qixiangyun.com`
 - branchId: `2914965`
-- apis: 643  docs: 386
+- apis: 782  docs: 424
 
 ## APIs
 
@@ -37,8 +37,8 @@
 | POST | `/v2/public/login/ext/loginOut` | 登出 | 登录业务（新）/登录管理 | [apis/415555865.json](apis/415555865.json) |
 | POST | `/v2/public/login/queryOrglist` | 获取企业列表 | 登录业务（新）/获取企业列表 | [apis/425041879.json](apis/425041879.json) |
 | POST | `/v2/public/agent/login/proxyOrgList` | 获取代理企业列表 | 登录业务（新）/获取企业列表 | [apis/398478451.json](apis/398478451.json) |
-| POST | `/v2/public/login/info/specific/byhList` | 查询电子税务局特定主体报验户列表 | 登录业务（新）/特定登录列表查询 | [apis/497051468.json](apis/497051468.json) |
-| POST | `/v2/public/login/info/specific/crossTaxSourceList` | 查询跨税源登记列表 | 登录业务（新）/特定登录列表查询 | [apis/497059835.json](apis/497059835.json) |
+| POST | `/v2/public/login/info/specific/byhList` | 查询电子税务局特定主体报验户列表 | 登录业务（新）/异地登录列表查询（报验户&跨区域） | [apis/497051468.json](apis/497051468.json) |
+| POST | `/v2/public/login/info/specific/crossTaxSourceList` | 查询跨税源登记列表 | 登录业务（新）/异地登录列表查询（报验户&跨区域） | [apis/497059835.json](apis/497059835.json) |
 | POST | `/v2/public/sszyfw/xyysxxAdd` | 涉税专业服务机构协议要素信息新增 | 登录业务（新）/涉税专业服务 | [apis/428491360.json](apis/428491360.json) |
 | POST | `/v2/public/sszyfw/xyysxxAddResult` | 涉税专业服务机构协议要素信息新增结果查询 | 登录业务（新）/涉税专业服务 | [apis/429232302.json](apis/429232302.json) |
 | POST | `/v2/public/sszyfw/wtfConfirm` | 涉税专业服务委托方企业确认代理 | 登录业务（新）/涉税专业服务 | [apis/428528331.json](apis/428528331.json) |
@@ -47,13 +47,22 @@
 | POST | `/v2/public/sszyfw/tzdlxyResult` | 涉税专业服务终止代理协议结果查询 | 登录业务（新）/涉税专业服务 | [apis/491381129.json](apis/491381129.json) |
 | POST | `/v2/public/sszyfw/qlcx` | 涉税专业服务全量查询申请 | 登录业务（新）/涉税专业服务 | [apis/507384314.json](apis/507384314.json) |
 | POST | `/v2/public/sszyfw/qlcxResult` | 涉税专业服务全量查询结果查询 | 登录业务（新）/涉税专业服务 | [apis/507388036.json](apis/507388036.json) |
+| POST | `/v2/public/login/secondAuth/sendSms` | 二次认证发送短信 | 登录业务（新）/二次认证 | [apis/550367793.json](apis/550367793.json) |
+| POST | `/v2/public/login/secondAuth/uploadSms` | 二次认证上传验证码 | 登录业务（新）/二次认证 | [apis/550367895.json](apis/550367895.json) |
 | POST | `/v2/public/login/checkAccount` | 账密检查接口 | 登录业务（新） | [apis/398478422.json](apis/398478422.json) |
 | POST | `/v2/public/login/info/querySwitchCount` | 查询用户登录切换次数(托管) | 登录业务（新） | [apis/421071020.json](apis/421071020.json) |
 | POST | `/v2/public/login/remote/queryLastLogin` | 查询用户最后一次登录税号(托管) | 登录业务（新） | [apis/464051215.json](apis/464051215.json) |
 | POST | `/v2/public/login/queryTaxLog` | 查询账户中心登录日志（托管） | 登录业务（新） | [apis/506198506.json](apis/506198506.json) |
-| POST | `/v2/public/bszs/getZsClientUrl` | 获取助手客户端下载地址 | 办税助手 | [apis/69760392.json](apis/69760392.json) |
+| POST | `/v2/public/bszs/getZsClientUrl` | 获取助手客户端下载地址 | 办税客户端助手 | [apis/69760392.json](apis/69760392.json) |
+| POST | `/客户提供的订单开通通知地址` | 《办税安全助手License》订单开通通知回调 | 办税安全助手/《办税安全助手License》订单管理 | [apis/94067222.json](apis/94067222.json) |
+| POST | `/v2/public/sjhm/createBsxhOrder` | 申请《办税安全助手License》订单 | 办税安全助手/《办税安全助手License》订单管理 | [apis/92013219.json](apis/92013219.json) |
+| POST | `/v2/public/sjhm/queryBsxhOrder` | 查询《办税安全助手License》订单详情 | 办税安全助手/《办税安全助手License》订单管理 | [apis/92020134.json](apis/92020134.json) |
+| POST | `/v2/public/sjhm/editBsxhOrderPushUrlConfig` | 配置《办税安全助手License》订单开通通知地址 | 办税安全助手/《办税安全助手License》订单管理 | [apis/154344961.json](apis/154344961.json) |
+| POST | `/客户提供的小号短信通知地址` | 《办税安全助手License》短信通知回调 | 办税安全助手/《办税安全助手License》短信管理 | [apis/91843602.json](apis/91843602.json) |
+| POST | `/v2/public/sjhm/editPushSmsConfig` | 配置《办税安全助手License》短信通知地址 | 办税安全助手/《办税安全助手License》短信管理 | [apis/91844768.json](apis/91844768.json) |
+| POST | `/v2/public/sjhm/queryNote` | 查询《办税安全助手License》验证码 | 办税安全助手/《办税安全助手License》短信管理 | [apis/88262035.json](apis/88262035.json) |
 | POST | `/v2/invoice/cy/zzsfpCy` | 增值税发票查验 | 国内发票业务/票据查验/增值税发票查验 | [apis/431038998.json](apis/431038998.json) |
-| POST | `/v2/invoice/cy/dpptCy` | 电票平台-数电票查验（新对接请使用增值税平台查验） | 国内发票业务/票据查验/增值税发票查验 | [apis/193188103.json](apis/193188103.json) |
+| POST | `/v2/invoice/cy/dpptCy` | 电票平台-数电票查验 | 国内发票业务/票据查验/增值税发票查验 | [apis/193188103.json](apis/193188103.json) |
 | POST | `/服务商CallbackURL地址` | 获取版式文件回调接口 | 国内发票业务/票据查验/增值税发票查验扩展/获取版式文件回调接口 | [apis/524717038.json](apis/524717038.json) |
 | POST | `/v2/invoice/cy/uploadCy` | 发票文件上传查验 | 国内发票业务/票据查验/增值税发票查验扩展/上传发票源文件查验 | [apis/77854461.json](apis/77854461.json) |
 | POST | `/v2/invoice/cy/dpptCy` | 查验并获取版式文件-电票平台 | 国内发票业务/票据查验/增值税发票查验扩展/查验并获取版式文件 | [apis/520783498.json](apis/520783498.json) |
@@ -67,19 +76,19 @@
 | POST | `/v2/invoice/cy/tydzfpCy` | 通用电子发票(广东) | 国内发票业务/票据查验/通用电子发票查验 | [apis/67646895.json](apis/67646895.json) |
 | POST | `/v2/invoice/cy/qklfpCy` | 区块链发票(深圳) | 国内发票业务/票据查验/区块链发票查验 | [apis/67646673.json](apis/67646673.json) |
 | POST | `/v2/invoice/cy/qklfpCy` | 区块链发票(北京) | 国内发票业务/票据查验/区块链发票查验 | [apis/66282962.json](apis/66282962.json) |
-| POST | `/v2/invoice/cy/qklfpCy` | 区块链发票(云南) | 国内发票业务/票据查验/区块链发票查验 | [apis/67646592.json](apis/67646592.json) |
+| POST | `/v2/invoice/cy/qklfpCy` | 区块链发票(云南)-暂停服务 | 国内发票业务/票据查验/区块链发票查验 | [apis/67646592.json](apis/67646592.json) |
 | POST | `/v2/invoice/cy/cltxffpCy` | 车辆通行费发票查验-江苏 | 国内发票业务/票据查验/车辆通行费发票查验 | [apis/144115059.json](apis/144115059.json) |
 | POST | `/v2/invoice/cy/czpjCy` | 财政票据查验 | 国内发票业务/票据查验/财政票据查验 | [apis/89495807.json](apis/89495807.json) |
 | POST | `/v2/invoice/cy/czpjCy` | 财政票据查验(明细版) | 国内发票业务/票据查验/财政票据查验 | [apis/241358209.json](apis/241358209.json) |
 | POST | `/v2/invoice/ocr/sb` | 普通票据识别 | 国内发票业务/票据识别 | [apis/66365912.json](apis/66365912.json) |
-| POST | `/v2/invoice/qdfp/asynResult` | 异步请求结果查询 | 国内发票业务/数电开票/数电开票-回调接口 | [apis/100012793.json](apis/100012793.json) |
-| POST | `/服务商CallbackURL地址` | 业务请求回调通知 | 国内发票业务/数电开票/数电开票-回调接口 | [apis/100012794.json](apis/100012794.json) |
-| POST | `/服务商CallbackURL地址` | 扫脸认证回调通知 | 国内发票业务/数电开票/数电开票-回调接口 | [apis/100012795.json](apis/100012795.json) |
-| POST | `/v2/invoice/qdfp/qyjbxxcx` | 企业基本信息 | 国内发票业务/数电开票/开票初始配置/企业信息 | [apis/100012778.json](apis/100012778.json) |
-| POST | `/v2/invoice/qdfp/sxlbCx` | 扫脸认证时长查询 | 国内发票业务/数电开票/开票初始配置/扫脸认证查询和设置 | [apis/100012774.json](apis/100012774.json) |
-| POST | `/v2/invoice/qdfp/smsc` | 扫脸认证时长设置 | 国内发票业务/数电开票/开票初始配置/扫脸认证查询和设置 | [apis/142321778.json](apis/142321778.json) |
-| POST | `/v2/invoice/qdfp/rzewm` | 获取人脸识别二维码 | 国内发票业务/数电开票/开票初始配置/税务APP及国家网络身份认证APP扫码 | [apis/100012772.json](apis/100012772.json) |
-| POST | `/v2/invoice/qdfp/rzztcx` | 获取人脸识别结果 | 国内发票业务/数电开票/开票初始配置/税务APP及国家网络身份认证APP扫码 | [apis/100012773.json](apis/100012773.json) |
+| POST | `/服务商CallbackURL地址` | 业务请求回调通知 | 国内发票业务/数电开票/数电开票回调接口 | [apis/100012794.json](apis/100012794.json) |
+| POST | `/服务商CallbackURL地址` | 扫脸认证回调通知 | 国内发票业务/数电开票/数电开票回调接口 | [apis/100012795.json](apis/100012795.json) |
+| POST | `/v2/invoice/qdfp/asynResult` | 异步请求结果查询 | 国内发票业务/数电开票/异步请求结果查询 | [apis/100012793.json](apis/100012793.json) |
+| POST | `/v2/invoice/qdfp/qyjbxxcx` | 企业基本信息查询 | 国内发票业务/数电开票/发票开具业务前置/企业信息查询 | [apis/100012778.json](apis/100012778.json) |
+| POST | `/v2/invoice/qdfp/sxlbCx` | 扫脸认证时长查询 | 国内发票业务/数电开票/发票开具业务前置/扫脸认证查询和设置 | [apis/100012774.json](apis/100012774.json) |
+| POST | `/v2/invoice/qdfp/smsc` | 扫脸认证时长设置 | 国内发票业务/数电开票/发票开具业务前置/扫脸认证查询和设置 | [apis/142321778.json](apis/142321778.json) |
+| POST | `/v2/invoice/qdfp/rzewm` | 获取人脸识别二维码 | 国内发票业务/数电开票/发票开具业务前置/税务APP及国家网络身份认证APP扫码 | [apis/100012772.json](apis/100012772.json) |
+| POST | `/v2/invoice/qdfp/rzztcx` | 获取人脸识别结果 | 国内发票业务/数电开票/发票开具业务前置/税务APP及国家网络身份认证APP扫码 | [apis/100012773.json](apis/100012773.json) |
 | POST | `/v2/invoice/qdfp/queryKchztz` | 查询成品油库存汇总台账 | 国内发票业务/数电开票/特定要素开票前置/成品油 | [apis/165621614.json](apis/165621614.json) |
 | POST | `/v2/invoice/qdfp/queryCpySpbms` | 查询成品油换算标准(税收商品查询) | 国内发票业务/数电开票/特定要素开票前置/成品油 | [apis/165629213.json](apis/165629213.json) |
 | POST | `/v2/invoice/qdfp/queryCpySpbmhgs` | 查询成品油换算标准(海关商品查询)  | 国内发票业务/数电开票/特定要素开票前置/成品油 | [apis/165825610.json](apis/165825610.json) |
@@ -122,6 +131,7 @@
 | POST | `/v2/invoice/qdfp/spxxZnFm` | 品名查询税收分类信息 | 国内发票业务/数电开票/税收分类编码查询 | [apis/118671660.json](apis/118671660.json) |
 | POST | `/v2/invoice/qdfp/spxxFmxx` | 税编查询税收分类信息 | 国内发票业务/数电开票/税收分类编码查询 | [apis/119384962.json](apis/119384962.json) |
 | POST | `/v2/invoice/qdfp/querySsflbm` | 查询税收分类编码信息 | 国内发票业务/数电开票/税收分类编码查询 | [apis/404275902.json](apis/404275902.json) |
+| POST | `/v2/invoice/qdfp/spxxSjFmxx` | 查询税编可开票信息 | 国内发票业务/数电开票/税收分类编码查询 | [apis/552522984.json](apis/552522984.json) |
 | POST | `/v2/invoice/qdfp/spxxFlcx` | 查询商品分类 | 国内发票业务/数电开票/开票信息维护/项目信息维护 | [apis/118670478.json](apis/118670478.json) |
 | POST | `/v2/invoice/qdfp/spxxFladd` | 新增商品分类 | 国内发票业务/数电开票/开票信息维护/项目信息维护 | [apis/118670898.json](apis/118670898.json) |
 | POST | `/v2/invoice/qdfp/spxxFldel` | 删除商品分类 | 国内发票业务/数电开票/开票信息维护/项目信息维护 | [apis/118677277.json](apis/118677277.json) |
@@ -130,6 +140,7 @@
 | POST | `/v2/invoice/qdfp/spxxAdd` | 新增商品 | 国内发票业务/数电开票/开票信息维护/项目信息维护 | [apis/118671643.json](apis/118671643.json) |
 | POST | `/v2/invoice/qdfp/spxxUpdate` | 编辑商品 | 国内发票业务/数电开票/开票信息维护/项目信息维护 | [apis/118671995.json](apis/118671995.json) |
 | POST | `/v2/invoice/qdfp/spxxDel` | 删除商品 | 国内发票业务/数电开票/开票信息维护/项目信息维护 | [apis/118671656.json](apis/118671656.json) |
+| POST | `/v2/invoice/qdfp/kpxmxxCj` | 开票项目信息采集 | 国内发票业务/数电开票/开票信息维护/项目信息维护 | [apis/537721336.json](apis/537721336.json) |
 | POST | `/v2/invoice/qdfp/khxxFlcx` | 客户分类查询 | 国内发票业务/数电开票/开票信息维护/客户信息维护 | [apis/273533248.json](apis/273533248.json) |
 | POST | `/v2/invoice/qdfp/khxxFladd` | 客户分类新增 | 国内发票业务/数电开票/开票信息维护/客户信息维护 | [apis/273533250.json](apis/273533250.json) |
 | POST | `/v2/invoice/qdfp/khxxFlrename` | 客户分类修改 | 国内发票业务/数电开票/开票信息维护/客户信息维护 | [apis/273533252.json](apis/273533252.json) |
@@ -160,8 +171,8 @@
 | POST | `/服务商CallbackURL地址` | 异步任务结果回调 | 国内发票业务/发票认证/认证-回调接口 | [apis/193036791.json](apis/193036791.json) |
 | POST | `/v2/invoice/rz/sqSkssqCj` | 申请税款所属期信息采集 | 国内发票业务/发票认证/电票平台-异步认证/托管模式认证/获取税款所属期 | [apis/121573897.json](apis/121573897.json) |
 | POST | `/v2/invoice/rz/skssqCjjg` | 查询税款所属期采集结果 | 国内发票业务/发票认证/电票平台-异步认证/托管模式认证/获取税款所属期 | [apis/121573912.json](apis/121573912.json) |
-| POST | `/v2/invoice/rz/sqJxfpCj` | 申请进项发票采集 | 国内发票业务/发票认证/电票平台-异步认证/托管模式认证/进项数据采集/增值税发票采集 | [apis/120631810.json](apis/120631810.json) |
-| POST | `/v2/invoice/rz/jxfpCjjg` | 进项发票采集结果查询 | 国内发票业务/发票认证/电票平台-异步认证/托管模式认证/进项数据采集/增值税发票采集 | [apis/120631815.json](apis/120631815.json) |
+| POST | `/v2/invoice/rz/sqJxfpCj` | 申请增值税发票采集 | 国内发票业务/发票认证/电票平台-异步认证/托管模式认证/进项数据采集/增值税发票采集 | [apis/120631810.json](apis/120631810.json) |
+| POST | `/v2/invoice/rz/jxfpCjjg` | 增值税发票采集结果查询 | 国内发票业务/发票认证/电票平台-异步认证/托管模式认证/进项数据采集/增值税发票采集 | [apis/120631815.json](apis/120631815.json) |
 | POST | `/v2/invoice/rz/sqHgjksCj` | 申请海关缴款书采集 | 国内发票业务/发票认证/电票平台-异步认证/托管模式认证/进项数据采集/海关缴款书采集 | [apis/118200592.json](apis/118200592.json) |
 | POST | `/v2/invoice/rz/hgjksCjjg` | 海关缴款书采集结果查询 | 国内发票业务/发票认证/电票平台-异步认证/托管模式认证/进项数据采集/海关缴款书采集 | [apis/118200636.json](apis/118200636.json) |
 | POST | `/v2/invoice/rz/sqDkdjwspzCj` | 申请代扣代缴凭证采集  | 国内发票业务/发票认证/电票平台-异步认证/托管模式认证/进项数据采集/代扣代缴完税凭证采集 | [apis/157955557.json](apis/157955557.json) |
@@ -188,6 +199,8 @@
 | POST | `/v2/invoice/rz/ncpJjkcjg` | 农产品加计扣除勾选结果查询 | 国内发票业务/发票认证/电票平台-异步认证/托管模式认证/农产品加计扣除勾选 | [apis/209828001.json](apis/209828001.json) |
 | POST | `/v2/invoice/rz/zxgx` | 注销勾选 | 国内发票业务/发票认证/电票平台-异步认证/托管模式认证/注销勾选 | [apis/98380104.json](apis/98380104.json) |
 | POST | `/v2/invoice/rz/zxgxjg` | 注销勾选结果查询 | 国内发票业务/发票认证/电票平台-异步认证/托管模式认证/注销勾选 | [apis/98395622.json](apis/98395622.json) |
+| POST | `/v2/invoice/rz/skssqSqbg` | 税款所属期申请变更 | 国内发票业务/发票认证/电票平台-异步认证/托管模式认证/变更属期 | [apis/541567364.json](apis/541567364.json) |
+| POST | `/v2/invoice/rz/skssqSqbgjg` | 税款所属期变更结果查询 | 国内发票业务/发票认证/电票平台-异步认证/托管模式认证/变更属期 | [apis/541567370.json](apis/541567370.json) |
 | POST | `/v2/invoice/rz/sqtjqr` | 申请统计 | 国内发票业务/发票认证/电票平台-异步认证/托管模式认证/统计确认 | [apis/79034497.json](apis/79034497.json) |
 | POST | `/v2/invoice/rz/sqtjqr` | 申请确认 | 国内发票业务/发票认证/电票平台-异步认证/托管模式认证/统计确认 | [apis/79034499.json](apis/79034499.json) |
 | POST | `/v2/invoice/rz/sqtjqr` | 撤销统计确认 | 国内发票业务/发票认证/电票平台-异步认证/托管模式认证/统计确认 | [apis/79034498.json](apis/79034498.json) |
@@ -240,13 +253,15 @@
 | POST | `/v2/invoice/qdfp/querySsflbm` | 查询税收分类编码信息 | 国内发票业务/发票公共 | [apis/489971970.json](apis/489971970.json) |
 | POST | `/v2/invoice/gj/queryFpsljeseHj` | 申请全量发票汇总信息 | 国内发票业务/发票公共 | [apis/175134739.json](apis/175134739.json) |
 | POST | `/v2/invoice/gj/getFpsljeseHj` | 获取全量发票汇总信息 | 国内发票业务/发票公共 | [apis/176451994.json](apis/176451994.json) |
+| POST | `/v2/invoice/global/check/checkOfSingleInvoice` | 海外电子发票查验 | 海外发票业务/海外发票查验 | [apis/525905249.json](apis/525905249.json) |
 | POST | `/{客户自行设计}` | 任务回调接口样例(忽略https://api.qixiangyun.com/这个地址前缀) | 国内申报业务/企业税申报/回调接口 | [apis/177984517.json](apis/177984517.json) |
-| POST | `/v2/public/org/loadOrgTaxInfo` | 发起采集企业税务信息 | 国内申报业务/企业税申报/企业信息 | [apis/66678749.json](apis/66678749.json) |
+| POST | `/v2/public/org/loadOrgTaxInfo` | 发起采集企业税务信息 | 国内申报业务/企业税申报/企业信息/企业信息查询 | [apis/66678749.json](apis/66678749.json) |
+| POST | `/v2/public/org/queryOrgInfo` | 查询企业信息 | 国内申报业务/企业税申报/企业信息/企业信息查询 | [apis/66706506.json](apis/66706506.json) |
+| POST | `/v2/tax/qys/loadVatVersionUpgrade` | 发起增值税版本升级查询 | 国内申报业务/企业税申报/企业信息/新版增值税版本升级查询 | [apis/518018734.json](apis/518018734.json) |
+| POST | `/v2/tax/qys/vatVersionUpgradeResult` | 增值税版本升级查询结果 | 国内申报业务/企业税申报/企业信息/新版增值税版本升级查询 | [apis/518020369.json](apis/518020369.json) |
+| POST | `/v2/tax/qys/loadKqySssxbg` | 发起跨区域涉税事项报告任务 | 国内申报业务/企业税申报/企业信息/跨区域事项管理查询 | [apis/535955149.json](apis/535955149.json) |
+| POST | `/v2/tax/qys/kqySssxbgResult` | 获取跨区域涉税事项报告任务结果 | 国内申报业务/企业税申报/企业信息/跨区域事项管理查询 | [apis/535955395.json](apis/535955395.json) |
 | POST | `/v2/public/org/hasReadSJInfo` | 查询企业税务信息状态 | 国内申报业务/企业税申报/企业信息 | [apis/66685544.json](apis/66685544.json) |
-| POST | `/v2/public/org/queryOrgInfo` | 查询企业信息 | 国内申报业务/企业税申报/企业信息 | [apis/66706506.json](apis/66706506.json) |
-| POST | `/v2/tax/qys/batchAccountingStandard` | 批量设置会计准则制度 | 国内申报业务/企业税申报/企业信息 | [apis/66708152.json](apis/66708152.json) |
-| POST | `/v2/tax/qys/loadVatVersionUpgrade` | 发起增值税版本升级查询 | 国内申报业务/企业税申报/企业信息 | [apis/518018734.json](apis/518018734.json) |
-| POST | `/v2/tax/qys/vatVersionUpgradeResult` | 增值税版本升级查询结果 | 国内申报业务/企业税申报/企业信息 | [apis/518020369.json](apis/518020369.json) |
 | POST | `/v2/tax/qys/loadTaxItemTask` | 发起获取申报条目任务 | 国内申报业务/企业税申报/应申报清册条目/获取清册条目 | [apis/66960663.json](apis/66960663.json) |
 | POST | `/v2/tax/qys/queryTaskTaxInfo` | 查询申报条目任务 | 国内申报业务/企业税申报/应申报清册条目/获取清册条目 | [apis/67007395.json](apis/67007395.json) |
 | POST | `/v2/tax/qys/writeTaxData` | 上传各税种申报表数据 | 国内申报业务/企业税申报/上传税报报表数据及申报 | [apis/67298736.json](apis/67298736.json) |
@@ -260,9 +275,17 @@
 | POST | `/v2/tax/qys/queryContractTaskInfo` | 查询合同任务结果 | 国内申报业务/企业税申报/申报初始化/代扣代缴初始化/获取合同 | [apis/284502582.json](apis/284502582.json) |
 | POST | `/v2/tax/qys/loadInitDataTask` | 发起代扣代缴初始化数据任务 | 国内申报业务/企业税申报/申报初始化/代扣代缴初始化/代扣代缴报表初始化请求 | [apis/253169268.json](apis/253169268.json) |
 | POST | `/v2/tax/qys/loadInitDataTask` | 发起获取初始化数据任务 | 国内申报业务/企业税申报/申报初始化/税种初始化请求 | [apis/69420373.json](apis/69420373.json) |
+| POST | `/v2/tax/qys/loadVatBnlj` | 获取本年累计数任务 | 国内申报业务/企业税申报/申报初始化/新版增值税本年累计数 | [apis/530789467.json](apis/530789467.json) |
+| POST | `/v2/tax/qys/vatBnljResult` | 获取本年累计数任务结果 | 国内申报业务/企业税申报/申报初始化/新版增值税本年累计数 | [apis/530794211.json](apis/530794211.json) |
+| POST | `/v2/tax/qys/zzsLdtsTsyyTask` | 发起增值税-期末留抵退税意愿补充填报任务 | 国内申报业务/企业税申报/申报初始化/增值税-期末留抵退税意愿补充填报 | [apis/537263158.json](apis/537263158.json) |
+| POST | `/v2/tax/qys/ldtsTsyyResult` | 获取增值税-期末留抵退税意愿补充填报任务结果 | 国内申报业务/企业税申报/申报初始化/增值税-期末留抵退税意愿补充填报 | [apis/537263159.json](apis/537263159.json) |
 | POST | `/v2/tax/qys/getInitData` | 公共-初始化数据查询 | 国内申报业务/企业税申报/申报初始化 | [apis/69497719.json](apis/69497719.json) |
-| POST | `/v2/tax/qys/loadTaxUnbilledCalculate` | 未开票收入算税 | 国内申报业务/企业税申报/算税 | [apis/353356302.json](apis/353356302.json) |
-| POST | `/v2/tax/qys/queryTaxUnbilledCalculate` | 查询未开票收入算税任务 | 国内申报业务/企业税申报/算税 | [apis/353454192.json](apis/353454192.json) |
+| POST | `/v2/tax/qys/wtckqkhzbResult` | 代理出口企业受托出口情况汇总报告上传结果查询 | 国内申报业务/企业税申报/代理出口企业受托出口情况/代理出口企业受托出口情况汇总报告上传 | [apis/550613931.json](apis/550613931.json) |
+| POST | `/v2/tax/qys/loadWtckqkhzb` | 代理出口企业受托出口情况汇总报告上传 | 国内申报业务/企业税申报/代理出口企业受托出口情况/代理出口企业受托出口情况汇总报告上传 | [apis/550613929.json](apis/550613929.json) |
+| POST | `/v2/tax/qys/loadWtckqkhzbQuery` | 代理出口企业受托出口情况汇总报告查询 | 国内申报业务/企业税申报/代理出口企业受托出口情况/代理出口企业受托出口情况汇总报告查询 | [apis/550613936.json](apis/550613936.json) |
+| POST | `/v2/tax/qys/wtckqkhzbQueryResult` | 代理出口企业受托出口情况汇总报告结果查询 | 国内申报业务/企业税申报/代理出口企业受托出口情况/代理出口企业受托出口情况汇总报告查询 | [apis/550613940.json](apis/550613940.json) |
+| POST | `/v2/tax/qys/loadTaxUnbilledCalculate` | 未开票收入算税 | 国内申报业务/企业税申报/算税  | [apis/353356302.json](apis/353356302.json) |
+| POST | `/v2/tax/qys/queryTaxUnbilledCalculate` | 查询未开票收入算税任务 | 国内申报业务/企业税申报/算税  | [apis/353454192.json](apis/353454192.json) |
 | POST | `/v2/tax/qys/loadSjsbzthzTask` | 发起税局申报状态汇总查询任务 | 国内申报业务/企业税申报/获取税局申报状态 | [apis/432835674.json](apis/432835674.json) |
 | POST | `/v2/tax/qys/queryTaskBySjsbzthz` | 查询税局申报状态汇总任务结果 | 国内申报业务/企业税申报/获取税局申报状态 | [apis/432835678.json](apis/432835678.json) |
 | POST | `/v2/tax/qys/loadDeclareTask` | 发起申报任务 | 国内申报业务/企业税申报/申报提交（未维护） | [apis/69611258.json](apis/69611258.json) |
@@ -289,8 +312,8 @@
 | POST | `/v2/public/queryDiaLogInfo` | 查询申报辅助设置弹窗信息 | 国内申报业务/企业税申报/业务弹框 | [apis/69919108.json](apis/69919108.json) |
 | POST | `/v2/public/org/queryAllDiaLogInfo` | 查询全量申报辅助设置弹窗信息 | 国内申报业务/企业税申报/业务弹框 | [apis/106941302.json](apis/106941302.json) |
 | POST | `/v2/tax/qys/loadWszmTask` | 发起下载完税证明任务 | 国内申报业务/企业税申报/获取完税证明（表格式） | [apis/67648072.json](apis/67648072.json) |
-| POST | `/v2/tax/qys/queryTaskInfo` | 查询下载完税证明任务结果 | 国内申报业务/企业税申报/获取完税证明（表格式） | [apis/67971752.json](apis/67971752.json) |
 | POST | `/v2/tax/qys/loadWszmIncludeDetailTask` | 发起下载完税证明文件及结构化数据请求 | 国内申报业务/企业税申报/获取完税证明（表格式） | [apis/79735140.json](apis/79735140.json) |
+| POST | `/v2/tax/qys/queryTaskInfo` | 查询下载完税证明任务结果 | 国内申报业务/企业税申报/获取完税证明（表格式） | [apis/67971752.json](apis/67971752.json) |
 | POST | `/v2/tax/qys/queryTaskInfo` | 查询下载完税证明并解析任务的结果 | 国内申报业务/企业税申报/获取完税证明（表格式） | [apis/79797899.json](apis/79797899.json) |
 | POST | `/v2/tax/qys/loadPdfTask` | 发起下载PDF任务  | 国内申报业务/企业税申报/获取PDF/获取PDF文件下载（原下载当期PDF目录） | [apis/67645165.json](apis/67645165.json) |
 | POST | `/v2/tax/qys/queryTaskInfo` | 查询下载PDF任务结果 | 国内申报业务/企业税申报/获取PDF/获取PDF文件下载（原下载当期PDF目录） | [apis/67969858.json](apis/67969858.json) |
@@ -303,7 +326,24 @@
 | POST | `/v2/tax/qys/queryTaxMyRemind` | 获取我的提醒结果 | 国内申报业务/企业税申报/查询我的待办&我的提醒&风险疑点清册/首页-我的提醒获取 | [apis/250374554.json](apis/250374554.json) |
 | POST | `/v2/tax/qys/loadFxyd` | 发起企业风险疑点查询 | 国内申报业务/企业税申报/查询我的待办&我的提醒&风险疑点清册/风险疑点清册查询 | [apis/493860319.json](apis/493860319.json) |
 | POST | `/v2/tax/qys/fxydResult` | 获取企业风险疑点查询结果 | 国内申报业务/企业税申报/查询我的待办&我的提醒&风险疑点清册/风险疑点清册查询 | [apis/493860331.json](apis/493860331.json) |
+| POST | `/v2/tax/qys/loadKjwqszm` | 发起开具无欠税证明 | 国内申报业务/企业税申报/查询我的待办&我的提醒&风险疑点清册/开具无欠税证明 | [apis/551759377.json](apis/551759377.json) |
+| POST | `/v2/tax/qys/kjwqszmResult` | 获取开具无欠税证明结果 | 国内申报业务/企业税申报/查询我的待办&我的提醒&风险疑点清册/开具无欠税证明 | [apis/551759395.json](apis/551759395.json) |
 | POST | `/v2/tax/qys/queryTaskIdsInfo` | 查询多个任务执行结果 | 国内申报业务/企业税申报/申报辅助 | [apis/69721501.json](apis/69721501.json) |
+| POST | `/v2/tax/qxy/taskCancel` | 任务终止接口 | 国内申报业务/企业税申报/申报辅助 | [apis/92656185.json](apis/92656185.json) |
+| POST | `/服务商CallbackURL地址` | 异步任务执行结果回调 | 国内申报业务/申报增值产品/未开具发票扣除凭证清单/回调接口 | [apis/537988518.json](apis/537988518.json) |
+| POST | `/v2/invoice/tax/surcharge/skssqQuery` | 未票清单税款所属期查询 | 国内申报业务/申报增值产品/未开具发票扣除凭证清单 | [apis/524086132.json](apis/524086132.json) |
+| POST | `/v2/invoice/tax/surcharge/kcxmqdQuery` | 扣除项目清单查询 | 国内申报业务/申报增值产品/未开具发票扣除凭证清单 | [apis/524078209.json](apis/524078209.json) |
+| POST | `/v2/invoice/tax/surcharge/wpqdListQuery` | 未票清单列表查询 | 国内申报业务/申报增值产品/未开具发票扣除凭证清单 | [apis/524086315.json](apis/524086315.json) |
+| POST | `/v2/invoice/tax/surcharge/wpqdCreate` | 未票清单新建 | 国内申报业务/申报增值产品/未开具发票扣除凭证清单 | [apis/524086382.json](apis/524086382.json) |
+| POST | `/v2/invoice/tax/surcharge/wpqdUpdate` | 未票清单修改 | 国内申报业务/申报增值产品/未开具发票扣除凭证清单 | [apis/527734835.json](apis/527734835.json) |
+| POST | `/v2/invoice/tax/surcharge/wpqdDelete` | 未票清单删除 | 国内申报业务/申报增值产品/未开具发票扣除凭证清单 | [apis/527735608.json](apis/527735608.json) |
+| POST | `/v2/invoice/tax/surcharge/glkcpzListQuery` | 关联扣除凭证列表查询 | 国内申报业务/申报增值产品/未开具发票扣除凭证清单 | [apis/524086450.json](apis/524086450.json) |
+| POST | `/v2/invoice/tax/surcharge/glkcpzCreate` | 关联扣除凭证新建 | 国内申报业务/申报增值产品/未开具发票扣除凭证清单 | [apis/524086490.json](apis/524086490.json) |
+| POST | `/v2/invoice/tax/surcharge/glkcpzUpdate` | 关联扣除凭证修改 | 国内申报业务/申报增值产品/未开具发票扣除凭证清单 | [apis/527738156.json](apis/527738156.json) |
+| POST | `/v2/invoice/tax/surcharge/glkcpzDelete` | 关联扣除凭证删除 | 国内申报业务/申报增值产品/未开具发票扣除凭证清单 | [apis/527738320.json](apis/527738320.json) |
+| POST | `/v2/invoice/tax/surcharge/tjtj` | 未票清单用途统计确认 | 国内申报业务/申报增值产品/未开具发票扣除凭证清单 | [apis/533381422.json](apis/533381422.json) |
+| POST | `/v2/invoice/tax/surcharge/tjxxQuery` | 用途确认统计信息查询 | 国内申报业务/申报增值产品/未开具发票扣除凭证清单 | [apis/524078210.json](apis/524078210.json) |
+| POST | `/v2/invoice/tax/surcharge/asynResult` | 异步任务结果查询 | 国内申报业务/申报增值产品/未开具发票扣除凭证清单 | [apis/527733378.json](apis/527733378.json) |
 | POST | `/callbackUrl` | 个税回调接口 | 国内申报业务/个税申报/回调接口 | [apis/258212230.json](apis/258212230.json) |
 | POST | `/v2/iit/declare/getCompanyRegisterInfo` | 企业注册 | 国内申报业务/个税申报/个税代扣代缴/企业登记及查询服务/企业注册 | [apis/247413304.json](apis/247413304.json) |
 | POST | `/v2/iit/check/checkPassword` | 申报账密创建及修改 | 国内申报业务/个税申报/个税代扣代缴/企业登记及查询服务/账户密码创建校验 | [apis/247459693.json](apis/247459693.json) |
@@ -384,7 +424,7 @@
 | POST | `/v2/iit/dkdj/jsjlcxjt` | 缴税记录查询截图 | 国内申报业务/个税申报/个税代扣代缴/查询统计 | [apis/464394713.json](apis/464394713.json) |
 | POST | `/v2/iit/query/yghssbztcx` | 员工汇算申报状态查询 | 国内申报业务/个税申报/个税代扣代缴/查询统计 | [apis/313453398.json](apis/313453398.json) |
 | POST | `/v2/iit/stat/ygwzcgsappqk` | 员工未注册个税APP情况 | 国内申报业务/个税申报/个税代扣代缴/查询统计 | [apis/313541849.json](apis/313541849.json) |
-| POST | `/v2/iit/dkdj/grdkfpmxcx` | 个人代开发票明细查询 | 国内申报业务/个税申报/个税代扣代缴/查询统计 | [apis/433483777.json](apis/433483777.json) |
+| POST | `/v2/iit/dkdj/grdkfpmxcx` | 扣缴个税-个人代开发票明细查询 | 国内申报业务/个税申报/个税代扣代缴/查询统计 | [apis/433483777.json](apis/433483777.json) |
 | POST | `/v2/iit/message/xscx` | 消息查询 | 国内申报业务/个税申报/个税代扣代缴/消息查询 | [apis/313654200.json](apis/313654200.json) |
 | POST | `/v2/iit/message/xscxFeedback` | 消息查询反馈 | 国内申报业务/个税申报/个税代扣代缴/消息查询 | [apis/313656700.json](apis/313656700.json) |
 | POST | `/v2/iit/message/cxyyssssjlry` | 查询异议申诉属实记录人员 | 国内申报业务/个税申报/个税代扣代缴/消息查询 | [apis/313680170.json](apis/313680170.json) |
@@ -392,14 +432,19 @@
 | POST | `/v2/iit/message/tztxxxcxFeedback` | 通知提醒消息查询反馈 | 国内申报业务/个税申报/个税代扣代缴/消息查询 | [apis/401711118.json](apis/401711118.json) |
 | POST | `/v2/iit/message/yyssfxtxhf` | 异议申诉风险提醒回复 | 国内申报业务/个税申报/个税代扣代缴/消息查询 | [apis/420447724.json](apis/420447724.json) |
 | POST | `/v2/iit/message/xszxhf` | 线上征询回复 | 国内申报业务/个税申报/个税代扣代缴/消息查询 | [apis/401715137.json](apis/401715137.json) |
+| POST | `/v2/iit/secondary/query` | 获取减免附表信息 | 国内申报业务/个税申报/个税代扣代缴/消息查询 | [apis/550690705.json](apis/550690705.json) |
 | POST | `/v2/iit/tfsxfhd/queryWithdrawFee` | 查询退付手续费 | 国内申报业务/个税申报/个税代扣代缴/退付手续费核对 | [apis/401129198.json](apis/401129198.json) |
 | POST | `/v2/iit/tfsxfhd/applyWithdrawFee` | 申请手续费退付 | 国内申报业务/个税申报/个税代扣代缴/退付手续费核对 | [apis/401139582.json](apis/401139582.json) |
 | POST | `/v2/iit/tfsxfhd/cancelWithdrawFee` | 撤销退费申请 | 国内申报业务/个税申报/个税代扣代缴/退付手续费核对 | [apis/401139806.json](apis/401139806.json) |
 | POST | `/v2/iit/dkdj/gqjldybacx` | 上市公司股权激励递延备案编号查询 | 国内申报业务/个税申报/个税代扣代缴/优惠备案 | [apis/460175072.json](apis/460175072.json) |
 | POST | `/v2/iit/dkdj/getGqjldybacxFeedback` | 上市公司股权激励递延备案编号查询反馈 | 国内申报业务/个税申报/个税代扣代缴/优惠备案 | [apis/460175571.json](apis/460175571.json) |
 | POST | `/v2/iit/cx/gqjlqkbgbcx` | 股权激励情况报告表查询 | 国内申报业务/个税申报/个税代扣代缴/优惠备案 | [apis/462933146.json](apis/462933146.json) |
+| POST | `/v2/iit/equityIncentive/declare` | 股权激励报送 | 国内申报业务/个税申报/个税代扣代缴/优惠备案 | [apis/550406050.json](apis/550406050.json) |
+| POST | `/v2/iit/equityIncentive/declareFeedback` | 股权激励报送反馈 | 国内申报业务/个税申报/个税代扣代缴/优惠备案 | [apis/550406161.json](apis/550406161.json) |
 | POST | `/v2/iit/report/backupfile` | 备份文件任务 | 国内申报业务/个税申报/个税代扣代缴/个税备份文件 | [apis/381701331.json](apis/381701331.json) |
 | POST | `/v2/iit/report/backupfilefk` | 备份文件反馈 | 国内申报业务/个税申报/个税代扣代缴/个税备份文件 | [apis/381701425.json](apis/381701425.json) |
+| POST | `/v2/iit/dbFile/upload` | 上传客户端本地db文件 | 国内申报业务/个税申报/个税代扣代缴/个税备份文件 | [apis/549509604.json](apis/549509604.json) |
+| POST | `/v2/iit/dbFile/getUploadFeedback` | 上传客户端本地db文件反馈 | 国内申报业务/个税申报/个税代扣代缴/个税备份文件 | [apis/549511320.json](apis/549511320.json) |
 | POST | `/v2/iit/declare/getCompanyRegisterInfo` | 企业注册 | 国内申报业务/个税申报/个税生产经营/企业登记及查询服务 /企业注册 | [apis/283508607.json](apis/283508607.json) |
 | POST | `/v2/iit/check/checkPassword` | 账号信息上传并校验（申报密码校验） | 国内申报业务/个税申报/个税生产经营/企业登记及查询服务 /账户密码上传校验 | [apis/283508605.json](apis/283508605.json) |
 | POST | `/v2/iit/declare/declareEmployeeInfo` | 投资者信息报送 | 国内申报业务/个税申报/个税生产经营/投资者信息报送服务/投资者报送  | [apis/283537504.json](apis/283537504.json) |
@@ -410,6 +455,8 @@
 | POST | `/v2/scjy/calculateTax/getRevenueExpenseAndPrepaymentInfo` | 获取收入费用测算情况及预缴信息 | 国内申报业务/个税申报/个税生产经营/个税精准算税服务 | [apis/278152245.json](apis/278152245.json) |
 | POST | `/v2/scjy/calculateTax/calculateASynIndividualIncomeTax` | 异步算税服务 | 国内申报业务/个税申报/个税生产经营/个税精准算税服务 | [apis/286566700.json](apis/286566700.json) |
 | POST | `/v2/scjy/calculateTax/getASynIndividualIncomeTaxFeedback` | 查询算税反馈结果 | 国内申报业务/个税申报/个税生产经营/个税精准算税服务 | [apis/286566701.json](apis/286566701.json) |
+| POST | `/v2/scjy/calculateTax/queryInvestorAnnualSettlementPrefill` | 查询投资者年度汇算预填数据 | 国内申报业务/个税申报/个税生产经营/个税精准算税服务 | [apis/550588333.json](apis/550588333.json) |
+| POST | `/v2/scjy/calculateTax/getInvestorAnnualSettlementPrefillFeedback` | 查询投资者年度汇算预填数据反馈结果 | 国内申报业务/个税申报/个税生产经营/个税精准算税服务 | [apis/550588341.json](apis/550588341.json) |
 | POST | `/v2/scjy/report/send` | 申报数据报送 | 国内申报业务/个税申报/个税生产经营/个税辅助申报服务 | [apis/286566702.json](apis/286566702.json) |
 | POST | `/v2/scjy/report/getFeedback` | 申报数据报送反馈结果 | 国内申报业务/个税申报/个税生产经营/个税辅助申报服务 | [apis/286566703.json](apis/286566703.json) |
 | POST | `/v2/scjy/report/getDeclareTaxResultFeedback` | 查询内置算税反馈结果 | 国内申报业务/个税申报/个税生产经营/个税辅助申报服务 | [apis/286566704.json](apis/286566704.json) |
@@ -506,12 +553,48 @@
 | POST | `/v2/shbxweb/sfxyjkfk` | 三方协议缴款反馈 | 国内申报业务/社保费申报/ 广东社保业务/社保费缴款 | [apis/479624910.json](apis/479624910.json) |
 | POST | `/v2/shbxweb/qfcx` | 欠费查询 | 国内申报业务/社保费申报/ 广东社保业务/社保费缴款 | [apis/483373570.json](apis/483373570.json) |
 | POST | `/v2/shbxweb/qfcxfk` | 欠费查询反馈 | 国内申报业务/社保费申报/ 广东社保业务/社保费缴款 | [apis/483374510.json](apis/483374510.json) |
+| POST | `/v2/shbxweb/smhyljk` | 扫码银联缴款 | 国内申报业务/社保费申报/ 广东社保业务/社保费缴款 | [apis/542318307.json](apis/542318307.json) |
+| POST | `/v2/shbxweb/smhyljkfk` | 扫码银联缴款反馈 | 国内申报业务/社保费申报/ 广东社保业务/社保费缴款 | [apis/542318330.json](apis/542318330.json) |
 | POST | `/v2/shbxweb/sswszm` | 税收完税证明 | 国内申报业务/社保费申报/ 广东社保业务/证明打印 | [apis/483374036.json](apis/483374036.json) |
 | POST | `/v2/shbxweb/sswszmfk` | 税收完税证明反馈 | 国内申报业务/社保费申报/ 广东社保业务/证明打印 | [apis/483374574.json](apis/483374574.json) |
 | POST | `/v2/shbxweb/sbjkqkcx` | 申报缴款情况查询 | 国内申报业务/社保费申报/ 广东社保业务/社保费查询 | [apis/480844773.json](apis/480844773.json) |
 | POST | `/v2/shbxweb/sbjkqkcxfk` | 申报缴款情况查询反馈 | 国内申报业务/社保费申报/ 广东社保业务/社保费查询 | [apis/480847959.json](apis/480847959.json) |
 | POST | `/v2/shbxweb/sbjkgrmxcx` | 申报缴款个人明细查询 | 国内申报业务/社保费申报/ 广东社保业务/社保费查询 | [apis/483374344.json](apis/483374344.json) |
 | POST | `/v2/shbxweb/sbjkgrmxcxfk` | 申报缴款个人明细查询反馈 | 国内申报业务/社保费申报/ 广东社保业务/社保费查询 | [apis/483374594.json](apis/483374594.json) |
+| POST | `/v2/shbxweb/qd/qyxxcx` | 企业信息查询 | 国内申报业务/社保费申报/青岛社保/企业信息查询 | [apis/538911999.json](apis/538911999.json) |
+| POST | `/v2/shbxweb/qd/qyxxcxfk` | 企业信息查询反馈 | 国内申报业务/社保费申报/青岛社保/企业信息查询 | [apis/538930362.json](apis/538930362.json) |
+| POST | `/v2/shbxweb/qd/zgcbxxcx` | 单位职工参保信息查询 | 国内申报业务/社保费申报/青岛社保/单位职工参保信息查询 | [apis/538959209.json](apis/538959209.json) |
+| POST | `/v2/shbxweb/qd/zgcbxxcxfk` | 单位职工参保信息查询反馈 | 国内申报业务/社保费申报/青岛社保/单位职工参保信息查询 | [apis/538960143.json](apis/538960143.json) |
+| POST | `/v2/shbxweb/qd/jfgztz` | 缴费工资调整 | 国内申报业务/社保费申报/青岛社保/缴费工资调整 | [apis/538976781.json](apis/538976781.json) |
+| POST | `/v2/shbxweb/qd/jfgztzfk` | 缴费工资调整反馈 | 国内申报业务/社保费申报/青岛社保/缴费工资调整 | [apis/538979476.json](apis/538979476.json) |
+| POST | `/v2/shbxweb/qd/jfgzsbjlcx` | 缴费工资申报记录查询 | 国内申报业务/社保费申报/青岛社保/缴费工资申报记录查询 | [apis/539347796.json](apis/539347796.json) |
+| POST | `/v2/shbxweb/qd/jfgzsbjlcxfk` | 缴费工资申报记录查询反馈 | 国内申报业务/社保费申报/青岛社保/缴费工资申报记录查询 | [apis/539349888.json](apis/539349888.json) |
+| POST | `/v2/shbxweb/qd/xzzgjfgzcx` | 新增职工缴费工资查询 | 国内申报业务/社保费申报/青岛社保/新增职工缴费工资查询 | [apis/539985640.json](apis/539985640.json) |
+| POST | `/v2/shbxweb/qd/xzzgjfgzcxfk` | 新增职工缴费工资查询反馈 | 国内申报业务/社保费申报/青岛社保/新增职工缴费工资查询 | [apis/539986244.json](apis/539986244.json) |
+| POST | `/v2/shbxweb/qd/xzzgsb` | 新增职工缴费工资申报 | 国内申报业务/社保费申报/青岛社保/新增职工缴费工资申报 | [apis/540001312.json](apis/540001312.json) |
+| POST | `/v2/shbxweb/qd/xzzgsbfk` | 新增职工缴费工资申报反馈 | 国内申报业务/社保费申报/青岛社保/新增职工缴费工资申报 | [apis/540001314.json](apis/540001314.json) |
+| POST | `/v2/shbxweb/qd/xzzgsbjlcx` | 新增职工申报记录查询 | 国内申报业务/社保费申报/青岛社保/新增职工申报记录查询 | [apis/540007730.json](apis/540007730.json) |
+| POST | `/v2/shbxweb/qd/xzzgsbjlcxfk` | 新增职工申报记录查询反馈 | 国内申报业务/社保费申报/青岛社保/新增职工申报记录查询 | [apis/540007733.json](apis/540007733.json) |
+| POST | `/v2/shbxweb/qd/sfxycx` | 三方协议查询 | 国内申报业务/社保费申报/青岛社保/三方协议查询 | [apis/540166771.json](apis/540166771.json) |
+| POST | `/v2/shbxweb/qd/sfxycxfk` | 三方协议查询反馈 | 国内申报业务/社保费申报/青岛社保/三方协议查询 | [apis/540166773.json](apis/540166773.json) |
+| POST | `/v2/shbxweb/qd/sbqkcx` | 申报情况查询 | 国内申报业务/社保费申报/青岛社保/申报情况查询 | [apis/542780309.json](apis/542780309.json) |
+| POST | `/v2/shbxweb/qd/sbqkcxfk` | 申报情况查询反馈 | 国内申报业务/社保费申报/青岛社保/申报情况查询 | [apis/542780464.json](apis/542780464.json) |
+| POST | `/v2/shbxweb/qd/jfqkcx` | 缴费情况查询 | 国内申报业务/社保费申报/青岛社保/缴费情况查询 | [apis/542783752.json](apis/542783752.json) |
+| POST | `/v2/shbxweb/qd/jfqkcxfk` | 缴费情况查询反馈 | 国内申报业务/社保费申报/青岛社保/缴费情况查询 | [apis/542783782.json](apis/542783782.json) |
+| POST | `/v2/shbxweb/qd/wszm` | 完税证明下载 | 国内申报业务/社保费申报/青岛社保/完税证明 | [apis/542784177.json](apis/542784177.json) |
+| POST | `/v2/shbxweb/qd/wszmfk` | 完税证明下载反馈 | 国内申报业务/社保费申报/青岛社保/完税证明 | [apis/542784239.json](apis/542784239.json) |
+| POST | `/v2/shbxweb/qd/sbsjcx` | 社会保险费申报数据查询 | 国内申报业务/社保费申报/青岛社保/申报数据查询 | [apis/549314075.json](apis/549314075.json) |
+| POST | `/v2/shbxweb/qd/sbsjcxfk` | 社会保险费申报数据查询反馈 | 国内申报业务/社保费申报/青岛社保/申报数据查询 | [apis/549318844.json](apis/549318844.json) |
+| POST | `/v2/shbxweb/qd/sbtj` | 社会保险费申报提交 | 国内申报业务/社保费申报/青岛社保/申报提交 | [apis/549315145.json](apis/549315145.json) |
+| POST | `/v2/shbxweb/qd/sbtjfk` | 社会保险费申报提交反馈 | 国内申报业务/社保费申报/青岛社保/申报提交 | [apis/549319575.json](apis/549319575.json) |
+| POST | `/v2/shbxweb/qd/sbzf` | 申报作废 | 国内申报业务/社保费申报/青岛社保/申报作废 | [apis/549315170.json](apis/549315170.json) |
+| POST | `/v2/shbxweb/qd/sbzffk` | 申报作废反馈 | 国内申报业务/社保费申报/青岛社保/申报作废 | [apis/549319748.json](apis/549319748.json) |
+| POST | `/v2/shbxweb/qd/qfcx` | 欠费查询 | 国内申报业务/社保费申报/青岛社保/欠费查询 | [apis/549315433.json](apis/549315433.json) |
+| POST | `/v2/shbxweb/qd/qfcxfk` | 欠费查询反馈 | 国内申报业务/社保费申报/青岛社保/欠费查询 | [apis/549319793.json](apis/549319793.json) |
+| POST | `/v2/shbxweb/qd/sfxyjk` | 三方协议缴款 | 国内申报业务/社保费申报/青岛社保/三方协议缴款 | [apis/549315544.json](apis/549315544.json) |
+| POST | `/v2/shbxweb/qd/sfxyjkfk` | 三方协议缴款反馈 | 国内申报业务/社保费申报/青岛社保/三方协议缴款 | [apis/549319808.json](apis/549319808.json) |
+| POST | `/v2/shbxweb/qd/smjk` | 扫码缴款 | 国内申报业务/社保费申报/青岛社保/扫码缴款 | [apis/549315629.json](apis/549315629.json) |
+| POST | `/v2/shbxweb/qd/smjkfk` | 扫码缴款反馈 | 国内申报业务/社保费申报/青岛社保/扫码缴款 | [apis/549319904.json](apis/549319904.json) |
 | POST | `/gsnb/login/pwdLogin` | 账密登录 | 国内申报业务/工商年报申报/工商系统登录 | [apis/433313578.json](apis/433313578.json) |
 | POST | `/gsnb/login/sendSmsCode` | 短信登录-发送短信验证码 | 国内申报业务/工商年报申报/工商系统登录 | [apis/433480414.json](apis/433480414.json) |
 | POST | `/gsnb/login/uploadSmsCode` | 短信登录-上传短信验证码 | 国内申报业务/工商年报申报/工商系统登录 | [apis/433485677.json](apis/433485677.json) |
@@ -527,14 +610,69 @@
 | POST | `/gsnb/business/applyQueryGsztAndYljt` | 状态和预览截图申请 | 国内申报业务/工商年报申报 | [apis/450292506.json](apis/450292506.json) |
 | POST | `/gsnb/business/gsztAndYljtResult` | 状态和预览截图申请反馈 | 国内申报业务/工商年报申报 | [apis/450292687.json](apis/450292687.json) |
 | POST | `/服务商CallbackURL地址` | 异步任务结果回调 | 国内申报业务/工商年报申报 | [apis/457481169.json](apis/457481169.json) |
-| POST | `/v2/customs/imex/dzh/getHQTSBGD2` | 退税报关单 | 进出口退税业务/进出口报关单/退税联 | [apis/329126162.json](apis/329126162.json) |
-| POST | `/v2/customs/imex/dzh/getTSBGD_PRINT` | 退税联PDF | 进出口退税业务/进出口报关单/退税联 | [apis/329126164.json](apis/329126164.json) |
-| POST | `/v2/customs/imex/dzh/getHQJCKBGD` | 进出口报关单 | 进出口退税业务/进出口报关单/预录入 | [apis/329126163.json](apis/329126163.json) |
-| POST | `/v2/customs/imex/dzh/getHQTGWZHCKFXTZS_PDF` | 放行通知书PDF | 进出口退税业务/进出口报关单/预录入 | [apis/329126165.json](apis/329126165.json) |
-| POST | `/v2/customs/imex/dzh/getHQDZWTXY_PDF` | 电子委托协议PDF | 进出口退税业务/进出口报关单/预录入 | [apis/329126166.json](apis/329126166.json) |
-| POST | `/v2/customs/imex/dzh/getHQGXHT_PDF` | 购销合同PDF | 进出口退税业务/进出口报关单/预录入 | [apis/329126167.json](apis/329126167.json) |
-| POST | `/v2/customs/imex/dzh/getHQZXD_PDF` | 装箱单PDF | 进出口退税业务/进出口报关单/预录入 | [apis/329126168.json](apis/329126168.json) |
-| POST | `/v2/customs/imex/dzh/getRLR_PDF` | 获取预录入报关单PDF | 进出口退税业务/进出口报关单/预录入 | [apis/385389641.json](apis/385389641.json) |
+| POST | `/v2/hlwptdb/bs/cyrydbsb` | 发起从业人员代办申报任务 | 国内申报业务/互联网平台增值税代办/从业人员代办申报 | [apis/540266579.json](apis/540266579.json) |
+| POST | `/v2/hlwptdb/bs/cyrydbsbfk` | 从业人员代办申报结果查询 | 国内申报业务/互联网平台增值税代办/从业人员代办申报 | [apis/540266589.json](apis/540266589.json) |
+| POST | `/v2/hlwptdb/bs/bbsjck` | 发起报表数据查看任务 | 国内申报业务/互联网平台增值税代办/报表数据查看 | [apis/540269588.json](apis/540269588.json) |
+| POST | `/v2/hlwptdb/bs/bbsjckfk` | 报表数据查看结果查询 | 国内申报业务/互联网平台增值税代办/报表数据查看 | [apis/540269590.json](apis/540269590.json) |
+| POST | `/v2/hlwptdb/bs/dbsbmxjdcx` | 发起代办申报明细进度查询任务 | 国内申报业务/互联网平台增值税代办/代办申报明细进度查询 | [apis/540271700.json](apis/540271700.json) |
+| POST | `/v2/hlwptdb/bs/dbsbmxjdcxfk` | 获取代办申报明细进度查询结果 | 国内申报业务/互联网平台增值税代办/代办申报明细进度查询 | [apis/540271703.json](apis/540271703.json) |
+| POST | `/v2/hlwptdb/bs/tjsb` | 发起提交申报任务 | 国内申报业务/互联网平台增值税代办/提交申报 | [apis/543152424.json](apis/543152424.json) |
+| POST | `/v2/hlwptdb/bs/tjsbfk` | 获取提交申报结果 | 国内申报业务/互联网平台增值税代办/提交申报 | [apis/543152426.json](apis/543152426.json) |
+| POST | `/v2/hlwptdb/bs/xzmb` | 发起下载模版任务 | 国内申报业务/互联网平台增值税代办/下载模版 | [apis/545408690.json](apis/545408690.json) |
+| POST | `/v2/hlwptdb/bs/xzmbfk` | 获取下载模版结果 | 国内申报业务/互联网平台增值税代办/下载模版 | [apis/545409898.json](apis/545409898.json) |
+| POST | `/v2/tax/qys/loadPaymentTask` | 发起税款缴纳任务  | 国内申报业务/互联网平台增值税代办/缴款 | [apis/540277324.json](apis/540277324.json) |
+| POST | `/v2/task/qys/queryPayTask` | 查询缴款任务进度结果接口  | 国内申报业务/互联网平台增值税代办/缴款 | [apis/540277449.json](apis/540277449.json) |
+| POST | `/v2/tax/qys/loadPdfTask` | 发起下载PDF任务  | 国内申报业务/互联网平台增值税代办/获取PDF文件下载 | [apis/540278936.json](apis/540278936.json) |
+| POST | `/v2/tax/qys/queryTaskInfo` | 查询下载PDF任务结果 | 国内申报业务/互联网平台增值税代办/获取PDF文件下载 | [apis/540278937.json](apis/540278937.json) |
+| POST | `/v2/tax/qys/loadWszmTask` | 发起下载完税证明任务 | 国内申报业务/互联网平台增值税代办/获取完税证明（表格式） | [apis/540279204.json](apis/540279204.json) |
+| POST | `/v2/tax/qys/queryTaskInfo` | 查询下载完税证明任务结果 | 国内申报业务/互联网平台增值税代办/获取完税证明（表格式） | [apis/540279206.json](apis/540279206.json) |
+| POST | `/v2/iit/declare/getCompanyRegisterInfo` | 企业注册 | 自然人业务/自然人-增值税代扣代缴申报/企业登记及查询服务/企业注册 | [apis/546124076.json](apis/546124076.json) |
+| POST | `/v2/iit/check/checkPassword` | 申报账密创建及修改 | 自然人业务/自然人-增值税代扣代缴申报/企业登记及查询服务/账户密码创建校验 | [apis/546124013.json](apis/546124013.json) |
+| POST | `/v2/iit/account/modifyPassword` | 申报密码修改 | 自然人业务/自然人-增值税代扣代缴申报/企业登记及查询服务/申报密码修改 | [apis/546124078.json](apis/546124078.json) |
+| POST | `/v2/iit/declare/declareEmployeeInfo` | 人员信息报送 | 自然人业务/自然人-增值税代扣代缴申报/人员信息登记报送服务/人员报送 | [apis/546124082.json](apis/546124082.json) |
+| POST | `/v2/iit/declare/getEmployeeInfoFeedback` | 人员信息报送反馈 | 自然人业务/自然人-增值税代扣代缴申报/人员信息登记报送服务/人员报送 | [apis/546124084.json](apis/546124084.json) |
+| POST | `/v2/iit/declare/downloadAuthenticationState` | 人员验证状态更新 | 自然人业务/自然人-增值税代扣代缴申报/人员信息登记报送服务/人员验证状态更新 | [apis/546124093.json](apis/546124093.json) |
+| POST | `/v2/iit/declare/batchInvalidSubmission` | 作废人员信息 | 自然人业务/自然人-增值税代扣代缴申报/人员信息登记报送服务/作废人员信息 | [apis/546124090.json](apis/546124090.json) |
+| POST | `/v2/iit/data/getCompanyEmployee` | 企业人员列表查询 | 自然人业务/自然人-增值税代扣代缴申报/人员信息登记报送服务/企业人员列表查询 | [apis/546124092.json](apis/546124092.json) |
+| POST | `/v2/iit/zzsjfjs/asyncCalcIndividualIncomeTax` | 增值税及附加税费异步算税 | 自然人业务/自然人-增值税代扣代缴申报/增值税及附加税费算税 | [apis/544559517.json](apis/544559517.json) |
+| POST | `/v2/iit/zzsjfjs/getAsyncCalcIndividualIncomeTaxFeedback` | 增值税及附加税费异步算税反馈 | 自然人业务/自然人-增值税代扣代缴申报/增值税及附加税费算税 | [apis/544559618.json](apis/544559618.json) |
+| POST | `/v2/iit/zzsjfjs/declareSend` | 增值税及附加税费申报报送 | 自然人业务/自然人-增值税代扣代缴申报/增值税及附加税费申报 | [apis/544603415.json](apis/544603415.json) |
+| POST | `/v2/iit/zzsjfjs/getDeclareSendFeedback` | 增值税及附加税费申报反馈 | 自然人业务/自然人-增值税代扣代缴申报/增值税及附加税费申报 | [apis/544603598.json](apis/544603598.json) |
+| POST | `/v2/iit/zzsjfjs/getDeclareSendTaxResultFeedback` | 增值税及附加税费申报内置算税结果查询 | 自然人业务/自然人-增值税代扣代缴申报/增值税及附加税费申报 | [apis/544603647.json](apis/544603647.json) |
+| POST | `/v2/iit/report/cancel` | 申报作废 | 自然人业务/自然人-增值税代扣代缴申报/增值税及附加税费申报 | [apis/546124206.json](apis/546124206.json) |
+| POST | `/v2/iit/report/getCancelFeedback` | 申报作废反馈 | 自然人业务/自然人-增值税代扣代缴申报/增值税及附加税费申报 | [apis/546124207.json](apis/546124207.json) |
+| POST | `/v2/iit/report/queryDeclarationRecord` | 申报状态查询 | 自然人业务/自然人-增值税代扣代缴申报/增值税及附加税费申报 | [apis/546124232.json](apis/546124232.json) |
+| POST | `/v2/iit/report/correct` | 申报更正 | 自然人业务/自然人-增值税代扣代缴申报/增值税及附加税费申报 | [apis/546124234.json](apis/546124234.json) |
+| POST | `/v2/iit/report/cancelCorrect` | 撤销更正申报 | 自然人业务/自然人-增值税代扣代缴申报/增值税及附加税费申报 | [apis/546124236.json](apis/546124236.json) |
+| POST | `/v2/iit/report/queryDeclareDetailsInfo` | 企业申报数据明细查询  | 自然人业务/自然人-增值税代扣代缴申报/增值税及附加税费申报 | [apis/546124243.json](apis/546124243.json) |
+| POST | `/v2/iit/payment/queryAgreement` | 获取三方信息 | 自然人业务/自然人-增值税代扣代缴申报/个税辅助缴款服务 | [apis/546124325.json](apis/546124325.json) |
+| POST | `/v2/iit/payment/getAgreementQueryFeedback` | 获取三方查询反馈 | 自然人业务/自然人-增值税代扣代缴申报/个税辅助缴款服务 | [apis/546124327.json](apis/546124327.json) |
+| POST | `/v2/iit/payment/declareWithholding` | 三方协议缴款 | 自然人业务/自然人-增值税代扣代缴申报/个税辅助缴款服务 | [apis/546124331.json](apis/546124331.json) |
+| POST | `/v2/iit/payment/getWithholdingFeedback` | 三方协议缴款反馈 | 自然人业务/自然人-增值税代扣代缴申报/个税辅助缴款服务 | [apis/546124333.json](apis/546124333.json) |
+| POST | `/v2/iit/payment/getUnionPayUrl` | 银联缴款 | 自然人业务/自然人-增值税代扣代缴申报/个税辅助缴款服务 | [apis/546124337.json](apis/546124337.json) |
+| POST | `/v2/iit/payment/withholdingVoucher` | 打印银行端缴款书缴款 | 自然人业务/自然人-增值税代扣代缴申报/个税辅助缴款服务 | [apis/546124338.json](apis/546124338.json) |
+| POST | `/v2/iit/payment/getWithholdingVoucherFeedback` | 打印银行端缴款书缴款反馈 | 自然人业务/自然人-增值税代扣代缴申报/个税辅助缴款服务 | [apis/546124342.json](apis/546124342.json) |
+| POST | `/v2/iit/payment/cancelWithholdingVoucher` | 银行端缴款书缴款作废 | 自然人业务/自然人-增值税代扣代缴申报/个税辅助缴款服务 | [apis/546124344.json](apis/546124344.json) |
+| POST | `/v2/iit/payment/checkReceipt` | 银行端缴款书缴款的缴款结果查询 | 自然人业务/自然人-增值税代扣代缴申报/个税辅助缴款服务 | [apis/546124346.json](apis/546124346.json) |
+| POST | `/v2/iit/payment/queryArrearage` | 欠费查询 | 自然人业务/自然人-增值税代扣代缴申报/个税辅助缴款服务 | [apis/546124348.json](apis/546124348.json) |
+| POST | `/v2/iit/payment/getArrearageQueryFeedback` | 欠费查询反馈 | 自然人业务/自然人-增值税代扣代缴申报/个税辅助缴款服务 | [apis/546124358.json](apis/546124358.json) |
+| POST | `/v2/iit/taxReceiptNumber/cancel` | 电子税票号码作废 | 自然人业务/自然人-增值税代扣代缴申报/个税辅助缴款服务 | [apis/546124366.json](apis/546124366.json) |
+| POST | `/v2/iit/payment/getWithheldVoucher` | 完税证明开具 | 自然人业务/自然人-增值税代扣代缴申报/个税辅助缴款服务 | [apis/546124368.json](apis/546124368.json) |
+| POST | `/v2/iit/kjzzs/grdkfpmxcx` | 扣缴增值税个人代开发票明细查询 | 自然人业务/自然人-增值税代扣代缴申报/个人代开发票确认/查询 | [apis/541555015.json](apis/541555015.json) |
+| POST | `/v2/iit/kjzzs/getGrdkfpmxcxFeedback` | 扣缴增值税个人代开发票明细查询反馈 | 自然人业务/自然人-增值税代扣代缴申报/个人代开发票确认/查询 | [apis/541555071.json](apis/541555071.json) |
+| POST | `/v2/iit/zzsjfjs/hzfpqr` | 红字发票确认 | 自然人业务/自然人-增值税代扣代缴申报/个人代开发票确认/查询 | [apis/548367827.json](apis/548367827.json) |
+| POST | `/v2/iit/zzsjfjs/getHzfpqrFeedback` | 红字发票确认反馈 | 自然人业务/自然人-增值税代扣代缴申报/个人代开发票确认/查询 | [apis/548368444.json](apis/548368444.json) |
+| POST | `/v2/iit/report/queryPersonWithhold` | 个人扣缴明细查询 | 自然人业务/自然人-增值税代扣代缴申报/查询统计 | [apis/546124418.json](apis/546124418.json) |
+| POST | `/v2/iit/report/queryDeclarationRecordByTime` | 单位申报记录查询 | 自然人业务/自然人-增值税代扣代缴申报/查询统计 | [apis/546124422.json](apis/546124422.json) |
+| POST | `/v2/iit/taxPayment/queryTaxPayment` | 缴税记录查询 | 自然人业务/自然人-增值税代扣代缴申报/查询统计 | [apis/546124429.json](apis/546124429.json) |
+| POST | `/v2/imex/getCusQueryList` | 查询出口报关单列表 | 进出口退税业务/进出口关单下载 | [apis/550431639.json](apis/550431639.json) |
+| POST | `/v2/imex/getDecDetail` | 查询出口报关单详情 | 进出口退税业务/进出口关单下载 | [apis/550463630.json](apis/550463630.json) |
+| POST | `/v2/imex/getDecFile` | 出口报关单文件下载 | 进出口退税业务/进出口关单下载 | [apis/553258470.json](apis/553258470.json) |
+| POST | `/v2/imex/getDecCusDoc` | 查询报关随附单据 | 进出口退税业务/进出口关单下载 | [apis/550477035.json](apis/550477035.json) |
+| POST | `/v2/imex/cusRet` | 查询回执通知书信息 | 进出口退税业务/进出口关单下载 | [apis/550472917.json](apis/550472917.json) |
+| POST | `/v2/imex/getTaxRefundDeclaration` | 查询出口退税报关单退税联 | 进出口退税业务/进出口关单下载 | [apis/552136087.json](apis/552136087.json) |
+| POST | `/v2/imex/asynResult` | 异步请求结果查询 | 进出口退税业务/进出口关单下载 | [apis/550478712.json](apis/550478712.json) |
+| POST | `/服务商CallbackURL地址` | 异步任务执行结果回调 | 进出口退税业务/进出口关单下载 | [apis/550478661.json](apis/550478661.json) |
 | POST | `/v2/ckts/selfCheck` | 出口退税申报自检任务发起 | 进出口退税业务/出口退税申报/退税申报自检 | [apis/304375029.json](apis/304375029.json) |
 | POST | `/v2/ckts/getSelfCheckResult` | 出口退税申报自检任务结果 | 进出口退税业务/出口退税申报/退税申报自检 | [apis/304379455.json](apis/304379455.json) |
 | POST | `/v2/ckts/loadSelfCheckFeedback` | 出口退税自检反馈查询 | 进出口退税业务/出口退税申报/出口退税申报自检反馈 | [apis/308725729.json](apis/308725729.json) |
@@ -547,13 +685,13 @@
 | POST | `/v2/ckts/getAuditTaskListResult` | 出口退税获取审核任务清单结果查询 | 进出口退税业务/出口退税申报/获取审核结果清单 | [apis/329683182.json](apis/329683182.json) |
 | POST | `/v2/ckts/downloadSbForm` | 出口退税申报表下载 | 进出口退税业务/出口退税申报/出口退税申报表下载 | [apis/329683183.json](apis/329683183.json) |
 | POST | `/v2/ckts/getDownloadSbForm` | 出口退税申报表下载结果 | 进出口退税业务/出口退税申报/出口退税申报表下载 | [apis/329683184.json](apis/329683184.json) |
+| POST | `/v2/ckts/queryCktsInvoice` | 出口退税发票状态查询 | 进出口退税业务/出口退税申报/出口退税发票状态查询 | [apis/484773331.json](apis/484773331.json) |
+| POST | `/v2/ckts/getCktsInvoiceResult` | 出口退税发票状态查询结果 | 进出口退税业务/出口退税申报/出口退税发票状态查询 | [apis/484773332.json](apis/484773332.json) |
 | POST | `/v2/ckts/attachedInformationUpload` | 出口退税附列资料上传 | 进出口退税业务/出口退税申报/附列资料上传 | [apis/329683185.json](apis/329683185.json) |
 | POST | `/v2/ckts/getAttachedInformationUpload` | 出口退税附列资料上传结果 | 进出口退税业务/出口退税申报/附列资料上传 | [apis/329683186.json](apis/329683186.json) |
 | POST | `/v2/ckts/cancelSbForm` | 出口退税申报作废 | 进出口退税业务/出口退税申报/出口退税申报作废 | [apis/329683188.json](apis/329683188.json) |
 | POST | `/v2/ckts/getCancelSbForm` | 出口退税申报作废结果 | 进出口退税业务/出口退税申报/出口退税申报作废 | [apis/329683189.json](apis/329683189.json) |
-| POST | `/v2/ckts/queryCktsInvoice` | 出口退税发票状态查询 | 进出口退税业务/出口退税申报/出口退税发票状态查询 | [apis/484773331.json](apis/484773331.json) |
-| POST | `/v2/ckts/getCktsInvoiceResult` | 出口退税发票状态查询结果 | 进出口退税业务/出口退税申报/出口退税发票状态查询 | [apis/484773332.json](apis/484773332.json) |
-| POST | `/v2/ckts/syncRefundTaxLibraryQuery` | 出口退税文库查询 | 进出口退税业务/出口退税申报/退税文库查询 | [apis/329683187.json](apis/329683187.json) |
+| POST | `/v2/ckts/refundTaxLibraryQuery` | 出口退税文库查询 | 进出口退税业务/出口退税申报/退税文库查询 | [apis/329683187.json](apis/329683187.json) |
 | POST | `/地址联系技术支持配置` | 获取采集状态-回调通知 | 数据业务/企业数据采集/回调接口 | [apis/199784772.json](apis/199784772.json) |
 | POST | `/地址联系技术支持配置` | 采集任务（其他）-回调通知 | 数据业务/企业数据采集/回调接口 | [apis/302460635.json](apis/302460635.json) |
 | POST | `/v2/collect/beginFinTask` | 发起企业数据采集 | 数据业务/企业数据采集/发起企业数据采集 | [apis/148769453.json](apis/148769453.json) |
@@ -651,6 +789,7 @@
 | POST | `/v2/public/login/zc/checkAccount` | 账密检查接口 | 登录业务（旧版）/自持模式登录 | [apis/248736646.json](apis/248736646.json) |
 | POST | `/v2/public/login/zc/checkCache` | 校验税局缓存是否有效多合一 | 登录业务（旧版）/自持模式登录 | [apis/397381029.json](apis/397381029.json) |
 | POST | `/v2/public/login/recoveryLogin` | 停用账号启用 | 登录业务（旧版）/登录公共 | [apis/93911862.json](apis/93911862.json) |
+| POST | `/v2/invoice/cy/zzsfpCy` | 增值税发票查验 | V1.0 | [apis/546783275.json](apis/546783275.json) |
 
 ## Docs
 
@@ -679,16 +818,16 @@
 | 简介 | 产品订购 | [docs/5110463.json](docs/5110463.json) |
 | 地区代码 | 产品订购/附录 | [docs/2246773.json](docs/2246773.json) |
 | 产品码 | 产品订购/附录 | [docs/5110490.json](docs/5110490.json) |
-| 简介 | 登录业务（新） | [docs/7967874.json](docs/7967874.json) |
 | 登录-常见问题 | 登录业务（新） | [docs/8788998.json](docs/8788998.json) |
+| 简介 | 登录业务（新） | [docs/7967874.json](docs/7967874.json) |
 | 附录 | 登录业务（新） | [docs/7967877.json](docs/7967877.json) |
 | 简介 | 登录业务（新）/登录管理/验证码登录 | [docs/8513442.json](docs/8513442.json) |
 | 简介 | 登录业务（新）/登录管理/扫码登录 | [docs/8513566.json](docs/8513566.json) |
 | 简介 | 登录业务（新）/涉税专业服务 | [docs/9417314.json](docs/9417314.json) |
 | 涉税专业服务附录 | 登录业务（新）/涉税专业服务 | [docs/9367122.json](docs/9367122.json) |
-| 办税助手-常见问题 | 办税助手 | [docs/9398692.json](docs/9398692.json) |
-| 办税小号申请和操作全流程指引 | 办税小号业务 | [docs/2906513.json](docs/2906513.json) |
-| 办税小号-常见问题 | 办税小号业务 | [docs/2857028.json](docs/2857028.json) |
+| 办税助手-常见问题 | 办税客户端助手 | [docs/9398692.json](docs/9398692.json) |
+| 办税安全助手-申请和操作全流程指引 | 办税安全助手 | [docs/2906513.json](docs/2906513.json) |
+| 办税安全助手-常见问题 | 办税安全助手 | [docs/2857028.json](docs/2857028.json) |
 | 简介 | 国内发票业务 | [docs/4433600.json](docs/4433600.json) |
 | 简介-对接指引 | 国内发票业务/票据查验 | [docs/9506328.json](docs/9506328.json) |
 | 查验-常见问题 | 国内发票业务/票据查验 | [docs/8790153.json](docs/8790153.json) |
@@ -700,14 +839,17 @@
 | 识别-业务码表 | 国内发票业务/票据识别 | [docs/8832103.json](docs/8832103.json) |
 | 识别-CODE码表 | 国内发票业务/票据识别 | [docs/9538703.json](docs/9538703.json) |
 | 识别-发票票样 | 国内发票业务/票据识别 | [docs/2857056.json](docs/2857056.json) |
+| 简介-对接指引 | 国内发票业务/数电开票 | [docs/9596203.json](docs/9596203.json) |
+| 开票-业务码表 | 国内发票业务/数电开票 | [docs/9651490.json](docs/9651490.json) |
+| 开票-CODE码表 | 国内发票业务/数电开票 | [docs/9596199.json](docs/9596199.json) |
+| 开票-接入示例 | 国内发票业务/数电开票 | [docs/2815824.json](docs/2815824.json) |
 | 数电开票-常见问题 | 国内发票业务/数电开票 | [docs/8829378.json](docs/8829378.json) |
-| 简介 | 国内发票业务/数电开票/说明 | [docs/2815824.json](docs/2815824.json) |
-| 接入指引 | 国内发票业务/数电开票/说明 | [docs/4533173.json](docs/4533173.json) |
-| 特定要素类型 | 国内发票业务/数电开票/说明 | [docs/8256394.json](docs/8256394.json) |
-| 差额征税-申报项目说明 | 国内发票业务/数电开票/说明 | [docs/9026578.json](docs/9026578.json) |
-| 电池消费税商品编码说明 | 国内发票业务/数电开票/说明 | [docs/9419949.json](docs/9419949.json) |
+| 特定要素类型 | 国内发票业务/数电开票/开票业务附录 | [docs/8256394.json](docs/8256394.json) |
+| 差额征税-申报项目说明 | 国内发票业务/数电开票/开票业务附录 | [docs/9026578.json](docs/9026578.json) |
+| 电池消费税商品编码说明 | 国内发票业务/数电开票/开票业务附录 | [docs/9419949.json](docs/9419949.json) |
 | 简介-对接指引 | 国内发票业务/发票认证 | [docs/9596254.json](docs/9596254.json) |
 | 认证-常见问题 | 国内发票业务/发票认证 | [docs/8829379.json](docs/8829379.json) |
+| 认证-业务码表 | 国内发票业务/发票认证 | [docs/9572222.json](docs/9572222.json) |
 | 业务流程 | 国内发票业务/发票认证 | [docs/2189138.json](docs/2189138.json) |
 | 简介 | 国内发票业务/发票认证/电票平台-异步认证/托管模式认证/农产品加计扣除勾选 | [docs/5053438.json](docs/5053438.json) |
 | 简介-对接指引 | 国内发票业务/发票归集 | [docs/2179910.json](docs/2179910.json) |
@@ -724,20 +866,31 @@
 | 入账-常见问题 | 国内发票业务/发票入账 | [docs/8829382.json](docs/8829382.json) |
 | 发票附录 | 国内发票业务/发票附录 | [docs/2189114.json](docs/2189114.json) |
 | 数电票号码规则 | 国内发票业务/发票附录 | [docs/3726002.json](docs/3726002.json) |
+| 简介-对接指引 | 海外发票业务/海外发票查验 | [docs/9640212.json](docs/9640212.json) |
+| MY（马来西亚）发票查验参数 | 海外发票业务/海外发票查验/各国家查验参数 | [docs/9565415.json](docs/9565415.json) |
 | 简介-对接指引 | 国内申报业务/企业税申报 | [docs/2168925.json](docs/2168925.json) |
+| 支持能力汇总 | 国内申报业务/企业税申报 | [docs/9740955.json](docs/9740955.json) |
 | 企业税-常见问题 | 国内申报业务/企业税申报 | [docs/8790154.json](docs/8790154.json) |
 | 企业税-CODE码表 | 国内申报业务/企业税申报 | [docs/9587290.json](docs/9587290.json) |
-| 财产行为税对接指引 | 国内申报业务/企业税申报 | [docs/9489649.json](docs/9489649.json) |
+| 业务弹框对接流程 | 国内申报业务/企业税申报/各税种申报流程对接指引 | [docs/9042785.json](docs/9042785.json) |
+| 财产行为税对接指引 | 国内申报业务/企业税申报/各税种申报流程对接指引 | [docs/9489649.json](docs/9489649.json) |
+| 代扣代缴申报对接流程 | 国内申报业务/企业税申报/各税种申报流程对接指引 | [docs/9741354.json](docs/9741354.json) |
+| 异地业务对接流程 （账户中心-跨区域切换&特定主体登录） | 国内申报业务/企业税申报/各税种申报流程对接指引 | [docs/9741415.json](docs/9741415.json) |
+| 重点税源流程对接 | 国内申报业务/企业税申报/各税种申报流程对接指引 | [docs/9741416.json](docs/9741416.json) |
 | 上传excel文件常见填写规则 | 国内申报业务/企业税申报/上传报文/excel规则及部分参数业务说明 | [docs/5657593.json](docs/5657593.json) |
 | 上传申报报文规则说明 | 国内申报业务/企业税申报/上传报文/excel规则及部分参数业务说明 | [docs/5679771.json](docs/5679771.json) |
 | 申报 缴款部分请求业务参数说明 | 国内申报业务/企业税申报/上传报文/excel规则及部分参数业务说明 | [docs/5679774.json](docs/5679774.json) |
+| 简介 | 国内申报业务/企业税申报/企业信息 | [docs/2150451.json](docs/2150451.json) |
+| 简介 | 国内申报业务/企业税申报/企业信息/企业信息查询 | [docs/9741898.json](docs/9741898.json) |
+| 简介 | 国内申报业务/企业税申报/企业信息/新版增值税版本升级查询 | [docs/9741865.json](docs/9741865.json) |
+| 简介 | 国内申报业务/企业税申报/企业信息/跨区域事项管理查询 | [docs/9741864.json](docs/9741864.json) |
 | 简介 | 国内申报业务/企业税申报/应申报清册条目 | [docs/2169150.json](docs/2169150.json) |
 | 简介 | 国内申报业务/企业税申报/上传税报报表数据及申报 | [docs/2228019.json](docs/2228019.json) |
 | 支持上传excel申报税种的模版下载 | 国内申报业务/企业税申报/上传税报报表数据及申报 | [docs/8925533.json](docs/8925533.json) |
-| 业务弹框对接流程 | 国内申报业务/企业税申报/上传税报报表数据及申报 | [docs/9042785.json](docs/9042785.json) |
-| 申报不同业务对接流程 | 国内申报业务/企业税申报/上传税报报表数据及申报 | [docs/7747562.json](docs/7747562.json) |
 | 简介 | 国内申报业务/企业税申报/上传财报报表数据及申报 | [docs/2175638.json](docs/2175638.json) |
 | 简介 | 国内申报业务/企业税申报/申报初始化 | [docs/2169151.json](docs/2169151.json) |
+| 不同税种一些特殊场景获取指引 | 国内申报业务/企业税申报/申报初始化 | [docs/9853061.json](docs/9853061.json) |
+| 简介 | 国内申报业务/企业税申报/代理出口企业受托出口情况 | [docs/9872202.json](docs/9872202.json) |
 | 简介 | 国内申报业务/企业税申报/获取税局申报状态 | [docs/8385154.json](docs/8385154.json) |
 | 简介 | 国内申报业务/企业税申报/申报提交（未维护） | [docs/2178265.json](docs/2178265.json) |
 | 简介 | 国内申报业务/企业税申报/更正申报 | [docs/5640387.json](docs/5640387.json) |
@@ -766,6 +919,7 @@
 | xfsData(消费税报文) | 国内申报业务/企业税申报/各税种申报表报文 | [docs/2220886.json](docs/2220886.json) |
 | fcsData(房产税报文) | 国内申报业务/企业税申报/各税种申报表报文 | [docs/2220902.json](docs/2220902.json) |
 | hbsData(环境保护税报文) | 国内申报业务/企业税申报/各税种申报表报文 | [docs/2220895.json](docs/2220895.json) |
+| hbsAcData(环境保护税按次报文) | 国内申报业务/企业税申报/各税种申报表报文 | [docs/9866289.json](docs/9866289.json) |
 | cztdsData(城镇土地使用税报文) | 国内申报业务/企业税申报/各税种申报表报文 | [docs/2220925.json](docs/2220925.json) |
 | zysData(资源税税报文) | 国内申报业务/企业税申报/各税种申报表报文 | [docs/2220938.json](docs/2220938.json) |
 | szyData(水资源报文) | 国内申报业务/企业税申报/各税种申报表报文 | [docs/2220943.json](docs/2220943.json) |
@@ -784,7 +938,7 @@
 | glywData(企业年度关联业务往来报告表) | 国内申报业务/企业税申报/各税种申报表报文 | [docs/2615704.json](docs/2615704.json) |
 | jthbData(企业集团合并财务报表)  | 国内申报业务/企业税申报/各税种申报表报文 | [docs/4349096.json](docs/4349096.json) |
 | ccxwshbData（财产行为税合并纳税申报（房土）） | 国内申报业务/企业税申报/各税种申报表报文 | [docs/3356049.json](docs/3356049.json) |
-| cbnbData(财务报表年报文件上传报文) | 国内申报业务/企业税申报/各税种申报表报文 | [docs/3898778.json](docs/3898778.json) |
+| cbnbData(财务报表年报文件上传报文)--已废弃无需对接 | 国内申报业务/企业税申报/各税种申报表报文 | [docs/3898778.json](docs/3898778.json) |
 | zdsyData重点税源报文 | 国内申报业务/企业税申报/各税种申报表报文 | [docs/5069199.json](docs/5069199.json) |
 | ccsData(车船税报文） | 国内申报业务/企业税申报/各税种申报表报文 | [docs/5217199.json](docs/5217199.json) |
 | 简易申报报文 | 国内申报业务/企业税申报/各税种申报表报文 | [docs/5261398.json](docs/5261398.json) |
@@ -793,8 +947,8 @@
 | sdsDkdjData企业所得税(代扣代缴)报文 | 国内申报业务/企业税申报/各税种申报表报文 | [docs/6467760.json](docs/6467760.json) |
 | zzsDkdjData增值税代扣代缴、代收代缴税款报告表报文 | 国内申报业务/企业税申报/各税种申报表报文 | [docs/6467790.json](docs/6467790.json) |
 | xgmDqdeData(小规模定期定额申报)  | 国内申报业务/企业税申报/各税种申报表报文 | [docs/8394533.json](docs/8394533.json) |
-| 初始化数据说明 | 国内申报业务/企业税申报/各税种申报表报文 | [docs/9358821.json](docs/9358821.json) |
 | 2026增值税报文 | 国内申报业务/企业税申报/各税种申报表报文/2026新版增值税 | [docs/9285610.json](docs/9285610.json) |
+| 初始化数据说明 | 国内申报业务/企业税申报/各税种申报表报文/2026新版增值税 | [docs/9358821.json](docs/9358821.json) |
 | 增值税及附加税费申报表业务信息表 | 国内申报业务/企业税申报/各税种申报表报文/2026新版增值税 | [docs/9288198.json](docs/9288198.json) |
 | 增值税及附加税费申报表主表 | 国内申报业务/企业税申报/各税种申报表报文/2026新版增值税 | [docs/9288215.json](docs/9288215.json) |
 | 附列资料（一）本期销售情况明细表 | 国内申报业务/企业税申报/各税种申报表报文/2026新版增值税 | [docs/9288269.json](docs/9288269.json) |
@@ -807,13 +961,17 @@
 | 增值税减免税申报明细表（减税、免税） | 国内申报业务/企业税申报/各税种申报表报文/2026新版增值税 | [docs/9288567.json](docs/9288567.json) |
 | 附加税费情况表（一般纳税人适用） | 国内申报业务/企业税申报/各税种申报表报文/2026新版增值税 | [docs/9288585.json](docs/9288585.json) |
 | 附加税费情况表（小规模纳税人适用） | 国内申报业务/企业税申报/各税种申报表报文/2026新版增值税 | [docs/9288555.json](docs/9288555.json) |
-| 增值税码表 | 国内申报业务/企业税申报/各税种申报表报文/2026新版增值税 | [docs/9285645.json](docs/9285645.json) |
-| 农产品初始化檔案 | 国内申报业务/企业税申报/各税种申报表报文/2026新版增值税 | [docs/9567604.json](docs/9567604.json) |
-| 农产品核定扣除增值税进项税额计算表（汇总表） | 国内申报业务/企业税申报/各税种申报表报文/2026新版增值税/农产品 | [docs/9559252.json](docs/9559252.json) |
-| 购进农产品用于生产经营且不构成货物实体核定农产品增值税进项税额计算表 | 国内申报业务/企业税申报/各税种申报表报文/2026新版增值税/农产品 | [docs/9559309.json](docs/9559309.json) |
-| 成本法核定农产品增值税进项税额计算表 | 国内申报业务/企业税申报/各税种申报表报文/2026新版增值税/农产品 | [docs/9559300.json](docs/9559300.json) |
-| 投入产出法核定农产品增值税进项税额计算表 | 国内申报业务/企业税申报/各税种申报表报文/2026新版增值税/农产品 | [docs/9559308.json](docs/9559308.json) |
-| 购进农产品直接销售核定农产品增值税进项税额计算表 | 国内申报业务/企业税申报/各税种申报表报文/2026新版增值税/农产品 | [docs/9559336.json](docs/9559336.json) |
+| 汇总纳税企业通用传递单 | 国内申报业务/企业税申报/各税种申报表报文/2026新版增值税 | [docs/9700690.json](docs/9700690.json) |
+| 农产品名称初始化返回节点 | 国内申报业务/企业税申报/各税种申报表报文/2026新版增值税 | [docs/9567604.json](docs/9567604.json) |
+| 成品油相关报文 | 国内申报业务/企业税申报/各税种申报表报文/2026新版增值税 | [docs/9774299.json](docs/9774299.json) |
+| 汇总纳税分配表相关报文 | 国内申报业务/企业税申报/各税种申报表报文/2026新版增值税 | [docs/9848976.json](docs/9848976.json) |
+| 本年累计数查询 | 国内申报业务/企业税申报/各税种申报表报文/2026新版增值税 | [docs/9572034.json](docs/9572034.json) |
+| 农产品核定扣除增值税进项税额计算表（汇总表） | 国内申报业务/企业税申报/各税种申报表报文/2026新版增值税/农产品5张表单申报上传报文 | [docs/9559252.json](docs/9559252.json) |
+| 购进农产品用于生产经营且不构成货物实体核定农产品增值税进项税额计算表 | 国内申报业务/企业税申报/各税种申报表报文/2026新版增值税/农产品5张表单申报上传报文 | [docs/9559309.json](docs/9559309.json) |
+| 成本法核定农产品增值税进项税额计算表 | 国内申报业务/企业税申报/各税种申报表报文/2026新版增值税/农产品5张表单申报上传报文 | [docs/9559300.json](docs/9559300.json) |
+| 投入产出法核定农产品增值税进项税额计算表 | 国内申报业务/企业税申报/各税种申报表报文/2026新版增值税/农产品5张表单申报上传报文 | [docs/9559308.json](docs/9559308.json) |
+| 购进农产品直接销售核定农产品增值税进项税额计算表 | 国内申报业务/企业税申报/各税种申报表报文/2026新版增值税/农产品5张表单申报上传报文 | [docs/9559336.json](docs/9559336.json) |
+| 增值税码表 | 国内申报业务/企业税申报/各税种申报表报文/2026新版增值税/码表 | [docs/9285645.json](docs/9285645.json) |
 | 101纳税申报企业类型 | 国内申报业务/企业税申报/各税种申报表报文/汇算清缴报文结构/码表汇总 | [docs/7835500.json](docs/7835500.json) |
 | 105所属国民经济行业 | 国内申报业务/企业税申报/各税种申报表报文/汇算清缴报文结构/码表汇总 | [docs/7834899.json](docs/7834899.json) |
 | 信息表-107适用会计准则或会计制度 | 国内申报业务/企业税申报/各税种申报表报文/汇算清缴报文结构/码表汇总 | [docs/7835396.json](docs/7835396.json) |
@@ -861,16 +1019,20 @@
 | 重点税源附录 | 国内申报业务/企业税申报/申报相关字段码表汇总 | [docs/4935070.json](docs/4935070.json) |
 | 减免性质代码码表 | 国内申报业务/企业税申报/申报相关字段码表汇总 | [docs/4886154.json](docs/4886154.json) |
 | 企业所得税预缴优惠事项码表 | 国内申报业务/企业税申报/申报相关字段码表汇总 | [docs/9343572.json](docs/9343572.json) |
+| 简介 | 国内申报业务/申报增值产品 | [docs/9543012.json](docs/9543012.json) |
+| 简介-对接指引 | 国内申报业务/申报增值产品/未开具发票扣除凭证清单 | [docs/9676791.json](docs/9676791.json) |
 | 简介-对接指引 | 国内申报业务/个税申报 | [docs/5982787.json](docs/5982787.json) |
 | 个税-常见问题 | 国内申报业务/个税申报 | [docs/8790158.json](docs/8790158.json) |
 | 个税-业务码表 | 国内申报业务/个税申报 | [docs/5750636.json](docs/5750636.json) |
 | 个税-CODE码表 | 国内申报业务/个税申报 | [docs/9458567.json](docs/9458567.json) |
+| 上传客户端本地db文件-说明指引 | 国内申报业务/个税申报/个税代扣代缴/个税备份文件 | [docs/9867374.json](docs/9867374.json) |
 | 简介-对接指引 | 国内申报业务/社保费申报 | [docs/7617289.json](docs/7617289.json) |
 | 社保-常见问题 | 国内申报业务/社保费申报 | [docs/8790159.json](docs/8790159.json) |
 | 社保-业务码表 | 国内申报业务/社保费申报 | [docs/8468093.json](docs/8468093.json) |
 | 社保-CODE码表 | 国内申报业务/社保费申报 | [docs/9538685.json](docs/9538685.json) |
 | 简介-对接指引 | 国内申报业务/社保费申报/ 广东社保业务 | [docs/9449991.json](docs/9449991.json) |
 | 广东社保-业务码表 | 国内申报业务/社保费申报/ 广东社保业务 | [docs/9167871.json](docs/9167871.json) |
+| 简介-对接指引 | 国内申报业务/社保费申报/青岛社保 | [docs/9844958.json](docs/9844958.json) |
 | 简介-对接指引 | 国内申报业务/工商年报申报 | [docs/8392815.json](docs/8392815.json) |
 | 工商年报-常见问题 | 国内申报业务/工商年报申报 | [docs/8790160.json](docs/8790160.json) |
 | 工商年报-CODE码表 | 国内申报业务/工商年报申报 | [docs/9592400.json](docs/9592400.json) |
@@ -894,20 +1056,21 @@
 | 深圳附录 | 国内申报业务/工商年报申报/工商年报-业务表单 | [docs/8958827.json](docs/8958827.json) |
 | 深圳个体户表单 | 国内申报业务/工商年报申报/工商年报-业务表单 | [docs/8965592.json](docs/8965592.json) |
 | 深圳表单 | 国内申报业务/工商年报申报/工商年报-业务表单 | [docs/8965596.json](docs/8965596.json) |
-| 简介-对接指引 | 进出口退税业务/进出口报关单 | [docs/7231909.json](docs/7231909.json) |
-| 关单-常见问题 | 进出口退税业务/进出口报关单 | [docs/8790155.json](docs/8790155.json) |
-| 关单-业务码表 | 进出口退税业务/进出口报关单 | [docs/7807607.json](docs/7807607.json) |
+| 简介对接指引 | 国内申报业务/互联网平台增值税代办 | [docs/9801182.json](docs/9801182.json) |
+| 简介-对接指引 | 自然人业务/自然人-增值税代扣代缴申报 | [docs/9794100.json](docs/9794100.json) |
+| 自然人-增值税代扣代缴申报-常见问题 | 自然人业务/自然人-增值税代扣代缴申报 | [docs/9815894.json](docs/9815894.json) |
 | 简介-对接指引 | 进出口退税业务/出口退税申报 | [docs/7182862.json](docs/7182862.json) |
 | 退税-常见问题 | 进出口退税业务/出口退税申报 | [docs/9502117.json](docs/9502117.json) |
-| 退税申报-码表集合 | 进出口退税业务/出口退税申报/退税-业务码表 | [docs/7151341.json](docs/7151341.json) |
-| 出口退税审核进度说明 | 进出口退税业务/出口退税申报/退税-业务码表 | [docs/7151343.json](docs/7151343.json) |
-| 自检申请上传的业务报文说明 | 进出口退税业务/出口退税申报/退税-业务码表 | [docs/6799230.json](docs/6799230.json) |
-| 自检反馈查询结果返回参数说明 | 进出口退税业务/出口退税申报/退税-业务码表 | [docs/8019425.json](docs/8019425.json) |
-| 获取审核结果清单说明 | 进出口退税业务/出口退税申报/退税-业务码表 | [docs/8817935.json](docs/8817935.json) |
+| 退税申报-码表集合 | 进出口退税业务/出口退税申报 | [docs/7151341.json](docs/7151341.json) |
+| 自检申请上传的业务报文说明 | 进出口退税业务/出口退税申报/退税申报自检 | [docs/6799230.json](docs/6799230.json) |
+| 自检反馈查询结果返回报文说明 | 进出口退税业务/出口退税申报/出口退税申报自检反馈 | [docs/8019425.json](docs/8019425.json) |
+| 出口退税审核进度返回结果报文说明 | 进出口退税业务/出口退税申报/审核进度查询 | [docs/7151343.json](docs/7151343.json) |
+| 获取审核结果清单返回结果报文说明 | 进出口退税业务/出口退税申报/获取审核结果清单 | [docs/8817935.json](docs/8817935.json) |
 | 简介-对接指引 | 数据业务/企业数据采集 | [docs/2990560.json](docs/2990560.json) |
 | 企业数据采集-常见问题 | 数据业务/企业数据采集 | [docs/8832091.json](docs/8832091.json) |
+| 支持能力汇总 | 数据业务/企业数据采集 | [docs/9746507.json](docs/9746507.json) |
+| 解析表结构详情附录 | 数据业务/企业数据采集/业务码表 | [docs/4223483.json](docs/4223483.json) |
 | 企业数据采集公共附录 | 数据业务/企业数据采集/业务码表 | [docs/3017220.json](docs/3017220.json) |
-| 解析表结构详情附录 | 数据业务/企业数据采集/发起企业数据采集 | [docs/4223483.json](docs/4223483.json) |
 | 企业商务查询-常见问题 | 数据业务/企业商事查询 | [docs/8832096.json](docs/8832096.json) |
 | 地区码 | 数据业务/企业商事查询/业务码表 | [docs/6136969.json](docs/6136969.json) |
 | 简介-对接指引 | 风控报告 | [docs/8289942.json](docs/8289942.json) |
@@ -917,6 +1080,9 @@
 | 简介-对接指引 | 法规库 | [docs/9592416.json](docs/9592416.json) |
 | 法规库-业务码表 | 法规库 | [docs/9592424.json](docs/9592424.json) |
 | 法规库-CODE码表 | 法规库 | [docs/9592472.json](docs/9592472.json) |
+| 2026年12月发布内容 | 版本发布/发票产品升级说明 | [docs/9872492.json](docs/9872492.json) |
+| 2026年11月发布内容 | 版本发布/发票产品升级说明 | [docs/9762546.json](docs/9762546.json) |
+| 2026年10月发布内容 | 版本发布/发票产品升级说明 | [docs/9627270.json](docs/9627270.json) |
 | 2026年9月发布内容 | 版本发布/发票产品升级说明 | [docs/9522414.json](docs/9522414.json) |
 | 2026年8月发布内容 | 版本发布/发票产品升级说明 | [docs/9402355.json](docs/9402355.json) |
 | 2026年7月发布内容 | 版本发布/发票产品升级说明 | [docs/9258045.json](docs/9258045.json) |
@@ -946,6 +1112,9 @@
 | 2025年10月发布内容 | 版本发布/发票产品升级说明/历史发布记录 | [docs/7611946.json](docs/7611946.json) |
 | 2025年11月发布内容 | 版本发布/发票产品升级说明/历史发布记录 | [docs/7769636.json](docs/7769636.json) |
 | 2025年12月发布内容 | 版本发布/发票产品升级说明/历史发布记录 | [docs/7972422.json](docs/7972422.json) |
+| 2026年12月发布内容 | 版本发布/企业税申报升级说明 | [docs/9872077.json](docs/9872077.json) |
+| 2026年11月发布内容 | 版本发布/企业税申报升级说明 | [docs/9759005.json](docs/9759005.json) |
+| 2026年10月发布内容 | 版本发布/企业税申报升级说明 | [docs/9647497.json](docs/9647497.json) |
 | 2026年9月发布内容 | 版本发布/企业税申报升级说明 | [docs/9533345.json](docs/9533345.json) |
 | 2026年8月发布内容 | 版本发布/企业税申报升级说明 | [docs/9403005.json](docs/9403005.json) |
 | 2026年7月发布内容 | 版本发布/企业税申报升级说明 | [docs/9278496.json](docs/9278496.json) |
@@ -975,6 +1144,8 @@
 | 2024年7月发布内容 | 版本发布/企业税申报升级说明 | [docs/4888118.json](docs/4888118.json) |
 | 2024年6月发布内容 | 版本发布/企业税申报升级说明 | [docs/4635764.json](docs/4635764.json) |
 | 2024年5月发布内容 | 版本发布/企业税申报升级说明 | [docs/4462988.json](docs/4462988.json) |
+| 2026年11月发布内容 | 版本发布/企业数据采集升级说明 | [docs/9766604.json](docs/9766604.json) |
+| 2026年10月发布内容 | 版本发布/企业数据采集升级说明 | [docs/9647875.json](docs/9647875.json) |
 | 2026年8月发布内容 | 版本发布/企业数据采集升级说明 | [docs/9403824.json](docs/9403824.json) |
 | 2026年7月发布内容 | 版本发布/企业数据采集升级说明 | [docs/9278935.json](docs/9278935.json) |
 | 2026年6月发布内容 | 版本发布/企业数据采集升级说明 | [docs/9116046.json](docs/9116046.json) |
@@ -988,6 +1159,8 @@
 | 2025年4月发布内容 | 版本发布/企业数据采集升级说明 | [docs/6597887.json](docs/6597887.json) |
 | 2025年3月发布的内容 | 版本发布/企业数据采集升级说明 | [docs/6376913.json](docs/6376913.json) |
 | 2025年2月发布内容 | 版本发布/企业数据采集升级说明 | [docs/6138920.json](docs/6138920.json) |
+| 2026年11月发版内容 | 版本发布/个税升级说明 | [docs/9781432.json](docs/9781432.json) |
+| 2026年10月发版内容 | 版本发布/个税升级说明 | [docs/9648182.json](docs/9648182.json) |
 | 2026年9月发版内容 | 版本发布/个税升级说明 | [docs/9532009.json](docs/9532009.json) |
 | 2026年8月发版内容 | 版本发布/个税升级说明 | [docs/9405974.json](docs/9405974.json) |
 |   2026年7月发版内容 | 版本发布/个税升级说明 | [docs/9274903.json](docs/9274903.json) |
@@ -1008,6 +1181,8 @@
 | 2025年4月发布内容 | 版本发布/个税升级说明 | [docs/6604512.json](docs/6604512.json) |
 | 2025年3月发布内容 | 版本发布/个税升级说明 | [docs/6363320.json](docs/6363320.json) |
 | 2025年2月发布内容  | 版本发布/个税升级说明 | [docs/6138953.json](docs/6138953.json) |
+| 2026年11月发版内容 | 版本发布/社保升级说明 | [docs/9781643.json](docs/9781643.json) |
+| 2026年10月发版内容 | 版本发布/社保升级说明 | [docs/9652660.json](docs/9652660.json) |
 | 2026年9月发版内容 | 版本发布/社保升级说明 | [docs/9532737.json](docs/9532737.json) |
 |   2026年8月发版内容 | 版本发布/社保升级说明 | [docs/9406088.json](docs/9406088.json) |
 |   2026年7月发版内容 | 版本发布/社保升级说明 | [docs/9279278.json](docs/9279278.json) |
@@ -1030,6 +1205,8 @@
 | 2025年4月发布内容 | 版本发布/企业商事查询升级说明 | [docs/6598732.json](docs/6598732.json) |
 | 2025年3月发布内容 | 版本发布/企业商事查询升级说明 | [docs/6372493.json](docs/6372493.json) |
 | 2025年2月发布内容 | 版本发布/企业商事查询升级说明 | [docs/6138967.json](docs/6138967.json) |
+| 2026年11月发布内容 | 版本发布/平台产品升级说明 | [docs/9711807.json](docs/9711807.json) |
+| 2026年10月发布内容 | 版本发布/平台产品升级说明 | [docs/9652807.json](docs/9652807.json) |
 | 2026年9月发布内容  | 版本发布/平台产品升级说明 | [docs/9533372.json](docs/9533372.json) |
 | 2026年8月发布内容 | 版本发布/平台产品升级说明 | [docs/9370218.json](docs/9370218.json) |
 | 2026年7月发布内容 | 版本发布/平台产品升级说明 | [docs/9279449.json](docs/9279449.json) |

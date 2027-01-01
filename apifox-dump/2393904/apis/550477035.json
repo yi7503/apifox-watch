@@ -1,0 +1,242 @@
+{
+  "id": 550477035,
+  "name": "查询报关随附单据",
+  "type": "http",
+  "serverId": "",
+  "preProcessors": [],
+  "postProcessors": [],
+  "inheritPreProcessors": {},
+  "inheritPostProcessors": {},
+  "description": "",
+  "operationId": "getCusQueryList",
+  "sourceUrl": "",
+  "method": "post",
+  "path": "/v2/imex/getDecCusDoc",
+  "tags": [],
+  "status": "designing",
+  "requestBody": {
+    "type": "application/json",
+    "parameters": [],
+    "jsonSchema": {
+      "type": "object",
+      "x-apifox-refs": {
+        "01MAG9JZCSBKJ0SCY5WQET9Y65": {
+          "$ref": "#/definitions/338217546",
+          "x-apifox-overrides": {
+            "updateDateStart": null,
+            "updateDateEnd": null,
+            "entryId": null,
+            "declareStatus": null
+          }
+        }
+      },
+      "x-apifox-orders": [
+        "01MAG9JZCSBKJ0SCY5WQET9Y65"
+      ],
+      "properties": {}
+    },
+    "required": false,
+    "mediaType": "",
+    "examples": [
+      {
+        "name": "同步示例",
+        "value": "{\r\n    \"nsrsbh\": \"866524121000064931\",\r\n    \"queryType\": \"0\",\r\n    \"collectDateStart\": \"2026-12-01\",\r\n    \"collectDateEnd\": \"2026-12-31\",\r\n    \"pageNo\": 1,\r\n    \"pageSize\": 50\r\n}",
+        "mediaType": "application/json"
+      },
+      {
+        "name": "异步示例",
+        "value": "{\r\n    \"nsrsbh\": \"913205947615*****\",\r\n    \"pageNo\": 1,\r\n    \"cusCiqNo\": \"E202600019222****\",\r\n    \"pageSize\": 100,\r\n    \"queryType\": \"1\"\r\n}",
+        "mediaType": "application/json"
+      }
+    ],
+    "oasExtensions": "{}"
+  },
+  "parameters": {
+    "query": [],
+    "path": [],
+    "cookie": [],
+    "header": []
+  },
+  "commonParameters": {
+    "query": [],
+    "body": [],
+    "cookie": [],
+    "header": [
+      {
+        "name": "Content-Type"
+      },
+      {
+        "name": "access_token"
+      },
+      {
+        "name": "req_date"
+      },
+      {
+        "name": "req_sign"
+      }
+    ]
+  },
+  "auth": {},
+  "responses": [
+    {
+      "id": 152855625,
+      "name": "成功",
+      "code": 200,
+      "contentType": "json",
+      "jsonSchema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "响应码，成功为 2000",
+            "examples": [
+              "2000"
+            ]
+          },
+          "message": {
+            "type": "string",
+            "description": "响应消息",
+            "examples": [
+              "成功"
+            ]
+          },
+          "success": {
+            "type": "boolean",
+            "description": "是否成功",
+            "examples": [
+              true
+            ]
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "total": {
+                  "type": "string",
+                  "title": "个数"
+                },
+                "rows": {
+                  "type": "object",
+                  "properties": {
+                    "cusCiqNo": {
+                      "type": "string",
+                      "title": "统一编号"
+                    },
+                    "attSeqNo": {
+                      "type": "string",
+                      "title": "随附单据序号"
+                    },
+                    "attTypeCode": {
+                      "type": "string",
+                      "title": "随附单据类别代码"
+                    },
+                    "attTypeCodeName": {
+                      "type": "string",
+                      "title": "随附单据类别名称"
+                    },
+                    "attEdocld": {
+                      "type": "string",
+                      "title": "文件编号"
+                    },
+                    "attEdocNo": {
+                      "type": "string",
+                      "title": "单据编号"
+                    },
+                    "entOrigFileName": {
+                      "type": "string",
+                      "title": "上传文件名"
+                    },
+                    "gNoStr": {
+                      "type": "string",
+                      "title": "商品项目关系"
+                    },
+                    "attEdocUrl": {
+                      "type": "string",
+                      "title": "文件链接-oss"
+                    }
+                  },
+                  "x-apifox-orders": [
+                    "attSeqNo",
+                    "cusCiqNo",
+                    "attTypeCode",
+                    "attTypeCodeName",
+                    "attEdocld",
+                    "attEdocNo",
+                    "entOrigFileName",
+                    "gNoStr",
+                    "attEdocUrl"
+                  ],
+                  "title": "信息集合"
+                }
+              },
+              "x-apifox-orders": [
+                "total",
+                "rows"
+              ]
+            }
+          },
+          "timestamp": {
+            "type": "string",
+            "title": "时间"
+          },
+          "reqId": {
+            "type": "string",
+            "title": "请求ID"
+          }
+        },
+        "x-apifox-refs": {},
+        "x-apifox-orders": [
+          "code",
+          "message",
+          "success",
+          "data",
+          "timestamp",
+          "reqId"
+        ]
+      },
+      "itemSchema": {},
+      "description": "成功",
+      "mediaType": "application/json",
+      "headers": [],
+      "oasExtensions": "{}"
+    }
+  ],
+  "responseExamples": [
+    {
+      "name": "同步示例",
+      "responseId": 152855625,
+      "data": "{\r\n    \"code\": \"2000\",\r\n    \"success\": true,\r\n    \"message\": \"成功\",\r\n    \"data\": {\r\n        \"rows\": [\r\n            {\r\n                \"attEdocId\": \"2026120711042033556319\",\r\n                \"attEdocNo\": \"010100000003SW000000002033556319.pdf\",\r\n                \"attEdocUrl\": \"https://qxy-oss-robot-product.oss-cn-beijing.aliyuncs.com/5684274214211930156/01a60e2f-2176-446d-a3be-b07ee7a12171.pdf?Expires=1829570439&****\",\r\n                \"attEdocld\": \"2026120711042033556319\",\r\n                \"attSeqNo\": \"1380634231\",\r\n                \"attTypeCode\": \"00000003\",\r\n                \"attTypeCodeName\": \"提/运单\",\r\n                \"cusCiqNo\": \"E20260001032359217\",\r\n                \"entOrigFileName\": \"1.pdf\",\r\n                \"gNoStr\": \"\"\r\n            }\r\n        ],\r\n        \"total\": 5\r\n    },\r\n    \"timestamp\": \"2026-12-24 11:23:58\",\r\n    \"reqId\": \"9668790ef300184cf68c01274641e975\"\r\n}",
+      "id": "01a2a615-afcb-75ac-94ff-1752f24da346"
+    },
+    {
+      "name": "异步示例",
+      "responseId": 152855625,
+      "data": "{\r\n    \"code\": \"2000\",\r\n    \"success\": true,\r\n    \"message\": \"成功\",\r\n    \"data\": {\r\n        \"taskId\": \"56844652543*******\"\r\n    },\r\n    \"timestamp\": \"2026-12-31 12:25:18\",\r\n    \"reqId\": \"ae4f536bc2484b8f57601d1****\"\r\n}",
+      "id": "01a2caa1-4a2f-764d-918d-ad3b93babe24"
+    }
+  ],
+  "codeSamples": [],
+  "projectId": 2393904,
+  "moduleId": 306844,
+  "folderId": 102298377,
+  "ordering": 8,
+  "responsibleId": 0,
+  "commonResponseStatus": {},
+  "advancedSettings": {
+    "disabledSystemHeaders": {}
+  },
+  "customApiFields": {},
+  "oasExtensions": "{}",
+  "mockScript": {},
+  "createdAt": "2026-12-21T12:07:11.000Z",
+  "updatedAt": "2026-12-31T05:44:58.000Z",
+  "creatorId": 2118003,
+  "editorId": 2118003,
+  "creatorUserId": 2118003,
+  "editorUserId": 2118003,
+  "responseChildren": [],
+  "visibility": "INHERITED",
+  "securityScheme": {},
+  "callbacks": ""
+}

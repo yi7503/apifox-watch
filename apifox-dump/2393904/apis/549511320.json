@@ -1,0 +1,419 @@
+{
+  "id": 549511320,
+  "name": "上传客户端本地db文件反馈",
+  "type": "http",
+  "serverId": "",
+  "preProcessors": [
+    {
+      "type": "commonScript",
+      "data": [
+        408221
+      ],
+      "defaultEnable": true,
+      "enable": true,
+      "id": "F3U9NKQ-_i_d6rkm01CVT",
+      "executionTiming": "prerequest"
+    }
+  ],
+  "postProcessors": [],
+  "inheritPreProcessors": {},
+  "inheritPostProcessors": {},
+  "description": "## 接口描述\n该接口是查询任务结果。\n\n\n\n## 错误码\n\n| **错误代码** | **错误信息**\t | **解决方案**|\n| --- | --- | --- |\n| 4003 | 没有找到对应的企业！ |\n| 4002 | aggOrgId请求参数不能为空！ |",
+  "operationId": "",
+  "sourceUrl": "",
+  "method": "post",
+  "path": "/v2/iit/dbFile/getUploadFeedback",
+  "tags": [],
+  "status": "released",
+  "requestBody": {
+    "type": "application/json",
+    "parameters": [],
+    "jsonSchema": {
+      "type": "object",
+      "properties": {
+        "taskId": {
+          "type": "string",
+          "title": "任务ID"
+        }
+      },
+      "required": [
+        "taskId"
+      ],
+      "x-apifox-orders": [
+        "taskId"
+      ]
+    },
+    "required": false,
+    "mediaType": "",
+    "examples": [
+      {
+        "value": "{\r\n\t\"taskId\": \"1000000000000001304\"\r\n}",
+        "mediaType": "application/json",
+        "description": ""
+      }
+    ],
+    "oasExtensions": ""
+  },
+  "parameters": {
+    "query": [],
+    "path": [],
+    "cookie": [],
+    "header": [
+      {
+        "required": true,
+        "description": "",
+        "type": "string",
+        "id": "QC9t2uwmMc",
+        "enable": true,
+        "name": "Content-Type",
+        "sampleValue": "application/json"
+      },
+      {
+        "required": true,
+        "description": "通过调用access_token接口返回的access_token值",
+        "type": "string",
+        "id": "HDGNYv524W",
+        "enable": true,
+        "name": "access_token",
+        "sampleValue": "{{access_token}}"
+      },
+      {
+        "required": true,
+        "description": "当前时间转为的毫秒数",
+        "type": "string",
+        "id": "H0dlkTCZDB",
+        "enable": true,
+        "name": "req_date",
+        "sampleValue": "{{req_date}}"
+      },
+      {
+        "required": true,
+        "description": "签名算法得到的签名",
+        "type": "string",
+        "id": "m3kJkPvWbv",
+        "enable": true,
+        "name": "req_sign",
+        "sampleValue": "{{req_sign}}"
+      }
+    ]
+  },
+  "commonParameters": {
+    "query": [],
+    "body": [],
+    "cookie": [],
+    "header": [
+      {
+        "name": "Content-Type"
+      },
+      {
+        "name": "access_token"
+      },
+      {
+        "name": "req_date"
+      },
+      {
+        "name": "req_sign"
+      }
+    ]
+  },
+  "auth": {},
+  "responses": [
+    {
+      "id": 706611323,
+      "name": "成功",
+      "code": 200,
+      "contentType": "json",
+      "jsonSchema": {
+        "type": "object",
+        "x-apifox-refs": {},
+        "x-apifox-orders": [
+          "reqId",
+          "code",
+          "success",
+          "message",
+          "data"
+        ],
+        "properties": {
+          "code": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "title": "错误码",
+            "description": "错误码"
+          },
+          "data": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "description": "数据",
+            "items": {
+              "type": "object",
+              "x-apifox-refs": {},
+              "x-apifox-orders": [
+                "taskId",
+                "taskTypeCode",
+                "taskTypeName",
+                "taskStatus",
+                "taskStatusName",
+                "code",
+                "message",
+                "result"
+              ],
+              "required": [
+                "taskId",
+                "taskTypeCode",
+                "taskTypeName",
+                "taskStatus",
+                "taskStatusName",
+                "code",
+                "message",
+                "result"
+              ],
+              "properties": {
+                "taskId": {
+                  "type": "string",
+                  "title": "任务ID"
+                },
+                "taskTypeCode": {
+                  "type": "string",
+                  "title": "任务类型代码"
+                },
+                "taskTypeName": {
+                  "type": "string",
+                  "title": "任务类型名称"
+                },
+                "taskStatus": {
+                  "type": "string",
+                  "title": "任务执行状态",
+                  "enum": [
+                    "0",
+                    "1",
+                    "2",
+                    "3",
+                    "4"
+                  ],
+                  "x-apifox-enum": [
+                    {
+                      "value": "0",
+                      "name": "未开始",
+                      "description": ""
+                    },
+                    {
+                      "value": "1",
+                      "name": "执行中",
+                      "description": ""
+                    },
+                    {
+                      "value": "2",
+                      "name": "失败",
+                      "description": ""
+                    },
+                    {
+                      "value": "3",
+                      "name": "已完成",
+                      "description": ""
+                    },
+                    {
+                      "value": "4",
+                      "name": "撤销",
+                      "description": ""
+                    }
+                  ]
+                },
+                "taskStatusName": {
+                  "type": "string",
+                  "title": "任务执行状态名称"
+                },
+                "code": {
+                  "type": "string",
+                  "title": "任务code"
+                },
+                "message": {
+                  "type": "string",
+                  "title": "执行任务信息"
+                },
+                "result": {
+                  "title": "任务返回业务结果",
+                  "type": "object",
+                  "x-apifox-refs": {},
+                  "x-apifox-orders": [
+                    "qyxxlb",
+                    "status",
+                    "sbyy"
+                  ],
+                  "properties": {
+                    "qyxxlb": {
+                      "type": "array",
+                      "title": "企业信息列表",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "qymc": {
+                            "type": "string",
+                            "title": "企业名称"
+                          },
+                          "nsrsbh": {
+                            "type": "string",
+                            "title": "纳税人识别号"
+                          },
+                          "bmbhlb": {
+                            "type": "array",
+                            "title": "部门编号列表",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "ryzs": {
+                                  "type": "number",
+                                  "title": "人员总数"
+                                },
+                                "bmbh": {
+                                  "type": "string",
+                                  "title": "部门编号"
+                                }
+                              },
+                              "x-apifox-orders": [
+                                "ryzs",
+                                "bmbh"
+                              ]
+                            }
+                          },
+                          "ryzs": {
+                            "type": "number",
+                            "title": "人员总数"
+                          }
+                        },
+                        "x-apifox-orders": [
+                          "qymc",
+                          "nsrsbh",
+                          "bmbhlb",
+                          "ryzs"
+                        ]
+                      }
+                    },
+                    "status": {
+                      "type": "string",
+                      "title": "状态",
+                      "enum": [
+                        "1",
+                        "2",
+                        "3",
+                        "4",
+                        "5"
+                      ],
+                      "x-apifox-enum": [
+                        {
+                          "value": "1",
+                          "name": "待处理"
+                        },
+                        {
+                          "value": "2",
+                          "name": "处理中"
+                        },
+                        {
+                          "value": "3",
+                          "name": "处理成功"
+                        },
+                        {
+                          "value": "4",
+                          "name": "部分成功"
+                        },
+                        {
+                          "value": "5",
+                          "name": "失败"
+                        }
+                      ]
+                    },
+                    "sbyy": {
+                      "type": "string",
+                      "title": "失败原因"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "success": {
+            "description": "接口是否成功（是否发生业务异常）",
+            "type": "boolean",
+            "title": "是否成功标记"
+          },
+          "reqId": {
+            "description": "由服务器端生成的唯一标识，对应每次请求。排查接口异常时，可提供该字段方便定位",
+            "type": "string",
+            "title": "请求id"
+          },
+          "message": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "title": "错误信息"
+          }
+        },
+        "required": [
+          "code",
+          "success",
+          "reqId",
+          "message"
+        ]
+      },
+      "itemSchema": {},
+      "description": "",
+      "mediaType": "",
+      "headers": [],
+      "oasExtensions": ""
+    }
+  ],
+  "responseExamples": [
+    {
+      "name": "异常示例",
+      "responseId": 706611323,
+      "data": "{\n    \"code\": \"4002\",\n    \"success\": false,\n    \"message\": \"aggOrgId请求参数不能为空！\",\n    \"reqId\": \"c1543b641ff9488ab1f39a13fb198c6a\"\n}",
+      "description": "",
+      "oasKey": "",
+      "oasExtensions": "",
+      "id": 612446757
+    },
+    {
+      "name": "任务执行中",
+      "responseId": 706611323,
+      "data": "{\n    \"code\": \"4001\",\n    \"success\": false,\n    \"message\": \"1000000000000001304：当前任务执行中！\",\n    \"reqId\": \"238e301d9d8342bfa54ea0c8ced83fca\"\n}",
+      "description": "",
+      "oasKey": "",
+      "oasExtensions": "",
+      "id": 612446758
+    },
+    {
+      "name": "成功示例",
+      "responseId": 706611323,
+      "data": "{\r\n    \"code\": \"2000\",\r\n    \"success\": true,\r\n    \"message\": \"成功\",\r\n    \"data\": {\r\n        \"code\": \"2000\",\r\n        \"message\": \"操作成功\",\r\n        \"result\": {\r\n            \"sbyy\": \"\",\r\n            \"qyxxlb\": [\r\n                {\r\n                    \"nsrsbh\": \"91520390XXXXXXXXX8\",\r\n                    \"ryzs\": 3,\r\n                    \"qymc\": \"贵XXXXXXX有限责任公司\",\r\n                    \"bmbhlb\": []\r\n                }\r\n            ],\r\n            \"status\": \"1\"\r\n        },\r\n        \"taskId\": \"5684412185741372795\",\r\n        \"taskStatus\": \"3\",\r\n        \"taskStatusName\": \"执行成功\",\r\n        \"taskTypeCode\": \"gs-dbfile-upload\",\r\n        \"taskTypeName\": \"上传客户端本地db文件\"\r\n    },\r\n    \"timestamp\": \"2026-12-29 11:17:02\",\r\n    \"reqId\": \"f0a377419879de1522b2fcc14c9d364b\"\r\n}",
+      "id": "01a2bfd2-5b86-73bf-94be-98d6b6b83f03"
+    }
+  ],
+  "codeSamples": [],
+  "projectId": 2393904,
+  "moduleId": 306844,
+  "folderId": 72098083,
+  "ordering": 91,
+  "responsibleId": 0,
+  "commonResponseStatus": {},
+  "advancedSettings": {
+    "disabledSystemHeaders": {},
+    "isDefaultUrlEncoding": 1
+  },
+  "customApiFields": {},
+  "oasExtensions": "",
+  "mockScript": {},
+  "createdAt": "2026-12-17T10:22:27.000Z",
+  "updatedAt": "2026-12-30T03:05:32.000Z",
+  "creatorId": 1452584,
+  "editorId": 1452584,
+  "creatorUserId": 1452584,
+  "editorUserId": 1452584,
+  "responseChildren": [],
+  "visibility": "SHARED",
+  "securityScheme": {},
+  "callbacks": ""
+}

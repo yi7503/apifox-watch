@@ -1,0 +1,286 @@
+{
+  "id": 549319808,
+  "name": "三方协议缴款反馈",
+  "type": "http",
+  "serverId": "",
+  "preProcessors": [
+    {
+      "type": "commonScript",
+      "data": [
+        408221
+      ],
+      "defaultEnable": true,
+      "enable": true,
+      "id": "qLcq-MG84IPj9RJKJKCtk",
+      "executionTiming": "prerequest"
+    }
+  ],
+  "postProcessors": [],
+  "inheritPreProcessors": {},
+  "inheritPostProcessors": {},
+  "description": "",
+  "operationId": "",
+  "sourceUrl": "",
+  "method": "post",
+  "path": "/v2/shbxweb/qd/sfxyjkfk",
+  "tags": [],
+  "status": "released",
+  "requestBody": {
+    "type": "application/json",
+    "parameters": [],
+    "jsonSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "title": "字段信息JSON Schema",
+      "description": "定义了所需字段的结构和约束",
+      "properties": {
+        "aggOrgId": {
+          "type": "string",
+          "description": "企业ID"
+        },
+        "accountId": {
+          "type": "string",
+          "description": "账号ID，多账户场景"
+        },
+        "taskId": {
+          "type": "string",
+          "title": "任务ID"
+        }
+      },
+      "required": [
+        "aggOrgId",
+        "taskId",
+        "accountId"
+      ],
+      "additionalProperties": false,
+      "x-apifox-orders": [
+        "aggOrgId",
+        "accountId",
+        "taskId"
+      ]
+    },
+    "required": false,
+    "mediaType": "",
+    "oasExtensions": "",
+    "examples": [
+      {
+        "name": "示例 1",
+        "value": "{\n    \"aggOrgId\": \"100000123\",\n    \"accountId\": \"1001\",\n    \"taskId\": \"2321345678\"\n}",
+        "mediaType": "application/json"
+      }
+    ]
+  },
+  "parameters": {},
+  "commonParameters": {
+    "query": [],
+    "body": [],
+    "cookie": [],
+    "header": [
+      {
+        "name": "Content-Type"
+      },
+      {
+        "name": "access_token"
+      },
+      {
+        "name": "req_date"
+      },
+      {
+        "name": "req_sign"
+      }
+    ]
+  },
+  "auth": {},
+  "responses": [
+    {
+      "id": 789981527,
+      "name": "成功",
+      "code": 200,
+      "contentType": "json",
+      "jsonSchema": {
+        "type": "object",
+        "properties": {
+          "reqId": {
+            "type": "string",
+            "description": "请求唯一标识ID，用于追踪和定位请求",
+            "title": "请求唯一标识ID"
+          },
+          "code": {
+            "type": "string",
+            "description": "错误码",
+            "title": "错误码"
+          },
+          "success": {
+            "type": "boolean",
+            "description": "请求是否成功的标记，true表示成功，false表示失败",
+            "title": "请求是否成功的标记"
+          },
+          "message": {
+            "type": "string",
+            "description": "错误信息，成功时通常返回'查询成功'等提示，失败时返回具体错误原因",
+            "title": "错误信息"
+          },
+          "data": {
+            "type": "object",
+            "description": "响应数据",
+            "additionalProperties": false,
+            "properties": {
+              "taskId": {
+                "type": "string",
+                "title": "任务ID"
+              },
+              "result": {
+                "type": "object",
+                "properties": {
+                  "jflb": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "jfztdm": {
+                          "type": "string",
+                          "enum": [
+                            "1",
+                            "2"
+                          ],
+                          "description": "缴费状态代码：1：成功，2：失败"
+                        },
+                        "jfztmc": {
+                          "type": "string",
+                          "description": "缴费状态名称"
+                        },
+                        "sbyy": {
+                          "type": "string",
+                          "description": "失败原因：缴费成功时为空串"
+                        },
+                        "yzpzxh": {
+                          "type": "string",
+                          "description": "应征凭证序号"
+                        },
+                        "cbbh": {
+                          "type": "string",
+                          "description": "参保编号"
+                        },
+                        "jbjgdm": {
+                          "type": "string",
+                          "description": "经办机构代码"
+                        },
+                        "jfje": {
+                          "type": "number",
+                          "minimum": 0,
+                          "description": "缴费金额"
+                        },
+                        "gzdlsh": {
+                          "type": "string",
+                          "description": "告知单流水号"
+                        }
+                      },
+                      "x-apifox-orders": [
+                        "jfztdm",
+                        "jfztmc",
+                        "sbyy",
+                        "yzpzxh",
+                        "cbbh",
+                        "jbjgdm",
+                        "jfje",
+                        "gzdlsh"
+                      ]
+                    },
+                    "description": "缴费列表"
+                  }
+                },
+                "x-apifox-orders": [
+                  "jflb"
+                ],
+                "description": " ",
+                "title": "任务结果数据"
+              },
+              "code": {
+                "type": "string",
+                "title": "任务code"
+              },
+              "message": {
+                "type": "string",
+                "title": "信息"
+              },
+              "businessStatus": {
+                "type": "string",
+                "description": " ",
+                "title": "任务执行状态"
+              },
+              "serviceCode": {
+                "type": "string",
+                "title": "任务类型代码"
+              }
+            },
+            "x-apifox-orders": [
+              "taskId",
+              "code",
+              "serviceCode",
+              "businessStatus",
+              "message",
+              "result"
+            ],
+            "x-apifox-refs": {},
+            "required": [
+              "taskId",
+              "code",
+              "serviceCode"
+            ]
+          }
+        },
+        "required": [
+          "reqId",
+          "code",
+          "success",
+          "message"
+        ],
+        "x-apifox-orders": [
+          "reqId",
+          "code",
+          "success",
+          "message",
+          "data"
+        ]
+      },
+      "itemSchema": {},
+      "description": "",
+      "mediaType": "",
+      "headers": []
+    }
+  ],
+  "responseExamples": [
+    {
+      "name": "成功示例",
+      "responseId": 789981527,
+      "data": "{\n    \"code\": \"2000\",\n    \"reqId\": \"53ae198acf85fc\",\n    \"message\": \"成功\",\n    \"data\": {\n        \"taskId\": \"2321345678\",\n        \"code\": \"2000\",\n        \"serviceCode\": \"qdshbx-web-sfxyjk\",\n        \"businessStatus\": \"3\",\n        \"message\": \"成功\",\n        \"result\": {\n            \"jflb\": [\n                {\n                    \"jfztdm\": \"1\",\n                    \"jfztmc\": \"缴费成功\",\n                    \"sbyy\": \"\",\n                    \"yzpzxh\": \"YZ20260100000001\",\n                    \"cbbh\": \"1000123456\",\n                    \"jbjgdm\": \"110100\",\n                    \"jfje\": 38400,\n                    \"gzdlsh\": \"GD20260115000001\"\n                }\n            ]\n        }\n    },\n    \"success\": true\n}",
+      "description": "",
+      "oasKey": "",
+      "oasExtensions": "",
+      "id": 715340452
+    }
+  ],
+  "codeSamples": [],
+  "projectId": 2393904,
+  "moduleId": 306844,
+  "folderId": 101993916,
+  "ordering": 81,
+  "responsibleId": 0,
+  "commonResponseStatus": {},
+  "advancedSettings": {
+    "disabledSystemHeaders": {}
+  },
+  "customApiFields": {},
+  "oasExtensions": "",
+  "mockScript": {},
+  "createdAt": "2026-12-17T06:19:17.000Z",
+  "updatedAt": "2026-12-21T07:02:33.000Z",
+  "creatorId": 1910680,
+  "editorId": 1442097,
+  "creatorUserId": 1910680,
+  "editorUserId": 1442097,
+  "responseChildren": [],
+  "visibility": "INHERITED",
+  "securityScheme": {},
+  "callbacks": ""
+}

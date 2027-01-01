@@ -1,0 +1,180 @@
+{
+  "id": 552522984,
+  "name": "查询税编可开票信息",
+  "type": "http",
+  "serverId": "",
+  "preProcessors": [],
+  "postProcessors": [],
+  "inheritPreProcessors": {},
+  "inheritPostProcessors": {},
+  "description": "通过税编查询可开票信息",
+  "operationId": "",
+  "sourceUrl": "",
+  "method": "post",
+  "path": "/v2/invoice/qdfp/spxxSjFmxx",
+  "tags": [],
+  "status": "released",
+  "requestBody": {
+    "type": "application/json",
+    "parameters": [],
+    "jsonSchema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "操作类型",
+          "const": "spxx_fmxx"
+        },
+        "nsrsbh": {
+          "type": "string",
+          "title": "税号"
+        },
+        "data": {
+          "type": "object",
+          "properties": {},
+          "x-apifox-orders": [
+            "01MAXM4364Q3QVPYQ8PRZQBP1A"
+          ],
+          "title": "",
+          "x-apifox-refs": {
+            "01MAXM4364Q3QVPYQ8PRZQBP1A": {
+              "$ref": "#/definitions/339626082"
+            }
+          }
+        }
+      },
+      "required": [
+        "nsrsbh",
+        "data"
+      ],
+      "x-apifox-orders": [
+        "action",
+        "nsrsbh",
+        "01HMB8Z9BA6J31EXMMQB2XBBS0",
+        "data"
+      ],
+      "x-apifox-refs": {
+        "01HMB8Z9BA6J31EXMMQB2XBBS0": {
+          "$ref": "#/definitions/79273658"
+        }
+      }
+    },
+    "required": false,
+    "mediaType": "",
+    "examples": [
+      {
+        "value": "{\r\n    \"nsrsbh\": \"913***************2G\",\r\n    \"data\": {\r\n        \"sphfwssflhbbm\": \"1080120990000000000\",\r\n        \"fplxdm\": \"030\"\r\n    }\r\n}",
+        "mediaType": "application/json",
+        "description": ""
+      }
+    ],
+    "oasExtensions": ""
+  },
+  "parameters": {
+    "query": [],
+    "path": [],
+    "cookie": [],
+    "header": []
+  },
+  "commonParameters": {
+    "query": [],
+    "body": [],
+    "cookie": [],
+    "header": [
+      {
+        "name": "Content-Type"
+      },
+      {
+        "name": "access_token"
+      },
+      {
+        "name": "req_date"
+      },
+      {
+        "name": "req_sign"
+      }
+    ]
+  },
+  "auth": {},
+  "responses": [
+    {
+      "id": 339981033,
+      "name": "成功",
+      "code": 200,
+      "contentType": "json",
+      "jsonSchema": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {},
+            "x-apifox-orders": [
+              "01MAXMHPJQHXXG7YY7B8DFB0DE"
+            ],
+            "required": [],
+            "x-apifox-refs": {
+              "01MAXMHPJQHXXG7YY7B8DFB0DE": {
+                "$ref": "#/definitions/339628826"
+              }
+            }
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "x-apifox-orders": [
+          "data",
+          "01HRHB88J9Q0B7KWHNY4EC6Q9T"
+        ],
+        "x-apifox-refs": {
+          "01HRHB88J9Q0B7KWHNY4EC6Q9T": {
+            "$ref": "#/definitions/85577914"
+          }
+        }
+      },
+      "itemSchema": {},
+      "description": "",
+      "mediaType": "",
+      "headers": [],
+      "oasExtensions": ""
+    }
+  ],
+  "responseExamples": [
+    {
+      "name": "成功示例",
+      "responseId": 339981033,
+      "data": "{\n    \"code\": \"2000\",\n    \"data\": {\n        \"jzjtlxDm\": \"\",\n        \"zzstsgl\": \"\",\n        \"tdyslxDm\": \"10,11\",\n        \"hzx\": \"N\",\n        \"jazslxDm\": \"\",\n        \"sphfwfljc\": \"生产生活服务\",\n        \"cezslxDm\": \"N\",\n        \"fplxdm\": \"030\",\n        \"gjz\": null,\n        \"zzszcyj\": \"\",\n        \"sllb\": \"0.06\",\n        \"spbm\": \"3070202000000000000\",\n        \"hwhlwmc\": \"医疗服务\"\n    },\n    \"success\": true,\n    \"message\": null,\n    \"timestamp\": \"2026-12-28 14:23:37\",\n    \"reqId\": \"6fe57d5b5f9983e195e23d4a95622c09\"\n}",
+      "description": "",
+      "oasKey": "",
+      "oasExtensions": "",
+      "id": 402693892
+    }
+  ],
+  "codeSamples": [],
+  "projectId": 2393904,
+  "moduleId": 306844,
+  "folderId": 59438395,
+  "ordering": 399,
+  "responsibleId": 0,
+  "commonResponseStatus": {},
+  "advancedSettings": {
+    "disabledSystemHeaders": {},
+    "isDefaultUrlEncoding": 1
+  },
+  "customApiFields": {},
+  "oasExtensions": "",
+  "mockScript": {},
+  "createdAt": "2026-12-28T05:59:21.000Z",
+  "updatedAt": "2026-12-31T01:57:11.000Z",
+  "creatorId": 3099717,
+  "editorId": 3600994,
+  "creatorUserId": 3099717,
+  "editorUserId": 3600994,
+  "responseChildren": [],
+  "visibility": "SHARED",
+  "securityScheme": {},
+  "callbacks": ""
+}

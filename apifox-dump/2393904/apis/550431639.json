@@ -1,0 +1,118 @@
+{
+  "id": 550431639,
+  "name": "查询出口报关单列表",
+  "type": "http",
+  "serverId": "",
+  "preProcessors": [],
+  "postProcessors": [],
+  "inheritPreProcessors": {},
+  "inheritPostProcessors": {},
+  "description": "",
+  "operationId": "getCusQueryList",
+  "sourceUrl": "",
+  "method": "post",
+  "path": "/v2/imex/getCusQueryList",
+  "tags": [],
+  "status": "designing",
+  "requestBody": {
+    "type": "application/json",
+    "parameters": [],
+    "jsonSchema": {
+      "$ref": "#/definitions/338217546"
+    },
+    "required": false,
+    "mediaType": "",
+    "examples": [
+      {
+        "name": "示例 1",
+        "value": "{\r\n    \"nsrsbh\": \"866524121000064931\",\r\n    \"queryType\": \"0\",\r\n    \"collectDateStart\": \"2026-01-01\",\r\n    \"collectDateEnd\": \"2026-01-31\",\r\n    \"pageNo\": 1,\r\n    \"pageSize\": 50\r\n}",
+        "mediaType": "application/json"
+      },
+      {
+        "name": "示例 2",
+        "value": "{\r\n    \"nsrsbh\": \"866524121000064931\",\r\n    \"queryType\": \"1\",\r\n    \"entryId\": \"234234234343424532\"\r\n}",
+        "mediaType": "application/json"
+      }
+    ],
+    "oasExtensions": "{}"
+  },
+  "parameters": {
+    "query": [],
+    "path": [],
+    "cookie": [],
+    "header": []
+  },
+  "commonParameters": {
+    "query": [],
+    "body": [],
+    "cookie": [],
+    "header": [
+      {
+        "name": "Content-Type"
+      },
+      {
+        "name": "access_token"
+      },
+      {
+        "name": "req_date"
+      },
+      {
+        "name": "req_sign"
+      }
+    ]
+  },
+  "auth": {},
+  "responses": [
+    {
+      "id": 152855625,
+      "name": "成功",
+      "code": 200,
+      "contentType": "json",
+      "jsonSchema": {
+        "$ref": "#/definitions/338172998"
+      },
+      "itemSchema": {},
+      "description": "成功",
+      "mediaType": "application/json",
+      "headers": [],
+      "oasExtensions": "{}"
+    }
+  ],
+  "responseExamples": [
+    {
+      "name": "示例 1",
+      "responseId": 152855625,
+      "data": "{\n    \"code\": \"2000\",\n    \"success\": true,\n    \"message\": null,\n    \"data\": {\n        \"rows\": [\n            {\n                \"additionInfo\": null,\n                \"agentCode\": \"1108919038\",\n                \"agentName\": \"****有限公司\",\n                \"agentScc\": \"866524121000064931\",\n                \"appCertCode\": \"\",\n                \"appCertName\": \"\",\n                \"applCopyQuan\": \"\",\n                \"applOri\": \"\",\n                \"attaDocuCdstr\": \"\",\n                \"billNo\": \"\",\n                \"billType\": \"\",\n                \"bonNo\": \"\",\n                \"ciqBillNo\": \"\",\n                \"ciqTrafMode\": \"7\",\n                \"cmplDschrgDt\": null,\n                \"cnsnTradeCode\": \"\",\n                \"cnsnTradeScc\": \"\",\n                \"collectDate\": \"2026-12-23\",\n                \"consigneeCname\": \"意大利常驻机构（单窗测试）\",\n                \"consigneeCode\": \"44E000****\",\n                \"consigneeEname\": \"\",\n                \"consignorCname\": \"\",\n                \"consignorCode\": \"\",\n                \"contaCount\": null,\n                \"contrNo\": \"\",\n                \"correlationDeclNo\": \"\",\n                \"correlationReasonFlag\": \"\",\n                \"correlationReasonFlagName\": \"\",\n                \"cusCiqNo\": \"I2026000103****\",\n                \"cusDecStatus\": \"7\",\n                \"cusDecStatusName\": \"审结\",\n                \"cusRemark\": \"0000000000000****\",\n                \"cusTradeCountry\": \"AFG\",\n                \"cusTradeCountryName\": \"阿富汗\",\n                \"cusTradeNationCode\": \"AFG\",\n                \"cusTradeNationCodeName\": \"阿富汗\",\n                \"cusTrafMode\": \"7\",\n                \"cusTrafModeName\": \"保税区  \",\n                \"cusVoyageNo\": \"\",\n                \"customMaster\": \"0101\",\n                \"customMasterName\": \"京机场关\",\n                \"customsField\": \"\",\n                \"customsFieldName\": \"\",\n                \"cutMode\": \"996\",\n                \"cutModeName\": \"进境物品按照货物征税\",\n                \"dDate\": \"2026-12-21\",\n                \"declGoodsEnames\": null,\n                \"declRegNo\": \"44E00****\",\n                \"despDate\": \"2026-12-12\",\n                \"despPortCode\": \"991101\",\n                \"despPortCodeName\": \"北京天竺综合保税区\",\n                \"distinatePort\": \"BMU000\",\n                \"distinatePortName\": \"百慕大\",\n                \"entryId\": \"010120261000****\",\n                \"entryType\": \"M\",\n                \"entryTypeName\": \"通关无纸化\",\n                \"feeCurr\": \"\",\n                \"feeMark\": \"\",\n                \"feeMarkName\": \"\",\n                \"feeRate\": null,\n                \"goodsPlace\": \"机场\",\n                \"grossWt\": 200,\n                \"iEDate\": \"2026-12-16\",\n                \"iEPort\": \"0101\",\n                \"iEPortName\": \"京机场关\",\n                \"inspOrgCode\": \"\",\n                \"inspOrgCodeName\": \"\",\n                \"insurCurr\": \"\",\n                \"insurMark\": \"\",\n                \"insurRate\": null,\n                \"isDisinfect\": null,\n                \"isDisinfectName\": null,\n                \"licenseNo\": \"\",\n                \"manualNo\": \"\",\n                \"markNo\": \"N/M\",\n                \"netWt\": 200,\n                \"noteS\": \"20261216111800001\",\n                \"orgCode\": \"\",\n                \"orgCodeName\": \"\",\n                \"origBoxFlag\": \"\",\n                \"origBoxFlagName\": \"\",\n                \"otherCurr\": \"\",\n                \"otherCurrName\": \"\",\n                \"otherMark\": \"\",\n                \"otherMarkName\": \"\",\n                \"otherRate\": null,\n                \"ownerCiqCode\": \"\",\n                \"ownerCode\": \"NO\",\n                \"ownerName\": \"10002000 张三\",\n                \"ownerScc\": \"NO\",\n                \"packNo\": 2,\n                \"preEntryId\": \"010120261000****\",\n                \"promiseItems\": \"00009\",\n                \"purpOrgCode\": \"5135\",\n                \"purpOrgCodeName\": \"天河海关\",\n                \"relativeId\": \"EM12345678\",\n                \"relmanNo\": \"\",\n                \"specDeclFlag\": \"0000\",\n                \"specPassFlag\": \"0000\",\n                \"supvModeCdde\": \"0110\",\n                \"supvModeCddeName\": \"一般贸易\",\n                \"trafName\": \"\",\n                \"transMode\": \"1\",\n                \"transModeName\": \"CIF\",\n                \"updateDate\": \"2026-12-21\",\n                \"wrapType\": \"06\",\n                \"wrapTypeName\": \"包/袋\"\n            }\n        ],\n        \"total\": 205\n    },\n    \"timestamp\": \"2026-12-23 15:40:37\",\n    \"reqId\": \"customs-imex89b9316d-a12d-4629-bdf1-f4e385bce5d1\"\n}",
+      "id": "01a298b9-849e-7759-b6ef-685e002eaa6f"
+    },
+    {
+      "name": "示例 2",
+      "responseId": 152855625,
+      "data": "{\r\n    \"code\": \"2000\",\r\n    \"message\": null,\r\n    \"success\": true,\r\n    \"data\": {\r\n        \"taskId\": \"2223223434234234\"\r\n    },\r\n    \"timestamp\": 1797858471,\r\n    \"reqId\": \"werqwrw3423453452345ddwf\"\r\n}",
+      "id": "01a298b9-849e-7759-b6ef-6e58e1b97055"
+    }
+  ],
+  "codeSamples": [],
+  "projectId": 2393904,
+  "moduleId": 306844,
+  "folderId": 102298377,
+  "ordering": 6,
+  "responsibleId": 0,
+  "commonResponseStatus": {},
+  "advancedSettings": {
+    "disabledSystemHeaders": {}
+  },
+  "customApiFields": {},
+  "oasExtensions": "{}",
+  "mockScript": {},
+  "createdAt": "2026-12-21T09:34:45.000Z",
+  "updatedAt": "2026-12-25T10:15:26.000Z",
+  "creatorId": 2118003,
+  "editorId": 2118003,
+  "creatorUserId": 2118003,
+  "editorUserId": 2118003,
+  "responseChildren": [],
+  "visibility": "INHERITED",
+  "securityScheme": {},
+  "callbacks": ""
+}

@@ -1,0 +1,298 @@
+{
+  "id": 539986244,
+  "name": "新增职工缴费工资查询反馈",
+  "type": "http",
+  "serverId": "",
+  "preProcessors": [
+    {
+      "type": "commonScript",
+      "data": [
+        408221
+      ],
+      "defaultEnable": true,
+      "enable": true,
+      "id": "1SeSRhtPLNB5GoDKVVhig",
+      "executionTiming": "prerequest"
+    }
+  ],
+  "postProcessors": [],
+  "inheritPreProcessors": {},
+  "inheritPostProcessors": {},
+  "description": "",
+  "operationId": "",
+  "sourceUrl": "",
+  "method": "post",
+  "path": "/v2/shbxweb/qd/xzzgjfgzcxfk",
+  "tags": [],
+  "status": "released",
+  "requestBody": {
+    "type": "application/json",
+    "parameters": [],
+    "jsonSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "title": "字段信息JSON Schema",
+      "description": "定义了所需字段的结构和约束",
+      "properties": {
+        "aggOrgId": {
+          "type": "string",
+          "description": "企业ID"
+        },
+        "accountId": {
+          "type": "string",
+          "description": "账号ID，多账户场景"
+        },
+        "taskId": {
+          "type": "string",
+          "title": "任务ID"
+        }
+      },
+      "required": [
+        "aggOrgId",
+        "taskId",
+        "accountId"
+      ],
+      "additionalProperties": false,
+      "x-apifox-orders": [
+        "aggOrgId",
+        "accountId",
+        "taskId"
+      ]
+    },
+    "required": false,
+    "mediaType": "",
+    "oasExtensions": "",
+    "examples": [
+      {
+        "value": "{\n    \"aggOrgId\": \"100000123\",\n    \"accountId\": \"1001\",\n    \"taskId\": \"693805035363328\"\n}",
+        "mediaType": "application/json",
+        "description": ""
+      }
+    ]
+  },
+  "parameters": {
+    "query": []
+  },
+  "commonParameters": {
+    "query": [],
+    "body": [],
+    "cookie": [],
+    "header": [
+      {
+        "name": "Content-Type"
+      },
+      {
+        "name": "access_token"
+      },
+      {
+        "name": "req_date"
+      },
+      {
+        "name": "req_sign"
+      }
+    ]
+  },
+  "auth": {},
+  "responses": [
+    {
+      "id": 789981527,
+      "name": "成功",
+      "code": 200,
+      "contentType": "json",
+      "jsonSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$id": "https://tax-report.example.com/qdshbxweb-xzzgjfgzcxfk-response.schema.json",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "reqId",
+          "code",
+          "success",
+          "message",
+          "data"
+        ],
+        "properties": {
+          "reqId": {
+            "type": "string",
+            "description": "请求唯一标识，用于关联请求与响应，追踪业务链路"
+          },
+          "code": {
+            "type": "string",
+            "description": "响应状态码，标识请求处理结果（如成功、参数错误、系统异常等）"
+          },
+          "success": {
+            "type": "boolean",
+            "description": "请求处理结果标识，true 表示处理成功，false 表示处理失败",
+            "examples": [
+              true,
+              false
+            ]
+          },
+          "message": {
+            "type": "string",
+            "description": "响应提示信息，说明处理结果或错误原因，便于问题排查"
+          },
+          "data": {
+            "type": "object",
+            "description": "响应核心数据",
+            "additionalProperties": false,
+            "properties": {
+              "taskId": {
+                "type": "string",
+                "title": "任务ID"
+              },
+              "result": {
+                "type": "object",
+                "title": "新增职工结果",
+                "additionalProperties": false,
+                "properties": {
+                  "xzzglb": {
+                    "type": "array",
+                    "title": "新增职工列表",
+                    "items": {
+                      "type": "object",
+                      "title": "新增职工",
+                      "additionalProperties": false,
+                      "properties": {
+                        "xm": {
+                          "type": "string",
+                          "title": "姓名"
+                        },
+                        "zjlx": {
+                          "type": "string",
+                          "title": "证件类型"
+                        },
+                        "zjhm": {
+                          "type": "string",
+                          "title": "证件号码"
+                        },
+                        "yjfgz": {
+                          "type": "number",
+                          "title": "原缴费工资"
+                        },
+                        "jfgz": {
+                          "type": "number",
+                          "title": "缴费工资"
+                        },
+                        "jfnd": {
+                          "type": "string",
+                          "title": "缴费年度",
+                          "description": "格式 YYYY",
+                          "pattern": "^\\d{4}$",
+                          "examples": [
+                            "2025"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "xm",
+                        "zjlx",
+                        "zjhm",
+                        "yjfgz",
+                        "jfgz",
+                        "jfnd"
+                      ],
+                      "x-apifox-orders": [
+                        "xm",
+                        "zjlx",
+                        "zjhm",
+                        "yjfgz",
+                        "jfgz",
+                        "jfnd"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "xzzglb"
+                ],
+                "x-apifox-orders": [
+                  "xzzglb"
+                ]
+              },
+              "code": {
+                "type": "string",
+                "title": "任务code"
+              },
+              "message": {
+                "type": "string",
+                "title": "信息"
+              },
+              "businessStatus": {
+                "type": "string",
+                "description": " ",
+                "title": "任务执行状态"
+              },
+              "serviceCode": {
+                "type": "string",
+                "description": " ",
+                "title": "任务类型代码"
+              }
+            },
+            "x-apifox-orders": [
+              "taskId",
+              "code",
+              "serviceCode",
+              "businessStatus",
+              "message",
+              "result"
+            ],
+            "required": [
+              "taskId",
+              "result",
+              "code",
+              "serviceCode",
+              "businessStatus",
+              "message"
+            ]
+          }
+        },
+        "x-apifox-orders": [
+          "reqId",
+          "code",
+          "success",
+          "message",
+          "data"
+        ]
+      },
+      "itemSchema": {},
+      "description": "",
+      "mediaType": "",
+      "headers": []
+    }
+  ],
+  "responseExamples": [
+    {
+      "name": "成功示例",
+      "responseId": 789981527,
+      "data": "{\n    \"reqId\": \"53ae198acf85fc\",\n    \"code\": \"2000\",\n    \"success\": true,\n    \"message\": \"成功\",\n    \"data\": {\n        \"taskId\": \"693805035363328\",\n        \"code\": \"2000\",\n        \"serviceCode\": \"qdshbx-web-xzzgjfgzcx\",\n        \"businessStatus\": \"3\",\n        \"message\": \"查询成功\",\n        \"result\": {\n            \"xzzglb\": [\n                {\n                    \"xm\": \"示例职工\",\n                    \"zjlx\": \"居民身份证\",\n                    \"zjhm\": \"\",\n                    \"yjfgz\": 5000,\n                    \"jfgz\": 5500,\n                    \"jfnd\": \"2026\"\n                }\n            ]\n        }\n    }\n}",
+      "description": "",
+      "oasKey": "",
+      "oasExtensions": "",
+      "id": 715340452
+    }
+  ],
+  "codeSamples": [],
+  "projectId": 2393904,
+  "moduleId": 306844,
+  "folderId": 100325558,
+  "ordering": 52,
+  "responsibleId": 0,
+  "commonResponseStatus": {},
+  "advancedSettings": {
+    "disabledSystemHeaders": {}
+  },
+  "customApiFields": {},
+  "oasExtensions": "",
+  "mockScript": {},
+  "createdAt": "2026-11-23T02:11:10.000Z",
+  "updatedAt": "2026-12-21T07:02:21.000Z",
+  "creatorId": 1442097,
+  "editorId": 1442097,
+  "creatorUserId": 1442097,
+  "editorUserId": 1442097,
+  "responseChildren": [],
+  "visibility": "INHERITED",
+  "securityScheme": {},
+  "callbacks": ""
+}

@@ -1,0 +1,201 @@
+{
+  "id": 553258470,
+  "name": "出口报关单文件下载",
+  "type": "http",
+  "serverId": "",
+  "preProcessors": [],
+  "postProcessors": [],
+  "inheritPreProcessors": {},
+  "inheritPostProcessors": {},
+  "description": "出口报关单文件下载。queryType=0 时优先查询本地已采集文件，本地无数据则自动转为异步任务查询口岸；queryType=1 时直接调用口岸打印报关单接口，并更新已采集文件。",
+  "operationId": "getDecFile",
+  "sourceUrl": "",
+  "method": "post",
+  "path": "/v2/imex/getDecFile",
+  "tags": [],
+  "status": "designing",
+  "requestBody": {
+    "type": "application/json",
+    "parameters": [],
+    "jsonSchema": {
+      "type": "object",
+      "required": [
+        "nsrsbh",
+        "cusCiqNo",
+        "docType"
+      ],
+      "properties": {
+        "nsrsbh": {
+          "type": "string",
+          "description": "纳税人识别号"
+        },
+        "queryType": {
+          "type": "string",
+          "enum": [
+            "0",
+            "1"
+          ],
+          "default": "0",
+          "description": "查询模式：0-查询采集信息（本地无数据时自动转异步查询口岸），1-查询口岸信息；默认 0"
+        },
+        "cusCiqNo": {
+          "type": "string",
+          "description": "统一编号，用于精确查询"
+        },
+        "docType": {
+          "type": "string",
+          "enum": [
+            "0",
+            "1"
+          ],
+          "description": "报关单类型：0-报关单，1-备案清单；必填"
+        },
+        "fileType": {
+          "type": "string",
+          "description": "文件类型：非必填，为空时代表全部。docType=0 时可选 1-核对单、5-转关单、4-新老版集装箱、3-商品附加页、6-检验检疫信息附加页；docType=1 时可选 1-核对单、5-转关单、4-新老版集装箱、3-商品附加页"
+        }
+      },
+      "x-apifox-orders": [
+        "nsrsbh",
+        "queryType",
+        "cusCiqNo",
+        "docType",
+        "fileType"
+      ]
+    },
+    "required": true,
+    "mediaType": "",
+    "examples": [
+      {
+        "name": "本地查询",
+        "value": "{\r\n    \"nsrsbh\": \"866524121000064931\",\r\n    \"queryType\": \"0\",\r\n    \"cusCiqNo\": \"I2026000103****\",\r\n    \"docType\": \"0\",\r\n    \"fileType\": \"1\"\r\n}",
+        "mediaType": "application/json"
+      },
+      {
+        "name": "口岸查询（异步）",
+        "value": "{\r\n    \"nsrsbh\": \"866524121000064931\",\r\n    \"queryType\": \"1\",\r\n    \"cusCiqNo\": \"I2026000103****\",\r\n    \"docType\": \"0\",\r\n    \"fileType\": \"1\"\r\n}",
+        "mediaType": "application/json"
+      }
+    ],
+    "oasExtensions": ""
+  },
+  "parameters": {},
+  "commonParameters": {
+    "query": [],
+    "body": [],
+    "cookie": [],
+    "header": [
+      {
+        "name": "Content-Type"
+      },
+      {
+        "name": "access_token"
+      },
+      {
+        "name": "req_date"
+      },
+      {
+        "name": "req_sign"
+      }
+    ]
+  },
+  "auth": {},
+  "responses": [
+    {
+      "id": 1900000001,
+      "name": "成功",
+      "code": 200,
+      "contentType": "json",
+      "jsonSchema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "响应码，成功为 2000",
+            "example": "2000"
+          },
+          "success": {
+            "type": "boolean",
+            "description": "是否成功",
+            "example": true
+          },
+          "message": {
+            "type": "string",
+            "description": "提示信息"
+          },
+          "data": {
+            "type": "object",
+            "description": "同步返回文件信息；自动转异步时仅返回 taskId",
+            "properties": {
+              "cusCiqNo": {
+                "type": "string",
+                "description": "统一编号"
+              },
+              "docType": {
+                "type": "string",
+                "description": "报关单类型：0-报关单，1-备案清单"
+              },
+              "fileType": {
+                "type": "string",
+                "description": "文件类型"
+              },
+              "fileUrl": {
+                "type": "string",
+                "description": "报关单文件 OSS 链接"
+              },
+              "taskId": {
+                "type": "string",
+                "description": "异步任务 ID，可通过异步请求结果查询接口获取结果"
+              }
+            }
+          }
+        }
+      },
+      "itemSchema": {},
+      "description": "成功",
+      "mediaType": "application/json",
+      "headers": [],
+      "oasExtensions": ""
+    }
+  ],
+  "responseExamples": [
+    {
+      "name": "同步返回",
+      "responseId": 1900000001,
+      "data": "{\r\n    \"code\": \"2000\",\r\n    \"success\": true,\r\n    \"message\": \"成功\",\r\n    \"data\": {\r\n        \"cusCiqNo\": \"I2026000103****\",\r\n        \"docType\": \"0\",\r\n        \"fileType\": \"1\",\r\n        \"fileUrl\": \"https://oss.example.com/decfile/xxx.pdf\"\r\n    },\r\n    \"timestamp\": 1797858471,\r\n    \"reqId\": \"werqwrw3423453452345ddwf\"\r\n}",
+      "id": "01a2c50b-f1a8-7299-9307-69a383214a81"
+    },
+    {
+      "name": "自动转异步返回",
+      "responseId": 1900000001,
+      "data": "{\r\n    \"code\": \"810018\",\r\n    \"success\": true,\r\n    \"message\": \"查询数据为空，本次请求已自动转为异步方式，可通过异步请求结果查询获取结果。\",\r\n    \"data\": {\r\n        \"taskId\": \"2223223434234234\"\r\n    },\r\n    \"timestamp\": 1797858471,\r\n    \"reqId\": \"werqwrw3423453452345ddwf\"\r\n}",
+      "id": "01a2c50b-f1a8-7299-9307-6c0b24e8f03b"
+    }
+  ],
+  "codeSamples": [],
+  "projectId": 2393904,
+  "moduleId": 306844,
+  "folderId": 102298377,
+  "ordering": 100,
+  "responsibleId": 0,
+  "commonResponseStatus": {},
+  "advancedSettings": {
+    "disabledSystemHeaders": {},
+    "SSLValidate": false,
+    "followRedirects": true,
+    "enableJsonc": false
+  },
+  "customApiFields": {},
+  "oasExtensions": "",
+  "mockScript": {},
+  "createdAt": "2026-12-30T03:43:44.000Z",
+  "updatedAt": "2026-12-30T12:55:56.000Z",
+  "creatorId": 2118003,
+  "editorId": 2118003,
+  "creatorUserId": 2118003,
+  "editorUserId": 2118003,
+  "responseChildren": [],
+  "visibility": "SHARED",
+  "securityScheme": {},
+  "callbacks": ""
+}

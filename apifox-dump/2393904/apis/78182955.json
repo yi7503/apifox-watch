@@ -107,7 +107,7 @@
               "isDirectDeclare": {
                 "type": "boolean",
                 "title": "是否上传后直接申报",
-                "description": "默认传true，目前接口无暂存能力，只支持上传后直接申报。"
+                "description": "默认传true"
               },
               "attachEncode": {
                 "type": "string",
@@ -121,6 +121,11 @@
                 "type": "integer",
                 "description": "1表示覆盖申报；0表示不覆盖。默认及空为0； 当isDirectDeclare为true 时生效。",
                 "title": "财报覆盖申报"
+              },
+              "isDirectSave": {
+                "type": "boolean",
+                "title": "是否税局保存",
+                "description": "目前仅支持新版增值税发起任务。\nisDirectDeclare=true，这个参数才有效。\nisDirectDeclare=true，isDirectSave等于Y则是暂存\nisDirectDeclare=true，isDirectSave为空则是申报"
               }
             },
             "x-apifox-orders": [
@@ -133,6 +138,7 @@
               "attachEncode",
               "attachName",
               "isDirectDeclare",
+              "isDirectSave",
               "gzDeclare"
             ],
             "required": [
@@ -247,14 +253,14 @@
     },
     "required": false,
     "mediaType": "",
+    "oasExtensions": "",
     "examples": [
       {
         "value": "{\r\n    \"aggOrgId\": 276924188282944,\r\n    \"year\": 2023,\r\n    \"period\": 4,\r\n    \"kkfs\": 2,\r\n    \"yykkrq\": \"2023-12-13\",\r\n    \"zsxmList\": [\r\n        {\r\n            \"yzpzzlDm\": \"BDA0610606\",\r\n            \"ssqQ\": \"2023-02-01\",\r\n            \"ssqZ\": \"2023-02-28\",\r\n            \"zspmDm\": \"\",\r\n            \"zlbsxlDm\": \"\",\r\n            \"templateCode\": \"\",\r\n            \"attachEncode\": \"aa\",\r\n            \"attachName\": \"增值税申报表.xlsx\"\r\n        }\r\n    ]\r\n}",
         "mediaType": "application/json",
         "description": ""
       }
-    ],
-    "oasExtensions": ""
+    ]
   },
   "parameters": {
     "query": [],
@@ -367,8 +373,12 @@
                 "description": "是否上传后直接申报标志"
               },
               "checkMessage": {
-                "type": "string",
-                "title": "参数校验失败信息"
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "title": "通道侧进行的业务、参数校验失败信息",
+                "description": "备注：部分税种的前置校验（说明任务未到税局被通道侧进行校验）新版增值税必须对接"
               }
             },
             "x-apifox-orders": [
@@ -441,7 +451,7 @@
     {
       "name": "参数或业务校验失败",
       "responseId": 42947935,
-      "data": "{\"reqId\":\"c52d185931964271947e9e07c1b88996\",\"code\":\"PARAMETERCheck\",\"success\":true,\"message\":\"参数校验失败，请检查\",\"data\":{\"checkMessage\":[\"$.fjssbb: 必传不能为空\",\"$.zzssyyybnsr01bqxsqkmxb: 必传不能为空\",\"$.zzssyyybnsrzb: 必传不能为空\",\"$.zzssyyybnsr02bqjxsemxb: 必传不能为空\"]}}",
+      "data": "{\r\n    \"reqId\": \"c52d185931964271947e9e07c1b88996\",\r\n    \"code\": \"SUCCESS\",\r\n    \"success\": true,\r\n    \"message\": \"参数校验失败，请检查\",\r\n    \"data\": {\r\n        \"checkMessage\": [\r\n            \"$.fjssbb: 必传不能为空\",\r\n            \"$.zzssyyybnsr01bqxsqkmxb: 必传不能为空\",\r\n            \"$.zzssyyybnsrzb: 必传不能为空\",\r\n            \"$.zzssyyybnsr02bqjxsemxb: 必传不能为空\"\r\n        ]\r\n    }\r\n}",
       "description": "",
       "oasKey": "",
       "oasExtensions": "",
@@ -472,11 +482,11 @@
   "oasExtensions": "",
   "mockScript": {},
   "createdAt": "2024-07-31T02:00:18.000Z",
-  "updatedAt": "2026-10-21T09:09:42.000Z",
+  "updatedAt": "2026-12-21T06:54:06.000Z",
   "creatorId": 2122743,
-  "editorId": 1476015,
+  "editorId": 1442097,
   "creatorUserId": 2122743,
-  "editorUserId": 1476015,
+  "editorUserId": 1442097,
   "responseChildren": [],
   "visibility": "INHERITED",
   "securityScheme": {},

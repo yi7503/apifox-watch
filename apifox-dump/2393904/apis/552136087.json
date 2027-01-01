@@ -1,0 +1,603 @@
+{
+  "id": 552136087,
+  "name": "查询出口退税报关单退税联",
+  "type": "http",
+  "serverId": "",
+  "preProcessors": [],
+  "postProcessors": [],
+  "inheritPreProcessors": {},
+  "inheritPostProcessors": {},
+  "description": "",
+  "operationId": "getTaxRefundDeclaration",
+  "sourceUrl": "",
+  "method": "post",
+  "path": "/v2/imex/getTaxRefundDeclaration",
+  "tags": [],
+  "status": "released",
+  "requestBody": {
+    "type": "application/json",
+    "parameters": [],
+    "jsonSchema": {
+      "type": "object",
+      "properties": {
+        "queryType": {
+          "type": "string",
+          "enum": [
+            "0",
+            "1"
+          ],
+          "default": "0",
+          "title": "查询模式",
+          "description": "0：查询采集信息，1：查询口岸信息，默认 0"
+        },
+        "decType": {
+          "type": "string",
+          "enum": [
+            "1",
+            "2"
+          ],
+          "title": "报关单类型",
+          "description": "1-结关报关单，2-启运港退税报关单，非必填"
+        },
+        "entryId": {
+          "type": "string",
+          "title": "报关单号",
+          "description": "用于精确查询，支持queryType=0或1"
+        },
+        "ieDateStart": {
+          "type": "string",
+          "title": "出口日期起",
+          "description": "yyyy-MM-dd，日期起止必须同时为空或同时存在，止不早于起，支持queryType=0或1",
+          "examples": [
+            "2026-01-01"
+          ]
+        },
+        "ieDateEnd": {
+          "type": "string",
+          "title": "出口日期止",
+          "description": "yyyy-MM-dd，日期起止必须同时为空或同时存在，止不早于起，支持queryType=0或1",
+          "examples": [
+            "2026-01-31"
+          ]
+        },
+        "collectDateStart": {
+          "type": "string",
+          "title": "采集日期起",
+          "description": "yyyy-MM-dd，日期起止必须同时为空或同时存在，止不早于起，仅支持queryType=0",
+          "examples": [
+            "2026-01-01"
+          ]
+        },
+        "collectDateEnd": {
+          "type": "string",
+          "title": "采集日期止",
+          "description": "yyyy-MM-dd，日期起止必须同时为空或同时存在，止不早于起，仅支持queryType=0",
+          "examples": [
+            "2026-01-31"
+          ]
+        },
+        "pageNo": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1,
+          "title": "页码",
+          "description": "≥1，默认 1"
+        },
+        "pageSize": {
+          "type": "integer",
+          "enum": [
+            10,
+            20,
+            30,
+            40,
+            50
+          ],
+          "default": 10,
+          "title": "分页条数",
+          "description": "10，20，30，40，50，默认 10"
+        },
+        "nsrsbh": {
+          "type": "string",
+          "title": "纳税人识别号"
+        }
+      },
+      "x-apifox-orders": [
+        "queryType",
+        "decType",
+        "entryId",
+        "ieDateStart",
+        "ieDateEnd",
+        "collectDateStart",
+        "collectDateEnd",
+        "pageNo",
+        "pageSize",
+        "nsrsbh"
+      ],
+      "required": [
+        "nsrsbh"
+      ]
+    },
+    "required": false,
+    "mediaType": "",
+    "examples": [
+      {
+        "name": "示例 1",
+        "value": "{\n  \"nsrsbh\": \"866524121000064931\",\n  \"queryType\": \"0\",\n  \"ieDateStart\": \"2026-01-01\",\n  \"ieDateEnd\": \"2026-01-31\",\n  \"pageNo\": 1,\n  \"pageSize\": 10\n}",
+        "mediaType": "application/json"
+      },
+      {
+        "name": "示例 2",
+        "value": "{\n  \"nsrsbh\": \"866524121000064931\",\n  \"queryType\": \"1\",\n  \"entryId\": \"010120260000000562\",\n  \"pageNo\": 1,\n  \"pageSize\": 10\n}",
+        "mediaType": "application/json"
+      }
+    ],
+    "oasExtensions": ""
+  },
+  "parameters": {},
+  "commonParameters": {
+    "query": [],
+    "body": [],
+    "cookie": [],
+    "header": [
+      {
+        "name": "Content-Type"
+      },
+      {
+        "name": "access_token"
+      },
+      {
+        "name": "req_date"
+      },
+      {
+        "name": "req_sign"
+      }
+    ]
+  },
+  "auth": {},
+  "responses": [
+    {
+      "id": 136229805,
+      "name": "成功",
+      "code": 200,
+      "contentType": "json",
+      "jsonSchema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "返回码"
+          },
+          "success": {
+            "type": "boolean",
+            "title": "是否成功"
+          },
+          "message": {
+            "type": "string",
+            "title": "返回信息"
+          },
+          "data": {
+            "type": "object",
+            "title": "业务数据",
+            "properties": {
+              "rows": {
+                "type": "array",
+                "title": "列表",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "entryId": {
+                      "type": "string",
+                      "title": "报关单号"
+                    },
+                    "usdPrices": {
+                      "type": "number",
+                      "title": "统计美元价汇总金额"
+                    },
+                    "iEDate": {
+                      "type": "string",
+                      "title": "出口日期"
+                    },
+                    "iEPort": {
+                      "type": "string",
+                      "title": "出口口岸"
+                    },
+                    "status": {
+                      "type": "string",
+                      "title": "数据传输状态"
+                    },
+                    "dateDec": {
+                      "type": "string",
+                      "title": "发送时间"
+                    },
+                    "recvDate": {
+                      "type": "string",
+                      "title": "税局接收时间"
+                    },
+                    "cardHeadVo": {
+                      "type": "object",
+                      "properties": {
+                        "trafMode": {
+                          "type": "string",
+                          "title": "运输方式"
+                        },
+                        "wrapType": {
+                          "type": "string",
+                          "title": "包装种类"
+                        },
+                        "seqNo": {
+                          "type": "string",
+                          "title": "统一编号"
+                        },
+                        "tradeName": {
+                          "type": "string",
+                          "title": "境内收发货人名称"
+                        },
+                        "otherRate": {
+                          "type": "string",
+                          "title": "杂费／率"
+                        },
+                        "otherMark": {
+                          "type": "string",
+                          "title": "杂费标志"
+                        },
+                        "otherCurr": {
+                          "type": "string",
+                          "title": "杂费币制"
+                        },
+                        "insurRate": {
+                          "type": "string",
+                          "title": "保险费／率"
+                        },
+                        "insurMark": {
+                          "type": "string",
+                          "title": "保险费标志"
+                        },
+                        "insurCurr": {
+                          "type": "string",
+                          "title": "保险费币制"
+                        },
+                        "netWt": {
+                          "type": "string",
+                          "title": "净重"
+                        },
+                        "entryId": {
+                          "type": "string",
+                          "title": "报关单编号"
+                        },
+                        "billNo": {
+                          "type": "string",
+                          "title": "提运单号"
+                        },
+                        "tradeMode": {
+                          "type": "string",
+                          "title": "贸易方式"
+                        },
+                        "ownerCode": {
+                          "type": "string",
+                          "title": "生产销售单位编码"
+                        },
+                        "voyageNo": {
+                          "type": "string",
+                          "title": "航次"
+                        },
+                        "manualNo": {
+                          "type": "string",
+                          "title": "备案号"
+                        },
+                        "ownerName": {
+                          "type": "string",
+                          "title": "生产销售单位名称"
+                        },
+                        "contrNo": {
+                          "type": "string",
+                          "title": "合同协议号"
+                        },
+                        "iePort": {
+                          "type": "string",
+                          "title": "出口口岸"
+                        },
+                        "agentCode": {
+                          "type": "string",
+                          "title": "申报单位编码"
+                        },
+                        "transMode": {
+                          "type": "string",
+                          "title": "成交方式"
+                        },
+                        "declPort": {
+                          "type": "string",
+                          "title": "申报地海关"
+                        },
+                        "tradeCo": {
+                          "type": "string",
+                          "title": "境内收发货人编码"
+                        },
+                        "contaId": {
+                          "type": "string",
+                          "title": "集装箱号"
+                        },
+                        "destinatePort": {
+                          "type": "string",
+                          "title": "指运港（地区）"
+                        },
+                        "packNo": {
+                          "type": "string",
+                          "title": "件数"
+                        },
+                        "ediNote": {
+                          "type": "string",
+                          "title": "类型备注"
+                        },
+                        "trafName": {
+                          "type": "string",
+                          "title": "运输工具名称"
+                        },
+                        "grossWt": {
+                          "type": "string",
+                          "title": "毛重(kg)"
+                        },
+                        "rtxType": {
+                          "type": "string",
+                          "title": "是否启运港退税"
+                        },
+                        "dDate": {
+                          "type": "string",
+                          "title": "申报日期"
+                        },
+                        "apprNo": {
+                          "type": "string",
+                          "title": "批准文号"
+                        },
+                        "feeRate": {
+                          "type": "string",
+                          "title": "运费／率"
+                        },
+                        "iEDate": {
+                          "type": "string",
+                          "title": "出口日期"
+                        },
+                        "jzxsl": {
+                          "type": "string",
+                          "title": "集装箱数量"
+                        },
+                        "agentName": {
+                          "type": "string",
+                          "title": "申报单位名称"
+                        },
+                        "payWay": {
+                          "type": "string",
+                          "title": "结汇方式"
+                        },
+                        "tradeCountry": {
+                          "type": "string",
+                          "title": "运抵国（地区）"
+                        },
+                        "coOwner": {
+                          "type": "string",
+                          "title": "企业性质"
+                        },
+                        "paymentMark": {
+                          "type": "string",
+                          "title": "纳税单位"
+                        },
+                        "cutMode": {
+                          "type": "string",
+                          "title": "征免性质"
+                        },
+                        "feeMark": {
+                          "type": "string",
+                          "title": "运费标志"
+                        },
+                        "feeCurr": {
+                          "type": "string",
+                          "title": "运费币制"
+                        },
+                        "licenseNo": {
+                          "type": "string",
+                          "title": "许可证号"
+                        },
+                        "certMark": {
+                          "type": "string",
+                          "title": "随附单据"
+                        },
+                        "noteS": {
+                          "type": "string",
+                          "title": "备注"
+                        },
+                        "decType": {
+                          "type": "string",
+                          "title": "报关单类型"
+                        },
+                        "status": {
+                          "type": "string",
+                          "title": "状态"
+                        },
+                        "msgFlag": {
+                          "type": "string",
+                          "title": "报文标识"
+                        },
+                        "aFlag": {
+                          "type": "string",
+                          "title": "标志"
+                        },
+                        "modNum": {
+                          "type": "string",
+                          "title": "修改数量"
+                        },
+                        "preEntryId": {
+                          "type": "string",
+                          "title": "预录入单号码"
+                        },
+                        "districtCode": {
+                          "type": "string",
+                          "title": "境内货源地"
+                        }
+                      },
+                      "title": "表头信息"
+                    },
+                    "cardList": {
+                      "type": "array",
+                      "title": "表体信息",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "gNo": {
+                            "type": "string",
+                            "title": "商品序号"
+                          },
+                          "gName": {
+                            "type": "string",
+                            "title": "商品名称"
+                          },
+                          "seqNo": {
+                            "type": "string",
+                            "title": "统一编号"
+                          },
+                          "originCountry": {
+                            "type": "string",
+                            "title": "目的国（地区）"
+                          },
+                          "gQty": {
+                            "type": "string",
+                            "title": "申报数量"
+                          },
+                          "gModel": {
+                            "type": "string",
+                            "title": "商品规格"
+                          },
+                          "declPrice": {
+                            "type": "string",
+                            "title": "单价"
+                          },
+                          "codeT": {
+                            "type": "string",
+                            "title": "商品编号"
+                          },
+                          "qty1": {
+                            "type": "string",
+                            "title": "法定数量"
+                          },
+                          "codeS": {
+                            "type": "string",
+                            "title": "附加编号"
+                          },
+                          "rmbPrice": {
+                            "type": "string",
+                            "title": "人民币总价"
+                          },
+                          "qty2": {
+                            "type": "string",
+                            "title": "第二数量"
+                          },
+                          "usdPrice": {
+                            "type": "string",
+                            "title": "统计美元价"
+                          },
+                          "iEDistrictCode": {
+                            "type": "string",
+                            "title": "境内货源地"
+                          },
+                          "unit1": {
+                            "type": "string",
+                            "title": "法定单位"
+                          },
+                          "gUnit": {
+                            "type": "string",
+                            "title": "申报单位"
+                          },
+                          "unit2": {
+                            "type": "string",
+                            "title": "第二单位"
+                          },
+                          "tradeCurr": {
+                            "type": "string",
+                            "title": "币制"
+                          },
+                          "declTotal": {
+                            "type": "string",
+                            "title": "成交总价"
+                          },
+                          "contrItem": {
+                            "type": "string",
+                            "title": "备案序号"
+                          },
+                          "dutyMode": {
+                            "type": "string",
+                            "title": "征免方式"
+                          },
+                          "goodsNo": {
+                            "type": "string",
+                            "title": "货号"
+                          },
+                          "productName": {
+                            "type": "string",
+                            "title": "生产厂家"
+                          },
+                          "version": {
+                            "type": "string",
+                            "title": "版本号"
+                          }
+                        },
+                        "title": "表体"
+                      }
+                    }
+                  }
+                }
+              },
+              "total": {
+                "type": "integer",
+                "title": "总数量"
+              }
+            }
+          },
+          "timestamp": {
+            "type": "string",
+            "title": "时间戳"
+          },
+          "reqId": {
+            "type": "string",
+            "title": "请求ID"
+          }
+        }
+      },
+      "itemSchema": {},
+      "description": "成功",
+      "mediaType": "",
+      "headers": []
+    }
+  ],
+  "responseExamples": [
+    {
+      "name": "示例 1",
+      "responseId": 136229805,
+      "data": "{\n  \"code\": \"2000\",\n  \"success\": true,\n  \"message\": \"成功\",\n  \"data\": {\n    \"rows\": [\n      {\n        \"cardHeadVo\": {\n          \"aFlag\": \"0\",\n          \"agentCode\": \"310998***\",\n          \"agentName\": \"***有限责任公司\",\n          \"apprNo\": null,\n          \"billNo\": null,\n          \"certMark\": null,\n          \"coOwner\": null,\n          \"contaId\": \"\",\n          \"contrNo\": \"768&774&775\",\n          \"cutMode\": null,\n          \"dDate\": \"20261222\",\n          \"decType\": \"1\",\n          \"declPort\": \"浦东机场\",\n          \"destinatePort\": \"挪威\",\n          \"districtCode\": null,\n          \"ediNote\": \"E\",\n          \"entryId\": \"2233202600025***\",\n          \"feeCurr\": null,\n          \"feeMark\": null,\n          \"feeRate\": \"0\",\n          \"grossWt\": \"152\",\n          \"iEDate\": \"20261***\",\n          \"iePort\": \"浦东机场\",\n          \"insurCurr\": null,\n          \"insurMark\": null,\n          \"insurRate\": \"0\",\n          \"jzxsl\": null,\n          \"licenseNo\": null,\n          \"manualNo\": null,\n          \"modNum\": \"0\",\n          \"msgFlag\": null,\n          \"netWt\": \"123.03\",\n          \"noteS\": null,\n          \"otherCurr\": \"人民币\",\n          \"otherMark\": \"总价\",\n          \"otherRate\": \"1290\",\n          \"ownerCode\": \"32052***\",\n          \"ownerName\": \"***有限公司\",\n          \"packNo\": \"17\",\n          \"payWay\": null,\n          \"paymentMark\": null,\n          \"preEntryId\": \"E20260001933***\",\n          \"rtxType\": \"000\",\n          \"seqNo\": \"000000001385***\",\n          \"status\": \"0\",\n          \"tradeCo\": \"32052***\",\n          \"tradeCountry\": \"挪威\",\n          \"tradeMode\": \"一般贸易\",\n          \"tradeName\": \"天臣国际医疗科技股份有限公司\",\n          \"trafMode\": \"航空运输\",\n          \"trafName\": null,\n          \"transMode\": \"EXW\",\n          \"voyageNo\": null,\n          \"wrapType\": \"纸制或纤维板制盒/箱\"\n        },\n        \"cardList\": [\n          {\n            \"codeS\": \"19\",\n            \"codeT\": \"901890***\",\n            \"contrItem\": null,\n            \"declPrice\": \"62.865\",\n            \"declTotal\": \"34261.4\",\n            \"dutyMode\": null,\n            \"gModel\": \"***\",\n            \"gName\": \"一次性使用***\",\n            \"gNo\": \"1\",\n            \"gQty\": \"545\",\n            \"gUnit\": \"台\",\n            \"goodsNo\": null,\n            \"iEDistrictCode\": null,\n            \"originCountry\": \"挪威\",\n            \"productName\": null,\n            \"qty1\": \"545\",\n            \"qty2\": \"123.03\",\n            \"rmbPrice\": \"253196.94\",\n            \"seqNo\": \"000000001385***\",\n            \"tradeCurr\": \"欧元\",\n            \"unit1\": \"台\",\n            \"unit2\": null,\n            \"usdPrice\": \"37508.01\",\n            \"version\": null\n          }\n        ],\n        \"cktsdataId\": 56843228332417***,\n        \"dateDec\": \"2026-12-24 03:09:03\",\n        \"entryId\": \"2233202600025***\",\n        \"iEDate\": \"20261209\",\n        \"iEPort\": \"浦东机场\",\n        \"recvDate\": null,\n        \"status\": \"3\",\n        \"usdPrices\": 37508.01\n      }\n    ],\n    \"total\": ***\n  },\n  \"timestamp\": \"2026-12-25 18:19:15\",\n  \"reqId\": \"1173b1bbd85b12dcd3fef12001fb3645\"\n}",
+      "id": "01a2ac90-4b5d-72bd-b0fa-cf24b24277e0"
+    }
+  ],
+  "codeSamples": [],
+  "projectId": 2393904,
+  "moduleId": 306844,
+  "folderId": 102298377,
+  "ordering": 90,
+  "responsibleId": 0,
+  "commonResponseStatus": {},
+  "advancedSettings": {
+    "disabledSystemHeaders": {},
+    "SSLValidate": false,
+    "followRedirects": true,
+    "enableJsonc": false
+  },
+  "customApiFields": {},
+  "oasExtensions": "",
+  "mockScript": {},
+  "createdAt": "2026-12-25T09:29:32.000Z",
+  "updatedAt": "2026-12-29T02:30:44.000Z",
+  "creatorId": 2118003,
+  "editorId": 2795319,
+  "creatorUserId": 2118003,
+  "editorUserId": 2795319,
+  "responseChildren": [],
+  "visibility": "SHARED",
+  "securityScheme": {},
+  "callbacks": ""
+}

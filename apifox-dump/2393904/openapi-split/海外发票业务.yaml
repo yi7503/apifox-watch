@@ -1,0 +1,98 @@
+openapi: 3.0.3
+info:
+  title: 七翔云开放平台 — 海外发票业务
+  version: latest
+  description: 'Split from full spec, module: 海外发票业务'
+tags:
+- name: 海外发票业务 / 海外发票查验
+paths:
+  /v2/invoice/global/check/checkOfSingleInvoice:
+    post:
+      summary: 海外电子发票查验
+      operationId: api-525905249
+      tags:
+      - 海外发票业务 / 海外发票查验
+      description: |
+        用于海外电子发票查验（单张）
+      parameters:
+      - name: access_token
+        in: header
+        required: true
+        description: 通过调用access_token接口返回的access_token值
+        schema:
+          type: string
+        example: '{{access_token}}'
+      - name: req_date
+        in: header
+        required: true
+        description: 当前时间转为的毫秒数
+        schema:
+          type: string
+        example: '{{req_date}}'
+      - name: req_sign
+        in: header
+        required: true
+        description: 签名算法得到的签名
+        schema:
+          type: string
+        example: '{{req_sign}}'
+      - name: Content-Type
+        in: header
+        required: false
+        schema:
+          type: string
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              x-apifox-refs: {}
+              properties:
+                data:
+                  type: object
+                  properties: {}
+                  x-apifox-orders: []
+                  title: 查验参数
+                  description: 参考各国家查验参数目录下对应国家的查验入参
+                countryCode:
+                  type: string
+                  title: 国家代码
+                  description: 参考 ISO 3166-1 国家地区代码 例如：马来西亚为 ’MY‘
+                customReqId:
+                  type: string
+                  title: 客户请求流水号
+              x-apifox-orders:
+              - customReqId
+              - countryCode
+              - data
+              required:
+              - countryCode
+              - data
+            examples:
+              example_0:
+                summary: ''
+                value: null
+      responses:
+        '200':
+          description: 成功
+          content:
+            application/json:
+              schema:
+                type: object
+                x-apifox-refs:
+                  01M59P03HNGD517R5E00E5B79P:
+                    $ref: '#/definitions/35327531'
+                    x-apifox-overrides:
+                      data:
+                        type:
+                        - object
+                        - 'null'
+                        properties: {}
+                        title: 业务数据
+                        x-apifox-orders: []
+                        description: 参考各国家查验参数目录下对应国家的查验出参
+                x-apifox-orders:
+                - 01M59P03HNGD517R5E00E5B79P
+                properties: {}
+      x-apifox-status: released

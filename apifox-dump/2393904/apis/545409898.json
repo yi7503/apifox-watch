@@ -1,0 +1,291 @@
+{
+  "id": 545409898,
+  "name": "获取下载模版结果",
+  "type": "http",
+  "serverId": "",
+  "preProcessors": [
+    {
+      "type": "commonScript",
+      "data": [
+        408221
+      ],
+      "defaultEnable": true,
+      "enable": true,
+      "id": "lFmvxeKfpnDpV69QWbuV5",
+      "executionTiming": "prerequest"
+    }
+  ],
+  "postProcessors": [],
+  "inheritPreProcessors": {},
+  "inheritPostProcessors": {},
+  "description": "获取下载模板任务结果查询\n",
+  "operationId": "",
+  "sourceUrl": "",
+  "method": "post",
+  "path": "/v2/hlwptdb/bs/xzmbfk",
+  "tags": [],
+  "status": "released",
+  "requestBody": {
+    "type": "application/json",
+    "parameters": [],
+    "jsonSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "title": "字段信息JSON Schema",
+      "description": "定义了所需字段的结构和约束",
+      "properties": {
+        "aggOrgId": {
+          "type": "string",
+          "description": "企业ID"
+        },
+        "taskId": {
+          "type": "string",
+          "title": "任务ID"
+        }
+      },
+      "required": [
+        "aggOrgId",
+        "taskId"
+      ],
+      "additionalProperties": false,
+      "x-apifox-orders": [
+        "aggOrgId",
+        "taskId"
+      ]
+    },
+    "required": false,
+    "mediaType": "",
+    "examples": [],
+    "oasExtensions": ""
+  },
+  "parameters": {
+    "query": []
+  },
+  "commonParameters": {
+    "query": [],
+    "body": [],
+    "cookie": [],
+    "header": [
+      {
+        "name": "Content-Type"
+      },
+      {
+        "name": "access_token"
+      },
+      {
+        "name": "req_date"
+      },
+      {
+        "name": "req_sign"
+      }
+    ]
+  },
+  "auth": {},
+  "responses": [
+    {
+      "id": 789981527,
+      "name": "成功",
+      "code": 200,
+      "contentType": "json",
+      "jsonSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$id": "https://tax-report.example.com/qdshbxweb-qyxxcx-response.schema.json",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "reqId",
+          "code",
+          "success",
+          "message",
+          "data"
+        ],
+        "properties": {
+          "reqId": {
+            "type": "string",
+            "description": "请求唯一标识，用于关联请求与响应，追踪业务链路",
+            "minLength": 1,
+            "maxLength": 64,
+            "examples": [
+              "REQ202510160001000001",
+              "TAX_REQ_87654321"
+            ]
+          },
+          "code": {
+            "type": "string",
+            "description": "响应状态码，标识请求处理结果（如成功、参数错误、系统异常等）",
+            "minLength": 1,
+            "maxLength": 10,
+            "examples": [
+              "0000",
+              "1001",
+              "5000"
+            ]
+          },
+          "success": {
+            "type": "boolean",
+            "description": "请求处理结果标识，true 表示处理成功，false 表示处理失败",
+            "examples": [
+              true,
+              false
+            ]
+          },
+          "message": {
+            "type": "string",
+            "description": "响应提示信息，说明处理结果或错误原因，便于问题排查",
+            "minLength": 1,
+            "maxLength": 512,
+            "examples": [
+              "涉税信息报送成功",
+              "detail数组中证件号码格式错误，请核对后重新提交"
+            ]
+          },
+          "data": {
+            "type": "object",
+            "description": "响应核心数据",
+            "additionalProperties": false,
+            "properties": {
+              "taskId": {
+                "type": "string",
+                "title": "任务ID"
+              },
+              "result": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "templateUrl": {
+                    "type": "string",
+                    "title": "模板地址",
+                    "description": "OSS 下载链接"
+                  }
+                },
+                "x-apifox-orders": [
+                  "templateUrl"
+                ]
+              },
+              "code": {
+                "type": "string",
+                "title": "任务code"
+              },
+              "message": {
+                "type": "string",
+                "title": "信息"
+              },
+              "businessStatus": {
+                "type": "string",
+                "description": "0 待处理 / 1 处理中 / 2 失败 / 3 成功 / 4 取消（终态：2/3/4）",
+                "title": "任务执行状态"
+              },
+              "serviceCode": {
+                "type": "string",
+                "description": "本接口为 qdshbx-web-qyxxcx",
+                "title": "任务类型代码"
+              },
+              "businessStatusName": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "title": "任务执行状态名称",
+                "description": "任务执行状态的中文名称，如“已成功”",
+                "examples": [
+                  "已成功"
+                ]
+              },
+              "serviceName": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "title": "任务类型名称",
+                "description": "任务类型的中文名称，如“互联网平台代办-报表数据查看”",
+                "examples": [
+                  "互联网平台代办-报表数据查看"
+                ]
+              },
+              "resultMessage": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "title": "结果信息",
+                "description": "任务执行结果补充信息，可为空"
+              },
+              "aggOrgId": {
+                "type": "integer",
+                "title": "企业ID",
+                "examples": [
+                  482734358988800
+                ]
+              }
+            },
+            "x-apifox-orders": [
+              "taskId",
+              "code",
+              "serviceCode",
+              "businessStatus",
+              "businessStatusName",
+              "serviceName",
+              "resultMessage",
+              "aggOrgId",
+              "message",
+              "result"
+            ],
+            "required": [
+              "taskId",
+              "result",
+              "code",
+              "serviceCode",
+              "businessStatus",
+              "message"
+            ]
+          }
+        },
+        "x-apifox-orders": [
+          "reqId",
+          "code",
+          "success",
+          "message",
+          "data"
+        ]
+      },
+      "itemSchema": {},
+      "description": "",
+      "mediaType": "",
+      "headers": []
+    }
+  ],
+  "responseExamples": [
+    {
+      "name": "成功示例",
+      "responseId": 789981527,
+      "data": "{\n    \"reqId\": \"486ad6fe76774a0ca08fd5b83d33e1e2\",\n    \"code\": \"SUCCESS\",\n    \"success\": true,\n    \"message\": \"成功\",\n    \"data\": {\n        \"businessStatusName\": \"已成功\",\n        \"code\": \"2000\",\n        \"serviceCode\": \"hlwptdb-xzmb\",\n        \"businessStatus\": 3,\n        \"screenshot\": null,\n        \"serviceName\": \"互联网平台代办-下载模版\",\n        \"resultMessage\": null,\n        \"message\": \"代办申报导入模板下载成功\",\n        \"result\": {\n            \"templateUrl\": \"https://qxy-oss-robot-product.qixiangyun.com/...\"\n        },\n        \"aggOrgId\": 482734358988800,\n        \"taskId\": 696469005446400\n    }\n}",
+      "description": "",
+      "oasKey": "",
+      "oasExtensions": "",
+      "id": 715340452
+    }
+  ],
+  "codeSamples": [],
+  "projectId": 2393904,
+  "moduleId": 306844,
+  "folderId": 100378854,
+  "ordering": 18,
+  "responsibleId": 0,
+  "commonResponseStatus": {},
+  "advancedSettings": {
+    "disabledSystemHeaders": {}
+  },
+  "customApiFields": {},
+  "oasExtensions": "",
+  "mockScript": {},
+  "createdAt": "2026-12-07T07:33:07.000Z",
+  "updatedAt": "2026-12-17T12:04:46.000Z",
+  "creatorId": 1452584,
+  "editorId": 1442097,
+  "creatorUserId": 1452584,
+  "editorUserId": 1442097,
+  "responseChildren": [],
+  "visibility": "INHERITED",
+  "securityScheme": {},
+  "callbacks": ""
+}

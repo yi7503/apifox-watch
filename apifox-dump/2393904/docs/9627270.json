@@ -1,0 +1,17 @@
+{
+  "id": 9627270,
+  "name": "2026年10月发布内容",
+  "sidebarTitle": "",
+  "content": "## 2026年10月发布内容\n\n发布日期：2026-10-31\n发布版本：V2.2026.10\n\n\n## 一、发票开具\n1. 校验优化：针对蓝字发票开具时金额、税额增加校验，减少“未知异常”的情况：\n    :::highlight purple 💡\n    金额校验：\n    明细行：当“单价、数量”不为空时，｜单价*数量-金额｜<=0.01；\n    汇总：合计金额（不含税）必须等于明细行不含税金额之和。\n    :::\n    \n    :::highlight purple 💡\n    税额校验：\n    普通征税：| 不含税金额 * 税率或征收率 - 税额 |<=0.06；\n    差额征税-差额开票：| （含税销售额-扣除额）÷（1+税率/征收率） * 税率- 税额 |<=0.06；\n    汇总：合计税额必须等于明细行税额之和。\n    :::\n    \n    \n    :::highlight purple 💡\n    汇总校验：\n    “合计金额”与“合计税额”之和必须等于“价税合计”。\n   \n   \n\n2. 申请红字确认单优化：适配农产品收购类发票查询对应蓝字发票的业务处理逻辑；\n3. 缺陷修复：根据蓝字发票号码查询红字信息确认单时，偶发无法查询到对应记录的问题；\n4. 差额征税（差额开票、全额开票）调整扣除凭证列表中“凭证类型”为必填；\n5. 机动车专用发票红冲：优化红冲明细行“规格型号”赋值逻辑，当用户申请不传时，不再根据蓝字发票自动赋值。\n\n   \n## 二、发票归集\n1. 已勾选发票归集：支持购买方名称和税号的信息解析适配；\n2. 申请全量发票汇总信息采集：新增支持回调功能；\n3. 单张发票详情归集：支持拖拉机与联合收割机特定要素信息返回。\n\n\n ## 三、发票查验\n1. 财政票据查验优化：\n    - 部分金额缺失、住院时间不准确的问题优化；\n    - 地方财政票据文件下载、财政票据明细解析优化适配，提升效率和准确度；\n    - 广西地区财政票据查验服务升级适配；\n    - 北京地区财政票据查验服务升级适配；\n    - 河南地区财政票据查验服务升级适配；\n    - 上海地区财政票据查验服务升级适配。\n\n2. 江苏车辆通行费发票查验时效优化。\n3. 海外电子发票查验\n   - 查验接口：https://openapi.qixiangyun.com/api-525905249\n   - 查验参数：https://openapi.qixiangyun.com/doc-9565415\n\n## 四、发票认证\n1. 新增进项发票数量查询功能，支持按照进项发票采集类型、发票类型、农产品发票类型、农产品处理状态、转内销标志、开票日期起止查询对应的发票数量。\n   - 接口地址：https://openapi.qixiangyun.com/api-522295194\n   <img width={500}        src=\"https://api.apifox.com/api/v1/projects/2393904/resources/703415/image-preview\" />\n   <img width={500}        src=\"https://api.apifox.com/api/v1/projects/2393904/resources/703416/image-preview\" />\n   \n2. 优化注销勾选业务处理过程。\n\n## 五、乐企发票\n1. 优化版式文件生成，支持“单位”字段超过页面宽度时换行处理\n   <img width={500}        src=\"https://api.apifox.com/api/v1/projects/2393904/resources/703417/image-preview\" />\n2. 优化未勾选发票清单初始化逻辑，定时更新未勾选发票清单，保证抵扣勾选数据准确性。\n\n\n## 六、发票识别\n1. 海关缴款书：新增支持“备注”信息返回；\n\n## 七、增值产品-申报附加\n1. 未开具发票扣除凭证清单\n   - 扣除项目清单查询：https://openapi.qixiangyun.com/api-524078209\n   - 未票清单税款所属期查询：https://openapi.qixiangyun.com/api-524086132\n   - 未票清单列表查询：https://openapi.qixiangyun.com/api-524086315\n   - 未票清单新建：https://openapi.qixiangyun.com/api-524086382\n   - 未票清单修改：https://openapi.qixiangyun.com/api-527734835\n   - 未票清单删除：https://openapi.qixiangyun.com/api-527735608\n   - 关联扣除凭证列表查询：https://openapi.qixiangyun.com/api-524086450\n   - 关联扣除凭证新建：https://openapi.qixiangyun.com/api-524086490\n   - 关联扣除凭证修改：https://openapi.qixiangyun.com/api-527738156\n   - 关联扣除凭证删除：https://openapi.qixiangyun.com/api-527738320\n   - 用途确认统计信息查询：https://openapi.qixiangyun.com/api-524078210\n   - 未票清单用途统计确认：https://openapi.qixiangyun.com/api-533381422\n   - 异步任务结果查询：https://openapi.qixiangyun.com/api-527733378\n\n\n   \n",
+  "folderId": 36975595,
+  "projectId": 2393904,
+  "moduleId": 306844,
+  "createdAt": "2026-11-03T02:00:02.000Z",
+  "updatedAt": "2026-11-06T09:56:29.000Z",
+  "creatorId": 3600994,
+  "editorId": 3600994,
+  "type": "",
+  "tags": [],
+  "visibility": "SHARED",
+  "filePath": null
+}

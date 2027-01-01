@@ -43,6 +43,7 @@
         "taskId"
       ]
     },
+    "required": false,
     "mediaType": "",
     "examples": [
       {
@@ -145,7 +146,29 @@
             "title": "错误信息"
           },
           "data": {
-            "type": "string"
+            "type": "object",
+            "properties": {
+              "individualId": {
+                "type": "string",
+                "title": "用户唯一标识",
+                "description": "需单独配置appkey"
+              },
+              "username": {
+                "type": "string",
+                "title": "用户名",
+                "description": "需单独配置appkey"
+              },
+              "sflx": {
+                "type": "string",
+                "title": "身份类型",
+                "description": "需单独配置appkey"
+              }
+            },
+            "x-apifox-orders": [
+              "individualId",
+              "username",
+              "sflx"
+            ]
           }
         },
         "required": [
@@ -188,11 +211,11 @@
   "oasExtensions": "",
   "mockScript": {},
   "createdAt": "2026-03-16T10:11:44.000Z",
-  "updatedAt": "2026-04-13T06:08:01.000Z",
+  "updatedAt": "2026-12-30T05:33:42.000Z",
   "creatorId": 2400309,
-  "editorId": 2795319,
+  "editorId": 2400309,
   "creatorUserId": 2400309,
-  "editorUserId": 2795319,
+  "editorUserId": 2400309,
   "responseChildren": [],
   "visibility": "SHARED",
   "securityScheme": {},

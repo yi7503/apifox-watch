@@ -1,0 +1,216 @@
+{
+  "id": 550472917,
+  "name": "查询回执通知书信息",
+  "type": "http",
+  "serverId": "",
+  "preProcessors": [],
+  "postProcessors": [],
+  "inheritPreProcessors": {},
+  "inheritPostProcessors": {},
+  "description": "",
+  "operationId": "getCusQueryList",
+  "sourceUrl": "",
+  "method": "post",
+  "path": "/v2/imex/cusRet",
+  "tags": [],
+  "status": "designing",
+  "requestBody": {
+    "type": "application/json",
+    "parameters": [],
+    "jsonSchema": {
+      "type": "object",
+      "x-apifox-refs": {
+        "01MAG9GSSCBP5ND2D256VT5R3P": {
+          "$ref": "#/definitions/338217546",
+          "x-apifox-overrides": {
+            "updateDateStart": null,
+            "updateDateEnd": null,
+            "entryId": null,
+            "declareStatus": null
+          }
+        }
+      },
+      "x-apifox-orders": [
+        "01MAG9GSSCBP5ND2D256VT5R3P"
+      ],
+      "properties": {}
+    },
+    "required": false,
+    "mediaType": "",
+    "examples": [
+      {
+        "name": "同步查询",
+        "value": "{\r\n    \"nsrsbh\": \"866524121000064931\",\r\n    \"queryType\": \"0\",\r\n    \"collectDateStart\": \"2026-01-01\",\r\n    \"collectDateEnd\": \"2026-01-31\",\r\n    \"pageNo\": 1,\r\n    \"pageSize\": 50\r\n}",
+        "mediaType": "application/json"
+      }
+    ],
+    "oasExtensions": "{}"
+  },
+  "parameters": {
+    "query": [],
+    "path": [],
+    "cookie": [],
+    "header": []
+  },
+  "commonParameters": {
+    "query": [],
+    "body": [],
+    "cookie": [],
+    "header": [
+      {
+        "name": "Content-Type"
+      },
+      {
+        "name": "access_token"
+      },
+      {
+        "name": "req_date"
+      },
+      {
+        "name": "req_sign"
+      }
+    ]
+  },
+  "auth": {},
+  "responses": [
+    {
+      "id": 152855625,
+      "name": "成功",
+      "code": 200,
+      "contentType": "json",
+      "jsonSchema": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "响应码，成功为 2000",
+            "examples": [
+              "2000"
+            ]
+          },
+          "message": {
+            "type": "string",
+            "description": "响应消息",
+            "examples": [
+              "成功"
+            ]
+          },
+          "success": {
+            "type": "boolean",
+            "description": "是否成功",
+            "examples": [
+              true
+            ]
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "total": {
+                  "type": "string",
+                  "title": "回执个数"
+                },
+                "rows": {
+                  "type": "object",
+                  "properties": {
+                    "entryId": {
+                      "type": "string",
+                      "title": "海关编号"
+                    },
+                    "cusCiqNo": {
+                      "type": "string",
+                      "title": "统一编号"
+                    },
+                    "cusRetSeqNo": {
+                      "type": "string",
+                      "title": "回执号"
+                    },
+                    "channelName": {
+                      "type": "string",
+                      "title": "回执状态"
+                    },
+                    "note": {
+                      "type": "string",
+                      "title": "回执详细信息"
+                    },
+                    "noticeDate": {
+                      "type": "string",
+                      "title": "回执时间"
+                    }
+                  },
+                  "x-apifox-orders": [
+                    "entryId",
+                    "cusCiqNo",
+                    "cusRetSeqNo",
+                    "channelName",
+                    "note",
+                    "noticeDate"
+                  ],
+                  "title": "回执信息集合"
+                }
+              },
+              "x-apifox-orders": [
+                "total",
+                "rows"
+              ]
+            }
+          },
+          "timestamp": {
+            "type": "string",
+            "title": "时间戳"
+          },
+          "reqId": {
+            "type": "string",
+            "title": "请求ID"
+          }
+        },
+        "x-apifox-refs": {},
+        "x-apifox-orders": [
+          "code",
+          "message",
+          "success",
+          "data",
+          "timestamp",
+          "reqId"
+        ]
+      },
+      "itemSchema": {},
+      "description": "成功",
+      "mediaType": "application/json",
+      "headers": [],
+      "oasExtensions": "{}"
+    }
+  ],
+  "responseExamples": [
+    {
+      "name": "示例 1",
+      "responseId": 152855625,
+      "data": "{\r\n    \"total\": \"1\",\r\n    \"rows\": [\r\n        {\r\n            \"cusRetSeqNo\": \"202200000001562445\",\r\n            \"entryId\": \"010120221000003461\",\r\n            \"cusCiqNo\": \"I20220000000291378\",\r\n            \"noticeDate\": \"2022-07-29 09: 53: 07\",\r\n            \"note\": \"退单，逻辑检查不通过：申报人员证号不能为空;\",\r\n            \"channelName\": \"海关退单/不受理\"\r\n        }\r\n    ]\r\n}",
+      "id": "01a2986a-5a90-72ea-a8ef-998c79a0bae9"
+    }
+  ],
+  "codeSamples": [],
+  "projectId": 2393904,
+  "moduleId": 306844,
+  "folderId": 102298377,
+  "ordering": 11,
+  "responsibleId": 0,
+  "commonResponseStatus": {},
+  "advancedSettings": {
+    "disabledSystemHeaders": {}
+  },
+  "customApiFields": {},
+  "oasExtensions": "{}",
+  "mockScript": {},
+  "createdAt": "2026-12-21T11:31:15.000Z",
+  "updatedAt": "2026-12-31T05:43:05.000Z",
+  "creatorId": 2118003,
+  "editorId": 2118003,
+  "creatorUserId": 2118003,
+  "editorUserId": 2118003,
+  "responseChildren": [],
+  "visibility": "INHERITED",
+  "securityScheme": {},
+  "callbacks": ""
+}

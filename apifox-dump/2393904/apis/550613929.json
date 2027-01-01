@@ -1,0 +1,332 @@
+{
+  "id": 550613929,
+  "name": "代理出口企业受托出口情况汇总报告上传",
+  "type": "http",
+  "serverId": "",
+  "preProcessors": [],
+  "postProcessors": [],
+  "inheritPreProcessors": {},
+  "inheritPostProcessors": {},
+  "description": "## 接口描述\n\n代理出口企业受托出口情况汇总报告上传（异步任务）：支持新增（ywlx=0）、更正（ywlx=1）、全量作废（ywlx=2）。\n先请求本接口返回 `taskId`，再通过「代理出口企业受托出口情况汇总报告上传结果查询」接口查询任务结果。\n\n## 请求参数\n\n| 参数 | 类型 | 必填 | 说明 |\n| --- | --- | --- | --- |\n| aggOrgId | Long | 是 | 企业ID |\n| accountId | Long | 是 | 账号ID |\n| bsqjlx | String | 是 | 报送期间类型：0=月度，1=季度 |\n| bsnd | String | 是 | 报送年度，如：2026 |\n| bsqj | String | 是 | 报送期间：1月 ，2月，3月，4月，5月，6月，7月，8月，9月，10月，11月，12月，1季度，2季度，3季度，4季度 |\n| ywlx | String | 是 | 业务类型：0=新增、1=更正、2=全量作废 |\n| ywData | Object | 条件必传 | ywlx=2 全量作废时不能上传；ywlx=0/1 时必传 |\n| ywData.skssqq | String | 是 | 报送所属期起，yyyy-MM-dd |\n| ywData.skssqz | String | 是 | 报送所属期止，yyyy-MM-dd |\n| ywData.ckjeHj | String | 是 | 出口金额合计，保留两位小数（上传时总额，更正部分业务也是更正完后总额） |\n| ywData.bsmxSlHj | String | 是 | 报送明细数量合计，保留两位小数 |\n| ywData.mxList | Array | 是 | 业务明细，最多 50 条（含）报关单 |\n| ywData.mxList[].hgckbgdh | String | 是 | 海关出口报关单号 |\n| ywData.mxList[].sjwtckfMc | String | 是 | 实际委托出口方/平台企业名称 |\n| ywData.mxList[].sjwtckfNsrsbh | String | 是 | 实际委托出口方/平台企业纳税人识别号（统一社会信用代码） |\n| ywData.mxList[].ckje | String | 是 | 出口金额，0.00（保留两位小数） |\n\n## 返回参数\n\n| 参数 | 说明 |\n| --- | --- |\n| code | 返回码 |\n| message | 返回信息 |\n| data.taskId | 任务ID（任务id） |\n\n\n",
+  "operationId": "",
+  "sourceUrl": "",
+  "method": "POST",
+  "path": "/v2/tax/qys/loadWtckqkhzb",
+  "tags": [],
+  "status": "released",
+  "requestBody": {
+    "type": "application/json",
+    "parameters": [],
+    "jsonSchema": {
+      "type": "object",
+      "properties": {
+        "aggOrgId": {
+          "type": "string",
+          "title": "企业ID",
+          "description": "必传，企业ID"
+        },
+        "accountId": {
+          "type": "string",
+          "title": "账号ID"
+        },
+        "bsqj": {
+          "type": "string",
+          "title": "报送期间",
+          "description": "必传；选项：1月 ，2月，3月，4月，5月，6月，7月，8月，9月，10月，11月，12月，1季度，2季度，3季度，4季度"
+        },
+        "bsnd": {
+          "type": "string",
+          "title": "报送年度",
+          "description": "必传，如：2026"
+        },
+        "ywlx": {
+          "type": "string",
+          "title": "业务类型",
+          "description": "必传，0=新增、1=更正、2=全量作废"
+        },
+        "ywData": {
+          "type": "object",
+          "title": "上传业务数据",
+          "properties": {
+            "skssqq": {
+              "type": "string",
+              "title": "报送所属期起",
+              "description": "必传，yyyy-MM-dd"
+            },
+            "skssqz": {
+              "type": "string",
+              "title": "报送所属期止",
+              "description": "必传，yyyy-MM-dd"
+            },
+            "ckjeHj": {
+              "type": "string",
+              "title": "出口金额合计",
+              "description": "必传，保留两位小数，上传时总额（即使更正部分业务也是更正完后总额）"
+            },
+            "bsmxSlHj": {
+              "type": "string",
+              "title": "报送明细数量合计",
+              "description": "必传，保留两位小数"
+            },
+            "mxList": {
+              "type": "array",
+              "title": "业务明细",
+              "description": "存在多行仅支持50条（含）以内报关单填报",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "hgckbgdh": {
+                    "type": "string",
+                    "title": "海关出口报关单号",
+                    "description": "必传"
+                  },
+                  "sjwtckfMc": {
+                    "type": "string",
+                    "title": "实际委托出口方/平台企业名称",
+                    "description": "必传"
+                  },
+                  "sjwtckfNsrsbh": {
+                    "type": "string",
+                    "title": "实际委托出口方/平台企业纳税人识别号（统一社会信用代码）",
+                    "description": "必传"
+                  },
+                  "ckje": {
+                    "type": "string",
+                    "title": "出口金额",
+                    "description": "必传，0.00（保留两位小数）"
+                  }
+                },
+                "required": [
+                  "hgckbgdh",
+                  "sjwtckfMc",
+                  "sjwtckfNsrsbh",
+                  "ckje"
+                ],
+                "x-apifox-orders": [
+                  "hgckbgdh",
+                  "sjwtckfMc",
+                  "sjwtckfNsrsbh",
+                  "ckje"
+                ]
+              }
+            }
+          },
+          "required": [
+            "skssqq",
+            "skssqz",
+            "ckjeHj",
+            "bsmxSlHj"
+          ],
+          "x-apifox-orders": [
+            "skssqq",
+            "skssqz",
+            "ckjeHj",
+            "bsmxSlHj",
+            "mxList"
+          ]
+        },
+        "bsqjlx": {
+          "type": "string",
+          "title": "报送期间类型",
+          "description": "必传，0=月度 1=季度"
+        }
+      },
+      "required": [
+        "aggOrgId",
+        "bsqjlx",
+        "bsnd",
+        "bsqj",
+        "ywlx"
+      ],
+      "x-apifox-orders": [
+        "aggOrgId",
+        "accountId",
+        "bsqjlx",
+        "bsnd",
+        "bsqj",
+        "ywlx",
+        "ywData"
+      ]
+    },
+    "required": true,
+    "mediaType": "",
+    "examples": [
+      {
+        "value": "{\n  \"aggOrgId\": \"447000000000000200\",\n  \"accountId\": \"447000000000000201\",\n  \"bsqjlx\": \"0\",\n  \"bsnd\": \"2026\",\n  \"bsqj\": \"1月\",\n  \"ywlx\": \"0\",\n  \"ywData\": {\n    \"skssqq\": \"2026-01-01\",\n    \"skssqz\": \"2026-01-31\",\n    \"ckjeHj\": \"1000.00\",\n    \"bsmxSlHj\": \"2.00\",\n    \"mxList\": [\n      {\n        \"hgckbgdh\": \"海关出口报关单号001\",\n        \"sjwtckfMc\": \"实际委托出口方A\",\n        \"sjwtckfNsrsbh\": \"91310000XXXXXXXXXX\",\n        \"ckje\": \"600.00\"\n      },\n      {\n        \"hgckbgdh\": \"海关出口报关单号002\",\n        \"sjwtckfMc\": \"实际委托出口方B\",\n        \"sjwtckfNsrsbh\": \"91310000YYYYYYYYYY\",\n        \"ckje\": \"400.00\"\n      }\n    ]\n  }\n}",
+        "mediaType": "application/json",
+        "description": ""
+      }
+    ],
+    "oasExtensions": ""
+  },
+  "parameters": {
+    "query": [],
+    "path": [],
+    "cookie": [],
+    "header": [
+      {
+        "required": true,
+        "description": "",
+        "type": "string",
+        "id": "QC9t2uwmMc",
+        "enable": true,
+        "name": "Content-Type",
+        "sampleValue": "application/json"
+      },
+      {
+        "required": true,
+        "description": "通过调用access_token接口返回的access_token值",
+        "type": "string",
+        "id": "HDGNYv524W",
+        "enable": true,
+        "name": "access_token",
+        "sampleValue": "{{access_token}}"
+      },
+      {
+        "required": true,
+        "description": "当前时间转为的毫秒数",
+        "type": "string",
+        "id": "H0dlkTCZDB",
+        "enable": true,
+        "name": "req_date",
+        "sampleValue": "{{req_date}}"
+      },
+      {
+        "required": true,
+        "description": "签名算法得到的签名",
+        "type": "string",
+        "id": "m3kJkPvWbv",
+        "enable": true,
+        "name": "req_sign",
+        "sampleValue": "{{req_sign}}"
+      }
+    ]
+  },
+  "commonParameters": {
+    "query": [],
+    "body": [],
+    "cookie": [],
+    "header": [
+      {
+        "name": "Content-Type"
+      },
+      {
+        "name": "access_token"
+      },
+      {
+        "name": "req_date"
+      },
+      {
+        "name": "req_sign"
+      }
+    ]
+  },
+  "auth": {},
+  "responses": [
+    {
+      "id": 169469498,
+      "name": "成功",
+      "code": 200,
+      "contentType": "json",
+      "jsonSchema": {
+        "type": "object",
+        "x-apifox-refs": {},
+        "x-apifox-orders": [
+          "reqId",
+          "code",
+          "success",
+          "message",
+          "data"
+        ],
+        "properties": {
+          "reqId": {
+            "type": "string",
+            "title": "请求id",
+            "description": "由服务器端生成的唯一标识，对应每次请求"
+          },
+          "code": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "title": "错误码",
+            "description": "成功时为SUCCESS；参数校验失败为PARAMETER_ERROR等"
+          },
+          "success": {
+            "type": "boolean",
+            "title": "是否成功标记",
+            "description": "接口是否成功（是否发生业务异常）"
+          },
+          "message": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "title": "错误信息",
+            "description": "成功时为\"成功\"；失败时为错误提示"
+          },
+          "data": {
+            "type": "object",
+            "title": "返回数据",
+            "x-apifox-refs": {},
+            "x-apifox-orders": [
+              "taskId"
+            ],
+            "properties": {
+              "taskId": {
+                "type": "string",
+                "title": "任务ID",
+                "description": "异步任务ID，用于调用对应结果查询接口"
+              }
+            },
+            "required": [
+              "taskId"
+            ]
+          }
+        },
+        "required": [
+          "reqId",
+          "code",
+          "success",
+          "message"
+        ]
+      },
+      "itemSchema": {},
+      "description": "",
+      "mediaType": "",
+      "headers": []
+    }
+  ],
+  "responseExamples": [
+    {
+      "name": "成功（实测）",
+      "responseId": 169469498,
+      "data": "{\n    \"reqId\": \"6054157a26994d4e962630487bb62be1\",\n    \"code\": \"SUCCESS\",\n    \"success\": true,\n    \"message\": \"成功\",\n    \"data\": {\n        \"taskId\": \"698794873680128\"\n    }\n}",
+      "id": "01a29c91-f034-7299-b418-2b7671cdbf72"
+    }
+  ],
+  "codeSamples": [],
+  "projectId": 2393904,
+  "moduleId": 306844,
+  "folderId": 102736359,
+  "ordering": 10,
+  "responsibleId": 0,
+  "commonResponseStatus": {},
+  "advancedSettings": {
+    "disabledSystemHeaders": {},
+    "isDefaultUrlEncoding": 1
+  },
+  "customApiFields": {},
+  "oasExtensions": "",
+  "mockScript": {},
+  "createdAt": "2026-12-22T03:10:19.000Z",
+  "updatedAt": "2026-12-30T13:34:42.000Z",
+  "creatorId": 1442097,
+  "editorId": 1476015,
+  "creatorUserId": 1442097,
+  "editorUserId": 1476015,
+  "responseChildren": [],
+  "visibility": "INHERITED",
+  "securityScheme": {},
+  "callbacks": ""
+}

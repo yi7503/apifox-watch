@@ -1,0 +1,244 @@
+{
+  "id": 527734835,
+  "name": "未票清单修改",
+  "type": "http",
+  "serverId": "",
+  "preProcessors": [],
+  "postProcessors": [],
+  "inheritPreProcessors": {},
+  "inheritPostProcessors": {},
+  "description": "",
+  "operationId": "",
+  "sourceUrl": "",
+  "method": "post",
+  "path": "/v2/invoice/tax/surcharge/wpqdUpdate",
+  "tags": [],
+  "status": "released",
+  "requestBody": {
+    "type": "application/json",
+    "parameters": [],
+    "jsonSchema": {
+      "type": "object",
+      "properties": {
+        "wpqdList": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "kcqhsxse": {
+                "type": "number",
+                "title": "扣除前含税销售额"
+              },
+              "uuid": {
+                "type": "string",
+                "title": "唯一标识"
+              }
+            },
+            "x-apifox-orders": [
+              "kcqhsxse",
+              "uuid"
+            ],
+            "required": [
+              "uuid",
+              "kcqhsxse"
+            ]
+          }
+        }
+      },
+      "required": [
+        "wpqdList"
+      ],
+      "x-apifox-orders": [
+        "01M5KQPRMY1V2KEASJEZDSG67P",
+        "wpqdList"
+      ],
+      "x-apifox-refs": {
+        "01M5KQPRMY1V2KEASJEZDSG67P": {
+          "$ref": "#/definitions/322938156"
+        }
+      }
+    },
+    "required": false,
+    "mediaType": "",
+    "examples": [
+      {
+        "value": "{\r\n    \"nsrsbh\": \"************PDDL2G\",\r\n    \"kpyfq\": \"202401\",\r\n    \"kpyfz\": \"202402\",\r\n    \"jxxbz\": \"jx\",\r\n    \"fplx\": \"10,14\"\r\n}",
+        "mediaType": "application/xml",
+        "description": ""
+      },
+      {
+        "name": "示例 1",
+        "value": "{\n    \"nsrsbh\": \"91310118MAD57L***\",\n    \"aggOrgId\": \"53547492576***\",\n    \"wpqdList\": [\n        {\n            \"kcqhsxse\": 4.4,\n            \"uuid\": \"ea03f393ffa04e79b674f7b9ec***\"\n        }\n    ]\n}",
+        "mediaType": "application/json"
+      }
+    ],
+    "oasExtensions": ""
+  },
+  "parameters": {
+    "query": [],
+    "path": [],
+    "cookie": [],
+    "header": [
+      {
+        "id": "S4CQ6aHueY",
+        "name": "access_token",
+        "required": true,
+        "description": "",
+        "type": "string",
+        "enable": true,
+        "sampleValue": "{{access_token}}"
+      },
+      {
+        "id": "c2c8mNZDgi",
+        "name": "req_date",
+        "required": true,
+        "description": "",
+        "type": "string",
+        "enable": true,
+        "sampleValue": "{{req_date}}"
+      },
+      {
+        "id": "491JAzxqeH",
+        "name": "req_sign",
+        "required": true,
+        "description": "",
+        "type": "string",
+        "enable": true,
+        "sampleValue": "{{req_sign}}"
+      }
+    ]
+  },
+  "commonParameters": {
+    "query": [],
+    "body": [],
+    "cookie": [],
+    "header": [
+      {
+        "name": "Content-Type"
+      },
+      {
+        "name": "access_token"
+      },
+      {
+        "name": "req_date"
+      },
+      {
+        "name": "req_sign"
+      }
+    ]
+  },
+  "auth": {},
+  "responses": [
+    {
+      "id": 42947649,
+      "name": "成功",
+      "code": 200,
+      "contentType": "json",
+      "jsonSchema": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "taskId": {
+                "type": "string",
+                "title": "异步任务id"
+              },
+              "uuid": {
+                "type": "string",
+                "title": "唯一标识"
+              },
+              "wpqdList": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "message": {
+                      "type": "string",
+                      "title": "处理状态对应的描述信息"
+                    },
+                    "uuid": {
+                      "type": "string",
+                      "title": "唯一标识"
+                    },
+                    "zt": {
+                      "type": "integer",
+                      "title": "处理状态",
+                      "description": "2-失败，3-成功"
+                    }
+                  },
+                  "x-apifox-orders": [
+                    "message",
+                    "uuid",
+                    "zt"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "uuid",
+              "wpqdList"
+            ],
+            "x-apifox-orders": [
+              "taskId",
+              "uuid",
+              "wpqdList"
+            ]
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "x-apifox-orders": [
+          "01M5KQV3SVNPTB66V921Q1J21Q",
+          "data"
+        ],
+        "x-apifox-refs": {
+          "01M5KQV3SVNPTB66V921Q1J21Q": {
+            "$ref": "#/definitions/322938157"
+          }
+        }
+      },
+      "itemSchema": {},
+      "description": "",
+      "mediaType": "",
+      "headers": [],
+      "oasExtensions": ""
+    }
+  ],
+  "responseExamples": [
+    {
+      "name": "成功示例",
+      "responseId": 42947649,
+      "data": "{\n    \"code\": \"2000\",\n    \"success\": true,\n    \"message\": \"成功\",\n    \"data\": {\n        \"taskId\": null,\n        \"uuid\": \"ea03f393ffa04e79b674f7b9ecc60a2d\",\n        \"wpqdList\": [\n            {\n                \"message\": \"保存项目成功！\",\n                \"uuid\": \"ea03f393ffa04e79b674f7b9ecc60a2d\",\n                \"zt\": 3\n            }\n        ]\n    },\n    \"timestamp\": \"2026-10-23 14:37:25\",\n    \"reqId\": \"inv-tax-common5509c93e-2634-4d1a-93ca-afcbd1999a4c\"\n}",
+      "description": "",
+      "oasKey": "",
+      "oasExtensions": "",
+      "id": 42947650
+    }
+  ],
+  "codeSamples": [],
+  "projectId": 2393904,
+  "moduleId": 306844,
+  "folderId": 97431658,
+  "ordering": 39,
+  "responsibleId": 2118003,
+  "commonResponseStatus": {},
+  "advancedSettings": {
+    "disabledSystemHeaders": {},
+    "isDefaultUrlEncoding": 1
+  },
+  "customApiFields": {},
+  "oasExtensions": "",
+  "mockScript": {},
+  "createdAt": "2026-10-22T09:32:58.000Z",
+  "updatedAt": "2026-11-05T08:59:09.000Z",
+  "creatorId": 2118003,
+  "editorId": 2118003,
+  "creatorUserId": 2118003,
+  "editorUserId": 2118003,
+  "responseChildren": [],
+  "visibility": "INHERITED",
+  "securityScheme": {},
+  "callbacks": ""
+}

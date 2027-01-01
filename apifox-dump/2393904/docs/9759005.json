@@ -1,0 +1,17 @@
+{
+  "id": 9759005,
+  "name": "2026年11月发布内容",
+  "sidebarTitle": "",
+  "content": ":::highlight orange 💡\n升级优化点：\n1. 支持通用申报、残疾人保障金、非税收入（垃圾处理费及特殊区域的水利）的更正申报\n2. 支持残保金、资源税、通用申报工会和水利、文化事业建设费分品目的分开的申报作废\n3. 增值税期末留扺退税意愿补充填报的采集、查询、修改\n4. 支持跨区域涉税事项管理查询\n5. 新版增值税：新增数据暂存任务\n6. 申报、缴款新增房产税品目的参数用于房产税所属期不同一个申报月份申报处理\n7. 其他\n:::\n## 一、支持通用申报、残疾人保障金、非税收入（垃圾处理费及特殊区域的水利）的更正申报\n1. 涉及接口：申报更正接口新增残疾人保障金、非税收入（垃圾处理费及特殊区域的水利）的更正申报的能力\n2. 接口变化：cbjData、ghjfData、ghjfData，按业务需求进行对接\n![image.png](https://api.apifox.com/api/v1/projects/2393904/resources/708724/image-preview)\n## 二、支持残保金、资源税、通用申报工会和水利、文化事业建设费分品目的分开的申报作废\n1. 涉及接口：发起作废申报任务\n2. 接口变化：新增zsxmdm参数支持通用申报工会和水利的分类申报\n3. 残保金、资源税的申报请求对应应征凭证种类代码作废\n4. 文化事业建设费请求zspmdm进行作废\n![image.png](https://api.apifox.com/api/v1/projects/2393904/resources/708725/image-preview)\n\n## 三、増値税期末留扺退税意愿补充填报的采集、查询、修改\n1. 增值税新增业务\n2. 涉及接口：期末留抵退税意愿补充填报任务、期末留抵退税意愿补充填报任务结果\n3. 运用场景：部分企业申报完需要操作留抵退税,但是这个弹框是在申报成功后出现，有时候会出现税局不稳定这个结果没法精准捕捉到下次重试是轮询申报结果，看不到这个弹框，所以没法在流程上处理。\n![image.png](https://api.apifox.com/api/v1/projects/2393904/resources/708727/image-preview)\n4. 税局是允许事后处理的，在一个单独模块在进行留抵退税选择\n![image.png](https://api.apifox.com/api/v1/projects/2393904/resources/708728/image-preview)\n![image.png](https://api.apifox.com/api/v1/projects/2393904/resources/708729/image-preview)\n5.实际运用：可以考虑把这个能力作为一个独立功能提供客户使用，这个新增接口也支持先查询再进行操作确认。\n\n## 四、支持跨区域涉税事项管理查询\n1、新增接口：发起跨区域涉税事项报告任务、获取跨区域涉税事项报告任务结果\nhttps://openapi.qixiangyun.com/doc-9741864\n2、税局路径：跨区域涉税事项报告界面\n![image.png](https://api.apifox.com/api/v1/projects/2393904/resources/707910/image-preview)\n![image.png](https://api.apifox.com/api/v1/projects/2393904/resources/707911/image-preview)\n3、实际运用\n用法：建安、运输、专业服务等异地经营特征明显行业的真实性核验；总部经济与税源归属分析；招商政策兑现与税源监测。\n## 五、新版增值税：新增数据暂存任务\n1. 涉及接口：上传各税种申报表数据、上传各税种申报表EXCEL数据\n2. 接口变化：新增参数是否保存\n3. 实际运用场景：新版增值税可以先将申报表数据发到税局填一遍，rpa不进行任何数据比对，填写完成后将税局整张报表数据返回\n4. 目前仅支持新版增值税发起任务。\n- isDirectDeclare=true，这个参数才有效。\n- isDirectDeclare=true，isDirectSave等于Y则是暂存\n- isDirectDeclare=true，isDirectSave为空则是申报\n- \n ![image.png](https://api.apifox.com/api/v1/projects/2393904/resources/708730/image-preview)\n## 七、申报、缴款新增房产税品目的参数用于房产税所属期不同一个申报月份申报处理\n1、涉及接口：上传各税种申报表数据、发起税款缴纳任务\n2、接口变化：新增参数房产税zspmDms房产税征收品目\n3、运用场景：存在房产税从价计征、从租计征申报所属期不一致，有的客户选项分开申报，有的客户选择合并申报的情况。税局默认是合并申报，如果要分开申报则需要单独选择所属期，根据这个参数rpa判断是否需要单独选项税局的所属期\n4、处理逻辑：zspmDms这个参数从价计征、从租计征这两个值都有时，则按照合并处理，不进行所属期筛选；只有一个值时。筛选所属期进行申报\n\n## 六、其他\n1. 申报查询定期定额支持水利建设基金和个人所得税项目分开返回\n2. excel文件上传是增加：解析中的纳税人识别号与申报接口请求的aggOrgId对应的纳税人识别号与文件解析到纳税人识别号进行一致的校验\n3. 提高时效：初始化去掉截图\n4. 新版增值税-本年累计数据查询进行时效的优化\n\n",
+  "folderId": 36975649,
+  "projectId": 2393904,
+  "moduleId": 306844,
+  "createdAt": "2026-11-27T09:22:24.000Z",
+  "updatedAt": "2026-11-30T10:15:32.000Z",
+  "creatorId": 1476015,
+  "editorId": 1476015,
+  "type": "",
+  "tags": [],
+  "visibility": "INHERITED",
+  "filePath": null
+}
