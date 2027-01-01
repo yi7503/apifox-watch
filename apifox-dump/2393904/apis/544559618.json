@@ -1,0 +1,313 @@
+{
+  "id": 544559618,
+  "name": "增值税及附加税费异步算税反馈",
+  "type": "http",
+  "serverId": "",
+  "preProcessors": [
+    {
+      "type": "commonScript",
+      "data": [
+        408221
+      ],
+      "defaultEnable": true,
+      "enable": true,
+      "id": "08iTV4Y3uIzqs3I8SUsoq",
+      "executionTiming": "prerequest"
+    }
+  ],
+  "postProcessors": [],
+  "inheritPreProcessors": {},
+  "inheritPostProcessors": {},
+  "description": "## 接口描述\n该接口是同步接口。\n\n## 错误码\n\n| **错误代码** | **错误信息**\t | **解决方案**|\n| --- | --- | --- |\n| 4003 | 没有找到对应的企业！ |\n| 4002 | aggOrgId请求参数不能为空！ |",
+  "operationId": "",
+  "sourceUrl": "",
+  "method": "post",
+  "path": "/v2/iit/zzsjfjs/getAsyncCalcIndividualIncomeTaxFeedback",
+  "tags": [],
+  "status": "released",
+  "requestBody": {
+    "type": "application/json",
+    "parameters": [],
+    "jsonSchema": {
+      "type": "object",
+      "properties": {
+        "aggOrgId": {
+          "type": "string",
+          "title": "维护企业信息接口返回的 aggOrgId"
+        },
+        "accountId": {
+          "type": "string",
+          "title": "账号ID"
+        },
+        "taskId": {
+          "type": "string",
+          "title": "任务ID"
+        }
+      },
+      "required": [
+        "aggOrgId",
+        "accountId",
+        "taskId"
+      ],
+      "x-apifox-orders": [
+        "aggOrgId",
+        "accountId",
+        "taskId"
+      ]
+    },
+    "required": false,
+    "mediaType": "",
+    "examples": [
+      {
+        "value": "{\r\n\t\"aggOrgId\": \"4539696148287232\",\r\n\t\"accountId\": \"4552900726228096\",\r\n\t\"taskId\": \"1000000000000001304\"\r\n}",
+        "mediaType": "application/json",
+        "description": ""
+      }
+    ],
+    "oasExtensions": ""
+  },
+  "parameters": {
+    "query": [],
+    "path": [],
+    "cookie": [],
+    "header": [
+      {
+        "required": true,
+        "description": "",
+        "type": "string",
+        "id": "QC9t2uwmMc",
+        "enable": true,
+        "name": "Content-Type",
+        "sampleValue": "application/json"
+      },
+      {
+        "required": true,
+        "description": "通过调用access_token接口返回的access_token值",
+        "type": "string",
+        "id": "HDGNYv524W",
+        "enable": true,
+        "name": "access_token",
+        "sampleValue": "{{access_token}}"
+      },
+      {
+        "required": true,
+        "description": "当前时间转为的毫秒数",
+        "type": "string",
+        "id": "H0dlkTCZDB",
+        "enable": true,
+        "name": "req_date",
+        "sampleValue": "{{req_date}}"
+      },
+      {
+        "required": true,
+        "description": "签名算法得到的签名",
+        "type": "string",
+        "id": "m3kJkPvWbv",
+        "enable": true,
+        "name": "req_sign",
+        "sampleValue": "{{req_sign}}"
+      }
+    ]
+  },
+  "commonParameters": {
+    "query": [],
+    "body": [],
+    "cookie": [],
+    "header": [
+      {
+        "name": "Content-Type"
+      },
+      {
+        "name": "access_token"
+      },
+      {
+        "name": "req_date"
+      },
+      {
+        "name": "req_sign"
+      }
+    ]
+  },
+  "auth": {},
+  "responses": [
+    {
+      "id": 591724188,
+      "name": "成功",
+      "code": 200,
+      "contentType": "json",
+      "jsonSchema": {
+        "type": "object",
+        "x-apifox-refs": {},
+        "x-apifox-orders": [
+          "reqId",
+          "code",
+          "success",
+          "message",
+          "data"
+        ],
+        "properties": {
+          "code": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "title": "错误码",
+            "description": "错误码"
+          },
+          "success": {
+            "description": "接口是否成功（是否发生业务异常）",
+            "type": "boolean",
+            "title": "是否成功标记"
+          },
+          "reqId": {
+            "description": "由服务器端生成的唯一标识，对应每次请求。排查接口异常时，可提供该字段方便定位",
+            "type": "string",
+            "title": "请求id"
+          },
+          "message": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "title": "错误信息"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "taskId": {
+                "type": "string",
+                "title": "任务ID"
+              },
+              "taskTypeCode": {
+                "type": "string",
+                "title": "任务类型代码"
+              },
+              "taskTypeName": {
+                "type": "string",
+                "title": "任务类型名称"
+              },
+              "taskStatus": {
+                "type": "string",
+                "title": "任务执行状态",
+                "enum": [
+                  "1",
+                  "2",
+                  "3"
+                ],
+                "x-apifox-enum": [
+                  {
+                    "value": "1",
+                    "name": "执行中",
+                    "description": ""
+                  },
+                  {
+                    "value": "2",
+                    "name": "失败",
+                    "description": ""
+                  },
+                  {
+                    "value": "3",
+                    "name": "已完成",
+                    "description": ""
+                  }
+                ]
+              },
+              "taskStatusName": {
+                "type": "string",
+                "title": "任务执行状态名称"
+              },
+              "code": {
+                "type": "string",
+                "title": "任务code"
+              },
+              "message": {
+                "type": "string",
+                "title": "执行任务信息"
+              },
+              "result": {
+                "$ref": "#/definitions/334303921",
+                "title": "任务返回业务结果"
+              }
+            },
+            "x-apifox-refs": {},
+            "x-apifox-orders": [
+              "taskId",
+              "taskTypeCode",
+              "taskTypeName",
+              "taskStatus",
+              "taskStatusName",
+              "code",
+              "message",
+              "result"
+            ],
+            "required": [
+              "taskId",
+              "message",
+              "code",
+              "taskStatusName",
+              "taskStatus",
+              "taskTypeName",
+              "taskTypeCode",
+              "result"
+            ]
+          }
+        },
+        "required": [
+          "code",
+          "success",
+          "reqId",
+          "message"
+        ]
+      },
+      "itemSchema": {},
+      "description": "",
+      "mediaType": "",
+      "headers": [],
+      "oasExtensions": ""
+    }
+  ],
+  "responseExamples": [
+    {
+      "name": "成功示例",
+      "responseId": 591724188,
+      "data": "{\n    \"code\": \"2000\",\n    \"reqId\": \"53ae1981bb6d4a4a8300ac35eacf85fc\",\n    \"success\": true,\n    \"data\": {\n        \"taskId\": \"1000000000000001102\",\n        \"taskTypeCode\": \"gs-zzsjfjsYbss\",\n        \"taskTypeName\": \"增值税及附加税费异步算税\",\n        \"taskStatus\": \"3\",\n        \"taskStatusName\": \"执行成功\",\n        \"code\": \"2000\",\n        \"message\": \"异步算税成功\",\n        \"result\": {\n            \"qymc\": \"企业名称\",\n            \"nsrsbh\": \"91***************W\",\n            \"areaid\": \"330000\",\n            \"bmbh\": \"\",\n            \"bmmc\": \"\",\n            \"skssq\": \"202503\",\n            \"zzsjfjs\": {\n                \"sscglb\": [\n                    {\n                        \"xm\": \"张三\",\n                        \"zzlx\": \"居民身份证\",\n                        \"zzhm\": \"110101199001011234\",\n                        \"kjywfsrq\": \"2026-11-20\",\n                        \"ysjyxm\": \"货物销售\",\n                        \"fphm\": \"00087654\",\n                        \"sfdkfp\": \"是\",\n                        \"xse\": 25000.00,\n                        \"gdzsl\": \"1%\",\n                        \"zzsjmxzdm\": \"0001011608\",\n                        \"zzsjmxzmc\": \"小规模纳税人减按1%征收率征收增值税\",\n                        \"zzsjmse\": 500.00,\n                        \"ykjzzs\": 250.00,\n                        \"cswhjsssysl\": 0.07,\n                        \"cswhjssjmxzmc\": \"增值税小规模纳税人城市维护建设税减征\",\n                        \"cswhjssjmxzdm\": \"0001011608\",\n                        \"cswhjssjmse\": 8.75,\n                        \"cswhjssykjse\": 8.75,\n                        \"jyffjsysl\": 0.03,\n                        \"jyffjjmxzmc\": \"增值税小规模纳税人教育费附加减征\",\n                        \"jyffjjmxzdm\": \"0061049901\",\n                        \"jyffjmsehj\": 3.75,\n                        \"jyffjykjfy\": 3.75,\n                        \"dfjyfjsysl\": 0.02,\n                        \"dfjyfjjmxzmc\": \"增值税小规模纳税人地方教育附加减征\",\n                        \"dfjyfjjmxzdm\": \"0099049901\",\n                        \"dfjyfjjmse\": 2.50,\n                        \"dfjyfjykjfy\": 2.50,\n                        \"ykjfjsehj\": 15.00,\n                        \"bz\": \"代开发票，小规模减征优惠\"\n                    }\n                ],\n                \"sssbyylb\": [],\n                \"sszrs\": 1,\n                \"sssbrs\": 2\n            }\n        }\n    }\n}",
+      "id": 464248419
+    },
+    {
+      "name": "异常示例",
+      "responseId": 591724188,
+      "data": "{\n    \"code\": \"4002\",\n    \"success\": false,\n    \"message\": \"aggOrgId请求参数不能为空！\",\n    \"reqId\": \"c1543b641ff9488ab1f39a13fb198c6a\"\n}",
+      "id": 464248420
+    },
+    {
+      "name": "任务执行中",
+      "responseId": 591724188,
+      "data": "{\n    \"code\": \"4001\",\n    \"success\": false,\n    \"message\": \"1000000000000001304：当前任务执行中！\",\n    \"reqId\": \"238e301d9d8342bfa54ea0c8ced83fca\"\n}",
+      "id": 464248421
+    }
+  ],
+  "codeSamples": [],
+  "projectId": 2393904,
+  "moduleId": 306844,
+  "folderId": 101311121,
+  "ordering": 98,
+  "responsibleId": 0,
+  "commonResponseStatus": {},
+  "advancedSettings": {
+    "disabledSystemHeaders": {},
+    "isDefaultUrlEncoding": 1
+  },
+  "customApiFields": {},
+  "oasExtensions": "",
+  "mockScript": {},
+  "createdAt": "2026-12-04T02:06:02.000Z",
+  "updatedAt": "2026-12-09T02:00:05.000Z",
+  "creatorId": 1452584,
+  "editorId": 3222025,
+  "creatorUserId": 1452584,
+  "editorUserId": 3222025,
+  "responseChildren": [],
+  "visibility": "SHARED",
+  "securityScheme": {},
+  "callbacks": ""
+}

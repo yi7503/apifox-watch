@@ -37,6 +37,7 @@
         "aggOrgId"
       ]
     },
+    "required": false,
     "mediaType": "",
     "examples": [
       {
@@ -142,15 +143,29 @@
                     "name": {
                       "type": "string",
                       "title": "纳税人名称"
+                    },
+                    "startDate": {
+                      "type": "string",
+                      "title": "服务期限开始时间",
+                      "description": "YYYYMMDD 格式，如 20260601"
+                    },
+                    "endDate": {
+                      "type": "string",
+                      "title": "服务期限截止时间",
+                      "description": "YYYYMMDD 格式，如 20260601"
                     }
                   },
                   "required": [
                     "nsrsbh",
-                    "name"
+                    "name",
+                    "startDate",
+                    "endDate"
                   ],
                   "x-apifox-orders": [
                     "nsrsbh",
-                    "name"
+                    "name",
+                    "startDate",
+                    "endDate"
                   ]
                 },
                 "title": "明细"
@@ -202,7 +217,7 @@
     {
       "name": "登录成功示例",
       "responseId": 581534477,
-      "data": "{\n    \"code\": \"2000\",\n    \"data\": {\n        \"total\": 15,\n        \"details\": [\n            {\n                \"nsrsbh\": \"9999*****\",\n                \"name\": \"****\",\n                \"sflx\": \"***\"\n            },\n            {\n                \"nsrsbh\": \"***\",\n                \"name\": \"***\",\n                \"sflx\": \"***\"\n            }\n        ]\n    },\n    \"success\": true,\n    \"message\": \"查询成功\",\n    \"reqId\": \"dc5ead3635244a0498c878906cb499b7\"\n}",
+      "data": "{\n    \"code\": \"2000\",\n    \"data\": {\n        \"total\": 15,\n        \"details\": [\n            {\n                \"nsrsbh\": \"9999*****\",\n                \"name\": \"****\"\n            },\n            {\n                \"nsrsbh\": \"***\",\n                \"name\": \"***\"\n            }\n        ]\n    },\n    \"success\": true,\n    \"message\": \"查询成功\",\n    \"reqId\": \"dc5ead3635244a0498c878906cb499b7\"\n}",
       "description": "",
       "oasKey": "",
       "oasExtensions": "",
@@ -232,11 +247,11 @@
   "oasExtensions": "",
   "mockScript": {},
   "createdAt": "2025-12-29T10:14:03.000Z",
-  "updatedAt": "2026-05-16T06:45:57.000Z",
+  "updatedAt": "2026-12-21T07:37:06.000Z",
   "creatorId": 2795319,
-  "editorId": 2795319,
+  "editorId": 2400309,
   "creatorUserId": 2795319,
-  "editorUserId": 2795319,
+  "editorUserId": 2400309,
   "responseChildren": [],
   "visibility": "SHARED",
   "securityScheme": {},

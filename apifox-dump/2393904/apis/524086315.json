@@ -1,0 +1,279 @@
+{
+  "id": 524086315,
+  "name": "未票清单列表查询",
+  "type": "http",
+  "serverId": "",
+  "preProcessors": [],
+  "postProcessors": [],
+  "inheritPreProcessors": {},
+  "inheritPostProcessors": {},
+  "description": "",
+  "operationId": "",
+  "sourceUrl": "",
+  "method": "post",
+  "path": "/v2/invoice/tax/surcharge/wpqdListQuery",
+  "tags": [],
+  "status": "released",
+  "requestBody": {
+    "type": "application/json",
+    "parameters": [],
+    "jsonSchema": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "type": "object",
+          "properties": {},
+          "x-apifox-orders": [
+            "01M5KPAX0FF1ZWP5HZYJ4WGY8X"
+          ],
+          "required": [],
+          "x-apifox-refs": {
+            "01M5KPAX0FF1ZWP5HZYJ4WGY8X": {
+              "$ref": "#/definitions/322994042"
+            }
+          }
+        }
+      },
+      "x-apifox-orders": [
+        "01M5KNZC4JJDCNNCER3MZ6PB0K",
+        "data"
+      ],
+      "x-apifox-refs": {
+        "01M5KNZC4JJDCNNCER3MZ6PB0K": {
+          "$ref": "#/definitions/322938156"
+        }
+      },
+      "required": []
+    },
+    "required": false,
+    "mediaType": "",
+    "examples": [
+      {
+        "value": "{\r\n    \"nsrsbh\": \"************PDDL2G\",\r\n    \"kpyfq\": \"202401\",\r\n    \"kpyfz\": \"202402\",\r\n    \"jxxbz\": \"jx\",\r\n    \"fplx\": \"10,14\"\r\n}",
+        "mediaType": "application/xml",
+        "description": ""
+      },
+      {
+        "name": "示例 1",
+        "value": "{\n    \"nsrsbh\": \"91310118MAD57LQY4Y\",\n    \"aggOrgId\": \"535474925760832\",\n    \"sync\": true,\n    \"data\": {\n        \"cekcxmdm\": \"\",\n        \"pageNo\": 1,\n        \"pageSize\": 10,\n        \"slv\": \"\"\n    }\n}",
+        "mediaType": "application/json"
+      }
+    ],
+    "oasExtensions": ""
+  },
+  "parameters": {
+    "query": [],
+    "path": [],
+    "cookie": [],
+    "header": [
+      {
+        "id": "S4CQ6aHueY",
+        "name": "access_token",
+        "required": true,
+        "description": "",
+        "type": "string",
+        "enable": true,
+        "sampleValue": "{{access_token}}"
+      },
+      {
+        "id": "c2c8mNZDgi",
+        "name": "req_date",
+        "required": true,
+        "description": "",
+        "type": "string",
+        "enable": true,
+        "sampleValue": "{{req_date}}"
+      },
+      {
+        "id": "491JAzxqeH",
+        "name": "req_sign",
+        "required": true,
+        "description": "",
+        "type": "string",
+        "enable": true,
+        "sampleValue": "{{req_sign}}"
+      }
+    ]
+  },
+  "commonParameters": {
+    "query": [],
+    "body": [],
+    "cookie": [],
+    "header": [
+      {
+        "name": "Content-Type"
+      },
+      {
+        "name": "access_token"
+      },
+      {
+        "name": "req_date"
+      },
+      {
+        "name": "req_sign"
+      }
+    ]
+  },
+  "auth": {},
+  "responses": [
+    {
+      "id": 42947649,
+      "name": "成功",
+      "code": 200,
+      "contentType": "json",
+      "jsonSchema": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "pageNumber": {
+                "type": "integer",
+                "title": "页码"
+              },
+              "pageSize": {
+                "type": "integer",
+                "title": "每页数量"
+              },
+              "taskId": {
+                "type": "string",
+                "title": "异步任务id"
+              },
+              "total": {
+                "type": "integer",
+                "title": "总数量"
+              },
+              "wpqdList": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "cekcxmdm": {
+                      "type": "string",
+                      "title": "差额扣除项目代码"
+                    },
+                    "cekcxmmc": {
+                      "type": "string",
+                      "title": "差额扣除项目名称"
+                    },
+                    "kcqhsxse": {
+                      "type": "number",
+                      "title": "扣除前含税销售额"
+                    },
+                    "nsrsbh": {
+                      "type": "string",
+                      "title": "纳税人识别号"
+                    },
+                    "skssq": {
+                      "type": "string",
+                      "title": "税款所属期",
+                      "description": "格式yyyyMM"
+                    },
+                    "slv": {
+                      "type": "number",
+                      "title": "税率征收率"
+                    },
+                    "tid": {
+                      "type": "string",
+                      "title": "税局记录标志"
+                    },
+                    "uuid": {
+                      "type": "string",
+                      "title": "税局记录唯一标识"
+                    }
+                  },
+                  "required": [
+                    "cekcxmdm",
+                    "cekcxmmc",
+                    "kcqhsxse",
+                    "nsrsbh",
+                    "skssq",
+                    "slv",
+                    "tid",
+                    "uuid"
+                  ],
+                  "x-apifox-orders": [
+                    "cekcxmdm",
+                    "cekcxmmc",
+                    "kcqhsxse",
+                    "nsrsbh",
+                    "skssq",
+                    "slv",
+                    "tid",
+                    "uuid"
+                  ]
+                },
+                "title": "未票清单列表数据"
+              }
+            },
+            "required": [
+              "pageNumber",
+              "pageSize",
+              "taskId",
+              "total"
+            ],
+            "x-apifox-orders": [
+              "pageNumber",
+              "pageSize",
+              "taskId",
+              "total",
+              "wpqdList"
+            ]
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "x-apifox-orders": [
+          "01M5KPCKD76V9JJC3VTXCGGCAE",
+          "data"
+        ],
+        "x-apifox-refs": {
+          "01M5KPCKD76V9JJC3VTXCGGCAE": {
+            "$ref": "#/definitions/322938157"
+          }
+        }
+      },
+      "itemSchema": {},
+      "description": "",
+      "mediaType": "",
+      "headers": [],
+      "oasExtensions": ""
+    }
+  ],
+  "responseExamples": [
+    {
+      "name": "成功示例",
+      "responseId": 42947649,
+      "data": "{\n    \"code\": \"2000\",\n    \"success\": true,\n    \"message\": \"成功\",\n    \"data\": {\n        \"pageNumber\": 1,\n        \"pageSize\": 10,\n        \"taskId\": null,\n        \"total\": 2,\n        \"timestamp\": \"2026-10-23 14:16:28\",\n        \"reqId\": \"inv-tax-common49f0abd1-c254-450d-81c2-b9e2fe287e94\",\n        \"wpqdList\": [\n            {\n                \"cekcxmdm\": \"KC0102\",\n                \"cekcxmmc\": \"一般纳税人提供客运场站服务\",\n                \"kcqhsxse\": 22,\n                \"nsrsbh\": \"91310118MAD5***\",\n                \"skssq\": \"202610\",\n                \"slv\": 0.06,\n                \"tid\": \"bd5011cc-a281-4732-831e-bbd8516***\",\n                \"uuid\": \"ea03f393ffa04e79b674f7b9ecc***\"\n            },\n            {\n                \"cekcxmdm\": \"KC0301\",\n                \"cekcxmmc\": \"null\",\n                \"kcqhsxse\": 4,\n                \"nsrsbh\": \"91310118MAD57L***\",\n                \"skssq\": \"202610\",\n                \"slv\": 0.06,\n                \"tid\": \"8cee580b-0fb8-4fb5-8625-919302f***\",\n                \"uuid\": \"e3eaa840737d4b1595cef2b55a11***\"\n            }\n        ]\n    }\n}",
+      "description": "",
+      "oasKey": "",
+      "oasExtensions": "",
+      "id": 42947650
+    }
+  ],
+  "codeSamples": [],
+  "projectId": 2393904,
+  "moduleId": 306844,
+  "folderId": 97431658,
+  "ordering": 27,
+  "responsibleId": 2118003,
+  "commonResponseStatus": {},
+  "advancedSettings": {
+    "disabledSystemHeaders": {},
+    "isDefaultUrlEncoding": 1
+  },
+  "customApiFields": {},
+  "oasExtensions": "",
+  "mockScript": {},
+  "createdAt": "2026-10-13T12:14:54.000Z",
+  "updatedAt": "2026-11-05T08:59:09.000Z",
+  "creatorId": 2118003,
+  "editorId": 2118003,
+  "creatorUserId": 2118003,
+  "editorUserId": 2118003,
+  "responseChildren": [],
+  "visibility": "INHERITED",
+  "securityScheme": {},
+  "callbacks": ""
+}

@@ -20,6 +20,8 @@
     "jsonSchema": {
       "$ref": "#/definitions/37186394"
     },
+    "required": false,
+    "mediaType": "",
     "examples": [
       {
         "value": "{\r\n    \"aggOrgId\":448565857054976,\r\n    \"year\":2023,\r\n    \"period\":3,\r\n    \"yzpzzlDm\":\"BDA0611159\"\r\n}",
@@ -122,7 +124,7 @@
                     "properties": {},
                     "x-apifox-orders": [],
                     "title": "税收优惠政策代码和名",
-                    "description": "数据结构参考【查询税收优惠政策代码及名称】接口"
+                    "description": "数据结构参考【查询税收优惠政策代码及名称】接口。\n目前这里返回是本地维护减免，这个套减免信息本地库已经很久没更新了--完整减免码表查看：https://openapi.qixiangyun.com/doc-4886154\n\n新版增值税是实时返回每家企业在税局减免枚举。可以查看：https://openapi.qixiangyun.com/doc-9358821"
                   }
                 },
                 "title": "业务数据",
@@ -168,10 +170,10 @@
     "isDefaultUrlEncoding": 1
   },
   "customApiFields": {},
-  "oasExtensions": null,
+  "oasExtensions": "",
   "mockScript": {},
   "createdAt": "2024-10-31T03:30:12.000Z",
-  "updatedAt": "2026-06-01T13:41:09.000Z",
+  "updatedAt": "2026-11-30T09:25:49.000Z",
   "creatorId": 1452584,
   "editorId": 1476015,
   "creatorUserId": 1452584,

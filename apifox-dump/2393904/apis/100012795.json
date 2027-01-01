@@ -108,6 +108,10 @@
             "kprMobile",
             "nsrsbh"
           ]
+        },
+        "nsrsbh": {
+          "type": "string",
+          "title": "纳税人识别号"
         }
       },
       "required": [
@@ -116,6 +120,7 @@
         "request"
       ],
       "x-apifox-orders": [
+        "nsrsbh",
         "returnCode",
         "returnMsg",
         "returnBody",
@@ -123,9 +128,11 @@
       ],
       "title": "返回的内容结构"
     },
+    "required": false,
+    "mediaType": "",
     "examples": [
       {
-        "value": "{\n    \"request\": {\n        \"requestTime\": 17******37249,\n        \"bizType\": \"invoice\",\n        \"nsrsbh\": \"91***********WGX9\",\n        \"requestId\": \"202**********79966\",\n        \"action\": \"fpkj_zzs\"\n    },\n    \"returnCode\": \"720007\",\n    \"returnMsg\": \"等待开票员进行扫脸认证，服务商可在此基础上生成二维码获取链接并推送短信、公众号消息给开票人员\",\n    \"returnBody\": {}\n}",
+        "value": "{\n    \"request\": {\n        \"requestTime\": \"17******37249\",\n        \"bizType\": \"invoice\",\n        \"nsrsbh\": \"91***********WGX9\",\n        \"requestId\": \"202**********79966\",\n        \"action\": \"fpkj_zzs\"\n    },\n    \"nsrsbh\": \"91***********WGX9\",\n    \"returnCode\": \"720007\",\n    \"returnMsg\": \"等待开票员进行扫脸认证，服务商可在此基础上生成二维码获取链接并推送短信、公众号消息给开票人员\",\n    \"returnBody\": {}\n}",
         "mediaType": "application/json",
         "description": ""
       }
@@ -212,17 +219,15 @@
     "isDefaultUrlEncoding": 1
   },
   "customApiFields": {},
-  "oasExtensions": null,
+  "oasExtensions": "",
   "mockScript": {},
   "createdAt": "2024-09-24T08:27:32.000Z",
-  "updatedAt": "2026-10-25T13:03:15.000Z",
+  "updatedAt": "2026-11-18T06:35:14.000Z",
   "creatorId": 493303,
-  "editorId": 2683110,
+  "editorId": 3099717,
   "creatorUserId": 493303,
-  "editorUserId": 2683110,
-  "responseChildren": [
-    "BLANK.248847729"
-  ],
+  "editorUserId": 3099717,
+  "responseChildren": [],
   "visibility": "INHERITED",
   "securityScheme": {},
   "callbacks": ""

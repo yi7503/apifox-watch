@@ -1,0 +1,202 @@
+{
+  "id": 533381422,
+  "name": "未票清单用途统计确认",
+  "type": "http",
+  "serverId": "",
+  "preProcessors": [],
+  "postProcessors": [],
+  "inheritPreProcessors": {},
+  "inheritPostProcessors": {},
+  "description": "",
+  "operationId": "",
+  "sourceUrl": "",
+  "method": "post",
+  "path": "/v2/invoice/tax/surcharge/tjtj",
+  "tags": [
+    "发票归集"
+  ],
+  "status": "released",
+  "requestBody": {
+    "type": "application/xml",
+    "parameters": [],
+    "jsonSchema": {
+      "type": "object",
+      "properties": {
+        "ywlx": {
+          "type": "string",
+          "title": "业务类型",
+          "description": "1-申请统计，2-申请确认，3-撤销统计，4-撤销确认"
+        }
+      },
+      "x-apifox-orders": [
+        "01M5M2M3WCE9VA14K06YZ9P2KF",
+        "ywlx"
+      ],
+      "x-apifox-refs": {
+        "01M5M2M3WCE9VA14K06YZ9P2KF": {
+          "$ref": "#/definitions/322938156"
+        }
+      },
+      "required": [
+        "ywlx"
+      ]
+    },
+    "required": false,
+    "mediaType": "",
+    "examples": [
+      {
+        "value": "{\r\n\t\"nsrsbh\": \"91310118MAD57LQ***\",\r\n\t\"aggOrgId\":\"535474925760***\",\r\n\t\"ywlx\": \"1\"\r\n}",
+        "mediaType": "application/xml",
+        "description": ""
+      }
+    ],
+    "oasExtensions": ""
+  },
+  "parameters": {
+    "query": [],
+    "path": [],
+    "cookie": [],
+    "header": [
+      {
+        "id": "S4CQ6aHueY",
+        "name": "access_token",
+        "required": true,
+        "description": "",
+        "type": "string",
+        "enable": true,
+        "sampleValue": "{{access_token}}"
+      },
+      {
+        "id": "c2c8mNZDgi",
+        "name": "req_date",
+        "required": true,
+        "description": "",
+        "type": "string",
+        "enable": true,
+        "sampleValue": "{{req_date}}"
+      },
+      {
+        "id": "491JAzxqeH",
+        "name": "req_sign",
+        "required": true,
+        "description": "",
+        "type": "string",
+        "enable": true,
+        "sampleValue": "{{req_sign}}"
+      }
+    ]
+  },
+  "commonParameters": {
+    "query": [],
+    "body": [],
+    "cookie": [],
+    "header": [
+      {
+        "name": "Content-Type"
+      },
+      {
+        "name": "access_token"
+      },
+      {
+        "name": "req_date"
+      },
+      {
+        "name": "req_sign"
+      }
+    ]
+  },
+  "auth": {},
+  "responses": [
+    {
+      "id": 603752676,
+      "name": "成功",
+      "code": 200,
+      "contentType": "json",
+      "jsonSchema": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "skssq": {
+                "type": "string"
+              },
+              "tjzt": {
+                "type": "string",
+                "title": "统计状态",
+                "description": "0-未统计，1-已统计，2-已确认，3-已撤销统计，4-已撤销确认；"
+              },
+              "tjbz": {
+                "type": "string",
+                "title": "提交标志",
+                "description": "Y：可操作提交，N：不可操作提交"
+              }
+            },
+            "required": [
+              "skssq",
+              "tjzt",
+              "tjbz"
+            ],
+            "x-apifox-orders": [
+              "skssq",
+              "tjzt",
+              "tjbz"
+            ]
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "x-apifox-orders": [
+          "01M5M2QZHNK2C975Z47E5RGJQP",
+          "data"
+        ],
+        "x-apifox-refs": {
+          "01M5M2QZHNK2C975Z47E5RGJQP": {
+            "$ref": "#/definitions/322938157"
+          }
+        }
+      },
+      "itemSchema": {},
+      "description": "",
+      "mediaType": "",
+      "headers": [],
+      "oasExtensions": ""
+    }
+  ],
+  "responseExamples": [
+    {
+      "name": "成功示例",
+      "responseId": 603752676,
+      "data": "{\n    \"code\": \"2000\",\n    \"success\": true,\n    \"message\": \"成功\",\n    \"data\": {\n        \"sbqx\": \"06\",\n        \"skssq\": \"202610\",\n        \"taskId\": null,\n        \"tjbz\": \"Y\",\n        \"tjxx\": [],\n        \"tjzt\": \"3\"\n    },\n    \"timestamp\": \"2026-11-05 16:35:28\",\n    \"reqId\": \"inv-tax-common35e789b1-029f-4266-8350-cb2f647a2ae7\"\n}",
+      "description": "",
+      "oasKey": "",
+      "oasExtensions": "",
+      "id": 470799088
+    }
+  ],
+  "codeSamples": [],
+  "projectId": 2393904,
+  "moduleId": 306844,
+  "folderId": 97431658,
+  "ordering": 9,
+  "responsibleId": 2118003,
+  "commonResponseStatus": {},
+  "advancedSettings": {
+    "disabledSystemHeaders": {},
+    "isDefaultUrlEncoding": 1
+  },
+  "customApiFields": {},
+  "oasExtensions": "",
+  "mockScript": {},
+  "createdAt": "2026-11-05T08:40:24.000Z",
+  "updatedAt": "2026-11-10T07:46:50.000Z",
+  "creatorId": 2118003,
+  "editorId": 3600994,
+  "creatorUserId": 2118003,
+  "editorUserId": 3600994,
+  "responseChildren": [],
+  "visibility": "INHERITED",
+  "securityScheme": {},
+  "callbacks": ""
+}

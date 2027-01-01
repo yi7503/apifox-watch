@@ -1,0 +1,299 @@
+{
+  "id": 538979476,
+  "name": "缴费工资调整反馈",
+  "type": "http",
+  "serverId": "",
+  "preProcessors": [
+    {
+      "type": "commonScript",
+      "data": [
+        408221
+      ],
+      "defaultEnable": true,
+      "enable": true,
+      "id": "09mGb7J3BfQ44KWPM2GzP",
+      "executionTiming": "prerequest"
+    }
+  ],
+  "postProcessors": [],
+  "inheritPreProcessors": {},
+  "inheritPostProcessors": {},
+  "description": "缴费工资调整结果\n\n",
+  "operationId": "",
+  "sourceUrl": "",
+  "method": "post",
+  "path": "/v2/shbxweb/qd/jfgztzfk",
+  "tags": [],
+  "status": "released",
+  "requestBody": {
+    "type": "application/json",
+    "parameters": [],
+    "jsonSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "title": "字段信息JSON Schema",
+      "description": "定义了所需字段的结构和约束",
+      "properties": {
+        "aggOrgId": {
+          "type": "string",
+          "description": "企业ID"
+        },
+        "accountId": {
+          "type": "string",
+          "description": "账号ID，多账户场景"
+        },
+        "taskId": {
+          "type": "string",
+          "title": "任务ID"
+        }
+      },
+      "required": [
+        "aggOrgId",
+        "taskId",
+        "accountId"
+      ],
+      "additionalProperties": false,
+      "x-apifox-orders": [
+        "aggOrgId",
+        "accountId",
+        "taskId"
+      ]
+    },
+    "required": false,
+    "mediaType": "",
+    "oasExtensions": "",
+    "examples": [
+      {
+        "value": "{\n    \"aggOrgId\": \"100000123\",\n    \"accountId\": \"1001\",\n    \"taskId\": \"695245341875200\"\n}",
+        "mediaType": "application/json",
+        "description": ""
+      }
+    ]
+  },
+  "parameters": {
+    "query": []
+  },
+  "commonParameters": {
+    "query": [],
+    "body": [],
+    "cookie": [],
+    "header": [
+      {
+        "name": "Content-Type"
+      },
+      {
+        "name": "access_token"
+      },
+      {
+        "name": "req_date"
+      },
+      {
+        "name": "req_sign"
+      }
+    ]
+  },
+  "auth": {},
+  "responses": [
+    {
+      "id": 789981527,
+      "name": "成功",
+      "code": 200,
+      "contentType": "json",
+      "jsonSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$id": "https://tax-report.example.com/qdshbxweb-jfgztzfk-response.schema.json",
+        "title": "青岛社保-单位职工参保信息查询反馈（qdshbx-web-zgcbxxcxfk）统一响应 schema",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "reqId",
+          "code",
+          "success",
+          "message",
+          "data"
+        ],
+        "properties": {
+          "reqId": {
+            "type": "string",
+            "description": "请求唯一标识，用于关联请求与响应，追踪业务链路"
+          },
+          "code": {
+            "type": "string",
+            "description": "响应状态码，标识请求处理结果（如成功、参数错误、系统异常等）"
+          },
+          "success": {
+            "type": "boolean",
+            "description": "请求处理结果标识，true 表示处理成功，false 表示处理失败",
+            "examples": [
+              true,
+              false
+            ]
+          },
+          "message": {
+            "type": "string",
+            "description": "响应提示信息，说明处理结果或错误原因，便于问题排查"
+          },
+          "data": {
+            "type": "object",
+            "description": "响应核心数据",
+            "additionalProperties": false,
+            "properties": {
+              "taskId": {
+                "type": "string",
+                "title": "任务ID"
+              },
+              "result": {
+                "type": "object",
+                "title": "单位职工参保信息查询结果",
+                "additionalProperties": false,
+                "properties": {
+                  "tzlb": {
+                    "type": "array",
+                    "title": "调整列表",
+                    "items": {
+                      "type": "object",
+                      "title": "职工参保信息",
+                      "additionalProperties": false,
+                      "properties": {
+                        "xm": {
+                          "type": "string",
+                          "title": "姓名"
+                        },
+                        "zjlx": {
+                          "type": "string",
+                          "title": "证件类型"
+                        },
+                        "zjhm": {
+                          "type": "string",
+                          "title": "证件号码"
+                        },
+                        "xjfgz": {
+                          "type": "number",
+                          "title": "新缴费工资"
+                        },
+                        "cljg": {
+                          "type": "string",
+                          "title": "处理结果",
+                          "description": " 调整成功/调整失败\n"
+                        },
+                        "yjfgz": {
+                          "type": "number",
+                          "title": "原缴费工资"
+                        },
+                        "cwxx": {
+                          "type": "string",
+                          "title": "错误信息"
+                        }
+                      },
+                      "required": [
+                        "xm",
+                        "zjlx",
+                        "zjhm",
+                        "cljg",
+                        "yjfgz",
+                        "xjfgz",
+                        "cwxx"
+                      ],
+                      "x-apifox-orders": [
+                        "xm",
+                        "zjlx",
+                        "zjhm",
+                        "cljg",
+                        "yjfgz",
+                        "xjfgz",
+                        "cwxx"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "tzlb"
+                ],
+                "x-apifox-orders": [
+                  "tzlb"
+                ]
+              },
+              "code": {
+                "type": "string",
+                "title": "任务code"
+              },
+              "message": {
+                "type": "string",
+                "title": "信息"
+              },
+              "businessStatus": {
+                "type": "string",
+                "title": "任务执行状态"
+              },
+              "serviceCode": {
+                "type": "string",
+                "title": "任务类型代码"
+              }
+            },
+            "x-apifox-orders": [
+              "taskId",
+              "code",
+              "serviceCode",
+              "businessStatus",
+              "message",
+              "result"
+            ],
+            "required": [
+              "taskId",
+              "result",
+              "code",
+              "serviceCode",
+              "businessStatus",
+              "message"
+            ]
+          }
+        },
+        "x-apifox-orders": [
+          "reqId",
+          "code",
+          "success",
+          "message",
+          "data"
+        ]
+      },
+      "itemSchema": {},
+      "description": "",
+      "mediaType": "",
+      "headers": []
+    }
+  ],
+  "responseExamples": [
+    {
+      "name": "成功示例",
+      "responseId": 789981527,
+      "data": "{\n    \"reqId\": \"41deaa8dd9be49059a0c28d335ccbb73\",\n    \"code\": \"2000\",\n    \"success\": true,\n    \"message\": \"成功\",\n    \"data\": {\n        \"taskId\": \"695245341875200\",\n        \"code\": \"2000\",\n        \"serviceCode\": \"qdshbx-web-jfgztz\",\n        \"businessStatus\": \"3\",\n        \"message\": \"本次工资调整成功1人，失败0人\",\n        \"result\": {\n            \"tzlb\": [\n                {\n                    \"xm\": \"示例职工\",\n                    \"zjlx\": \"201\",\n                    \"zjhm\": \"<证件号码>\",\n                    \"cljg\": \"调整成功\",\n                    \"yjfgz\": 5000,\n                    \"xjfgz\": 5500,\n                    \"cwxx\": \"\"\n                }\n            ]\n        }\n    }\n}",
+      "description": "",
+      "oasKey": "",
+      "oasExtensions": "",
+      "id": 715340452
+    }
+  ],
+  "codeSamples": [],
+  "projectId": 2393904,
+  "moduleId": 306844,
+  "folderId": 100325407,
+  "ordering": 67,
+  "responsibleId": 0,
+  "commonResponseStatus": {},
+  "advancedSettings": {
+    "disabledSystemHeaders": {}
+  },
+  "customApiFields": {},
+  "oasExtensions": "",
+  "mockScript": {},
+  "createdAt": "2026-11-19T10:06:05.000Z",
+  "updatedAt": "2026-12-21T07:02:18.000Z",
+  "creatorId": 1442097,
+  "editorId": 1442097,
+  "creatorUserId": 1442097,
+  "editorUserId": 1442097,
+  "responseChildren": [],
+  "visibility": "INHERITED",
+  "securityScheme": {},
+  "callbacks": ""
+}

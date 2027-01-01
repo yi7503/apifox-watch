@@ -1,0 +1,341 @@
+{
+  "id": 538930362,
+  "name": "企业信息查询反馈",
+  "type": "http",
+  "serverId": "",
+  "preProcessors": [
+    {
+      "type": "commonScript",
+      "data": [
+        408221
+      ],
+      "defaultEnable": true,
+      "enable": true,
+      "id": "RbG9_KnLQMgaofWjPC6Gz",
+      "executionTiming": "prerequest"
+    }
+  ],
+  "postProcessors": [],
+  "inheritPreProcessors": {},
+  "inheritPostProcessors": {},
+  "description": "可查询企业信息和参保编号信息。参保编号信息在后续业务会用到，请注意保存数据\n",
+  "operationId": "",
+  "sourceUrl": "",
+  "method": "post",
+  "path": "/v2/shbxweb/qd/qyxxcxfk",
+  "tags": [],
+  "status": "released",
+  "requestBody": {
+    "type": "application/json",
+    "parameters": [],
+    "jsonSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "title": "字段信息JSON Schema",
+      "description": "定义了所需字段的结构和约束",
+      "properties": {
+        "aggOrgId": {
+          "type": "string",
+          "description": "企业ID"
+        },
+        "accountId": {
+          "type": "string",
+          "description": "账号ID，多账户场景"
+        },
+        "taskId": {
+          "type": "string",
+          "title": "任务ID"
+        }
+      },
+      "required": [
+        "aggOrgId",
+        "taskId",
+        "accountId"
+      ],
+      "additionalProperties": false,
+      "x-apifox-orders": [
+        "aggOrgId",
+        "accountId",
+        "taskId"
+      ]
+    },
+    "required": false,
+    "mediaType": "",
+    "oasExtensions": "",
+    "examples": [
+      {
+        "value": "{\n    \"aggOrgId\": \"100000123\",\n    \"accountId\": \"1001\",\n    \"taskId\": \"693662299505152\"\n}",
+        "mediaType": "application/json",
+        "description": ""
+      }
+    ]
+  },
+  "parameters": {
+    "query": []
+  },
+  "commonParameters": {
+    "query": [],
+    "body": [],
+    "cookie": [],
+    "header": [
+      {
+        "name": "Content-Type"
+      },
+      {
+        "name": "access_token"
+      },
+      {
+        "name": "req_date"
+      },
+      {
+        "name": "req_sign"
+      }
+    ]
+  },
+  "auth": {},
+  "responses": [
+    {
+      "id": 789981527,
+      "name": "成功",
+      "code": 200,
+      "contentType": "json",
+      "jsonSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$id": "https://tax-report.example.com/qdshbxweb-qyxxcxfk-response.schema.json",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "reqId",
+          "code",
+          "success",
+          "message",
+          "data"
+        ],
+        "properties": {
+          "reqId": {
+            "type": "string",
+            "description": "请求唯一标识，用于关联请求与响应，追踪业务链路"
+          },
+          "code": {
+            "type": "string",
+            "description": "响应状态码，标识请求处理结果（如成功、参数错误、系统异常等）"
+          },
+          "success": {
+            "type": "boolean",
+            "description": "请求处理结果标识，true 表示处理成功，false 表示处理失败",
+            "examples": [
+              true,
+              false
+            ]
+          },
+          "message": {
+            "type": "string",
+            "description": "响应提示信息，说明处理结果或错误原因，便于问题排查"
+          },
+          "data": {
+            "type": "object",
+            "description": "响应核心数据",
+            "additionalProperties": false,
+            "properties": {
+              "taskId": {
+                "type": "string",
+                "title": "任务ID"
+              },
+              "result": {
+                "type": "object",
+                "title": "企业信息查询结果",
+                "additionalProperties": false,
+                "properties": {
+                  "nsrmc": {
+                    "type": "string",
+                    "title": "纳税人名称"
+                  },
+                  "nsrsbh": {
+                    "type": "string",
+                    "title": "纳税人识别号"
+                  },
+                  "shxydm": {
+                    "type": "string",
+                    "title": "社会信用代码"
+                  },
+                  "frxm": {
+                    "type": "string",
+                    "title": "法定代表人姓名"
+                  },
+                  "zgswjg": {
+                    "type": "string",
+                    "title": "主管税务机关"
+                  },
+                  "zgswks": {
+                    "type": "string",
+                    "title": "主管税务科所"
+                  },
+                  "zcdz": {
+                    "type": "string",
+                    "title": "注册地址"
+                  },
+                  "cbxxlb": {
+                    "type": "array",
+                    "title": "参保信息列表",
+                    "items": {
+                      "type": "object",
+                      "title": "参保信息",
+                      "additionalProperties": false,
+                      "properties": {
+                        "cbbh": {
+                          "type": "string",
+                          "title": "参保编号",
+                          "description": "【社会保险费申报缴纳】【申报记录查询】【职工申报明细查询】接口的必填入参，请落库保存"
+                        },
+                        "jbjgmc": {
+                          "type": "string",
+                          "title": "经办机构名称"
+                        },
+                        "lxdz": {
+                          "type": "string",
+                          "title": "联系地址"
+                        },
+                        "kzm": {
+                          "type": "string",
+                          "title": "扩展名"
+                        },
+                        "xbsj": {
+                          "type": "string",
+                          "title": "参保时间",
+                          "description": "格式 YYYY-MM-DD；需求备注：该字段可在委托扣款协议处查到，开发确认接口能否获取到（待联调确认）",
+                          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                          "examples": [
+                            "2019-07-01"
+                          ]
+                        },
+                        "jbjgdm": {
+                          "type": "string",
+                          "title": "经办机构代码",
+                          "description": "经办机构带有【社会劳动保险】的匹配社保的参保登记号码；\n\n经办机构带【医疗保障】的匹配医保的参保登记号码\n"
+                        }
+                      },
+                      "required": [
+                        "cbbh",
+                        "jbjgmc",
+                        "lxdz",
+                        "kzm",
+                        "xbsj",
+                        "jbjgdm"
+                      ],
+                      "x-apifox-orders": [
+                        "cbbh",
+                        "jbjgmc",
+                        "lxdz",
+                        "kzm",
+                        "xbsj",
+                        "jbjgdm"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "nsrmc",
+                  "nsrsbh",
+                  "shxydm",
+                  "frxm",
+                  "zgswjg",
+                  "zgswks",
+                  "zcdz",
+                  "cbxxlb"
+                ],
+                "x-apifox-orders": [
+                  "nsrmc",
+                  "nsrsbh",
+                  "shxydm",
+                  "frxm",
+                  "zgswjg",
+                  "zgswks",
+                  "zcdz",
+                  "cbxxlb"
+                ]
+              },
+              "code": {
+                "type": "string",
+                "title": "任务code"
+              },
+              "message": {
+                "type": "string",
+                "title": "信息"
+              },
+              "businessStatus": {
+                "type": "string",
+                "title": "任务执行状态"
+              },
+              "serviceCode": {
+                "type": "string",
+                "description": "本接口为 qdshbx-web-qyxxcx",
+                "title": "任务类型代码"
+              }
+            },
+            "x-apifox-orders": [
+              "taskId",
+              "code",
+              "serviceCode",
+              "businessStatus",
+              "message",
+              "result"
+            ],
+            "required": [
+              "taskId",
+              "result",
+              "code",
+              "serviceCode",
+              "businessStatus",
+              "message"
+            ]
+          }
+        },
+        "x-apifox-orders": [
+          "reqId",
+          "code",
+          "success",
+          "message",
+          "data"
+        ]
+      },
+      "itemSchema": {},
+      "description": "",
+      "mediaType": "",
+      "headers": []
+    }
+  ],
+  "responseExamples": [
+    {
+      "name": "成功示例",
+      "responseId": 789981527,
+      "data": "{\n    \"reqId\": \"efb94eb6a4114395b9cfe5257c5d8f86\",\n    \"code\": \"2000\",\n    \"success\": true,\n    \"message\": \"成功\",\n    \"data\": {\n        \"taskId\": \"693662299505152\",\n        \"code\": \"2000\",\n        \"serviceCode\": \"qdshbx-web-qyxxcx\",\n        \"businessStatus\": \"3\",\n        \"message\": \"查询成功\",\n        \"result\": {\n            \"nsrmc\": \"\",\n            \"nsrsbh\": \"\",\n            \"shxydm\": \"\",\n            \"frxm\": \"\",\n            \"zcdz\": \"\",\n            \"zgswjg\": \"\",\n            \"zgswks\": \"\",\n            \"cbxxlb\": [\n                {\n                    \"cbbh\": \"\",\n                    \"jbjgmc\": \"\",\n                    \"lxdz\": \"\",\n                    \"kzm\": \"\",\n                    \"xbsj\": \"2026-01-01\",\n                    \"jbjgdm\": \"\"\n                }\n            ]\n        }\n    }\n}",
+      "description": "",
+      "oasKey": "",
+      "oasExtensions": "",
+      "id": 715340452
+    }
+  ],
+  "codeSamples": [],
+  "projectId": 2393904,
+  "moduleId": 306844,
+  "folderId": 100325267,
+  "ordering": 49,
+  "responsibleId": 0,
+  "commonResponseStatus": {},
+  "advancedSettings": {
+    "disabledSystemHeaders": {}
+  },
+  "customApiFields": {},
+  "oasExtensions": "",
+  "mockScript": {},
+  "createdAt": "2026-11-19T09:09:10.000Z",
+  "updatedAt": "2026-12-21T07:02:14.000Z",
+  "creatorId": 1442097,
+  "editorId": 1442097,
+  "creatorUserId": 1442097,
+  "editorUserId": 1442097,
+  "responseChildren": [],
+  "visibility": "INHERITED",
+  "securityScheme": {},
+  "callbacks": ""
+}

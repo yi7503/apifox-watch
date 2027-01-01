@@ -1,0 +1,263 @@
+{
+  "id": 524086490,
+  "name": "关联扣除凭证新建",
+  "type": "http",
+  "serverId": "",
+  "preProcessors": [],
+  "postProcessors": [],
+  "inheritPreProcessors": {},
+  "inheritPostProcessors": {},
+  "description": "",
+  "operationId": "",
+  "sourceUrl": "",
+  "method": "post",
+  "path": "/v2/invoice/tax/surcharge/glkcpzCreate",
+  "tags": [],
+  "status": "released",
+  "requestBody": {
+    "type": "application/json",
+    "parameters": [],
+    "jsonSchema": {
+      "type": "object",
+      "properties": {
+        "data": {
+          "type": "object",
+          "properties": {
+            "glkcpzList": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "cepzlxdm": {
+                    "type": "string",
+                    "title": "差额凭证类型代码"
+                  },
+                  "cepzdm": {
+                    "type": "string",
+                    "title": "差额凭证代码"
+                  },
+                  "cepzhm": {
+                    "type": "string",
+                    "title": "差额凭证号码"
+                  },
+                  "kprq": {
+                    "type": "string",
+                    "title": "开具日期"
+                  },
+                  "hjje": {
+                    "type": "string",
+                    "title": "凭证合计金额"
+                  },
+                  "bckcje": {
+                    "type": "string",
+                    "title": "本次扣除金额"
+                  },
+                  "bz": {
+                    "type": "string",
+                    "title": "备注"
+                  }
+                },
+                "x-apifox-orders": [
+                  "cepzlxdm",
+                  "cepzdm",
+                  "cepzhm",
+                  "kprq",
+                  "hjje",
+                  "bckcje",
+                  "bz"
+                ]
+              },
+              "title": "需要关联的扣除凭证明细列表"
+            },
+            "uuid": {
+              "type": "string",
+              "title": "未票清单的uuid"
+            }
+          },
+          "required": [
+            "uuid"
+          ],
+          "x-apifox-orders": [
+            "glkcpzList",
+            "uuid"
+          ]
+        }
+      },
+      "required": [
+        "data"
+      ],
+      "x-apifox-orders": [
+        "01M5KYEZTRNH8HN0H9MAYR1W17",
+        "data"
+      ],
+      "x-apifox-refs": {
+        "01M5KYEZTRNH8HN0H9MAYR1W17": {
+          "$ref": "#/definitions/322938156",
+          "x-apifox-overrides": {}
+        }
+      }
+    },
+    "required": false,
+    "mediaType": "",
+    "examples": [
+      {
+        "value": "{\r\n    \"nsrsbh\": \"************PDDL2G\",\r\n    \"kpyfq\": \"202401\",\r\n    \"kpyfz\": \"202402\",\r\n    \"jxxbz\": \"jx\",\r\n    \"fplx\": \"10,14\"\r\n}",
+        "mediaType": "application/xml",
+        "description": ""
+      },
+      {
+        "name": "示例 1",
+        "value": "{\n    \"nsrsbh\": \"91310118MAD57LQ***\",\n    \"aggOrgId\": \"535474925760***\",\n    \"data\": {\n        \"glkcpzList\": [\n            {\n                \"cepzlxdm\": \"09\",\n                \"cepzdm\": \"\",\n                \"cepzhm\": \"\",\n                \"kprq\": \"\",\n                \"hjje\": \"6\",\n                \"bckcje\": \"0.6\",\n                \"bz\": \"bz1\",\n                \"sykcje\": \"\"\n            }\n        ],\n        \"uuid\": \"ea03f393ffa04e79b674f7b9ecc***\"\n    }\n}",
+        "mediaType": "application/json"
+      }
+    ],
+    "oasExtensions": ""
+  },
+  "parameters": {
+    "query": [],
+    "path": [],
+    "cookie": [],
+    "header": [
+      {
+        "id": "S4CQ6aHueY",
+        "name": "access_token",
+        "required": true,
+        "description": "",
+        "type": "string",
+        "enable": true,
+        "sampleValue": "{{access_token}}"
+      },
+      {
+        "id": "c2c8mNZDgi",
+        "name": "req_date",
+        "required": true,
+        "description": "",
+        "type": "string",
+        "enable": true,
+        "sampleValue": "{{req_date}}"
+      },
+      {
+        "id": "491JAzxqeH",
+        "name": "req_sign",
+        "required": true,
+        "description": "",
+        "type": "string",
+        "enable": true,
+        "sampleValue": "{{req_sign}}"
+      }
+    ]
+  },
+  "commonParameters": {
+    "query": [],
+    "body": [],
+    "cookie": [],
+    "header": [
+      {
+        "name": "Content-Type"
+      },
+      {
+        "name": "access_token"
+      },
+      {
+        "name": "req_date"
+      },
+      {
+        "name": "req_sign"
+      }
+    ]
+  },
+  "auth": {},
+  "responses": [
+    {
+      "id": 42947649,
+      "name": "成功",
+      "code": 200,
+      "contentType": "json",
+      "jsonSchema": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "message": {
+                "type": "string",
+                "title": "处理状态对应的描述信息"
+              },
+              "taskId": {
+                "type": "null",
+                "title": "任务id"
+              },
+              "zt": {
+                "type": "integer",
+                "title": "处理状态",
+                "description": "2-失败，3-成功；"
+              }
+            },
+            "required": [
+              "message",
+              "taskId",
+              "zt"
+            ],
+            "x-apifox-orders": [
+              "message",
+              "taskId",
+              "zt"
+            ]
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "x-apifox-orders": [
+          "01M5M19Y0Q3A79X3FG360QESH7",
+          "data"
+        ],
+        "x-apifox-refs": {
+          "01M5M19Y0Q3A79X3FG360QESH7": {
+            "$ref": "#/definitions/322938157"
+          }
+        }
+      },
+      "itemSchema": {},
+      "description": "",
+      "mediaType": "",
+      "headers": [],
+      "oasExtensions": ""
+    }
+  ],
+  "responseExamples": [
+    {
+      "name": "成功示例",
+      "responseId": 42947649,
+      "data": "{\n  \"code\": \"2000\",\n  \"success\": true,\n  \"message\": \"成功\",\n  \"data\": {\n    \"message\": \"保存关联扣除凭证成功！\",\n    \"taskId\": null,\n    \"zt\": 3\n  },\n  \"timestamp\": \"2026-10-23 17:23:21\",\n  \"reqId\": \"inv-tax-commonb4c88e9e-979c-4367-bafa-4ae5f07a2e21\"\n}",
+      "description": "",
+      "oasKey": "",
+      "oasExtensions": "",
+      "id": 42947650
+    }
+  ],
+  "codeSamples": [],
+  "projectId": 2393904,
+  "moduleId": 306844,
+  "folderId": 97431658,
+  "ordering": 57,
+  "responsibleId": 2118003,
+  "commonResponseStatus": {},
+  "advancedSettings": {
+    "disabledSystemHeaders": {},
+    "isDefaultUrlEncoding": 1
+  },
+  "customApiFields": {},
+  "oasExtensions": "",
+  "mockScript": {},
+  "createdAt": "2026-10-13T12:16:42.000Z",
+  "updatedAt": "2026-11-05T08:59:09.000Z",
+  "creatorId": 2118003,
+  "editorId": 2118003,
+  "creatorUserId": 2118003,
+  "editorUserId": 2118003,
+  "responseChildren": [],
+  "visibility": "INHERITED",
+  "securityScheme": {},
+  "callbacks": ""
+}

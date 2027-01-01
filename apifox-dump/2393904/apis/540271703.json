@@ -1,0 +1,387 @@
+{
+  "id": 540271703,
+  "name": "获取代办申报明细进度查询结果",
+  "type": "http",
+  "serverId": "",
+  "preProcessors": [
+    {
+      "type": "commonScript",
+      "data": [
+        408221
+      ],
+      "defaultEnable": true,
+      "enable": true,
+      "id": "2FjeDI9aq14rAaGh6J4aP",
+      "executionTiming": "prerequest"
+    }
+  ],
+  "postProcessors": [],
+  "inheritPreProcessors": {},
+  "inheritPostProcessors": {},
+  "description": "代办申报明细进度查询\n",
+  "operationId": "",
+  "sourceUrl": "",
+  "method": "post",
+  "path": "/v2/hlwptdb/bs/dbsbmxjdcxfk",
+  "tags": [],
+  "status": "released",
+  "requestBody": {
+    "type": "application/json",
+    "parameters": [],
+    "jsonSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "title": "字段信息JSON Schema",
+      "description": "定义了所需字段的结构和约束",
+      "properties": {
+        "aggOrgId": {
+          "type": "string",
+          "description": "企业ID"
+        },
+        "taskId": {
+          "type": "string",
+          "title": "任务ID"
+        }
+      },
+      "required": [
+        "aggOrgId",
+        "taskId"
+      ],
+      "additionalProperties": false,
+      "x-apifox-orders": [
+        "aggOrgId",
+        "taskId"
+      ]
+    },
+    "required": false,
+    "mediaType": "",
+    "examples": [],
+    "oasExtensions": ""
+  },
+  "parameters": {
+    "query": []
+  },
+  "commonParameters": {
+    "query": [],
+    "body": [],
+    "cookie": [],
+    "header": [
+      {
+        "name": "Content-Type"
+      },
+      {
+        "name": "access_token"
+      },
+      {
+        "name": "req_date"
+      },
+      {
+        "name": "req_sign"
+      }
+    ]
+  },
+  "auth": {},
+  "responses": [
+    {
+      "id": 789981527,
+      "name": "成功",
+      "code": 200,
+      "contentType": "json",
+      "jsonSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$id": "https://tax-report.example.com/qdshbxweb-qyxxcx-response.schema.json",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "reqId",
+          "code",
+          "success",
+          "message",
+          "data"
+        ],
+        "properties": {
+          "reqId": {
+            "type": "string",
+            "description": "请求唯一标识，用于关联请求与响应，追踪业务链路",
+            "minLength": 1,
+            "maxLength": 64,
+            "examples": [
+              "REQ202510160001000001",
+              "TAX_REQ_87654321"
+            ]
+          },
+          "code": {
+            "type": "string",
+            "description": "响应状态码，标识请求处理结果（如成功、参数错误、系统异常等）",
+            "minLength": 1,
+            "maxLength": 10,
+            "examples": [
+              "0000",
+              "1001",
+              "5000"
+            ]
+          },
+          "success": {
+            "type": "boolean",
+            "description": "请求处理结果标识，true 表示处理成功，false 表示处理失败",
+            "examples": [
+              true,
+              false
+            ]
+          },
+          "message": {
+            "type": "string",
+            "description": "响应提示信息，说明处理结果或错误原因，便于问题排查",
+            "minLength": 1,
+            "maxLength": 512,
+            "examples": [
+              "涉税信息报送成功",
+              "detail数组中证件号码格式错误，请核对后重新提交"
+            ]
+          },
+          "data": {
+            "type": "object",
+            "description": "响应核心数据",
+            "additionalProperties": false,
+            "properties": {
+              "taskId": {
+                "type": "string",
+                "title": "任务ID"
+              },
+              "result": {
+                "type": "object",
+                "title": "企业信息查询结果",
+                "description": "qdshbx-web-qyxxcx（企业信息查询反馈）业务数据；businessStatus 非 3（成功）时本节点可能缺省",
+                "additionalProperties": false,
+                "properties": {
+                  "sxmc": {
+                    "type": "string",
+                    "title": "事项名称",
+                    "examples": [
+                      "为平台内从业人员代办申报"
+                    ]
+                  },
+                  "sbbbd": {
+                    "type": "string",
+                    "title": "申报表表单",
+                    "examples": [
+                      "互联网平台企业代办申报表"
+                    ]
+                  },
+                  "bblx": {
+                    "type": "string",
+                    "title": "报表类型",
+                    "description": "新增 / 变更 / 作废",
+                    "examples": [
+                      "新增"
+                    ]
+                  },
+                  "skssq": {
+                    "type": "string",
+                    "title": "税款所属期",
+                    "description": "格式：起始日期至截止日期，如 2026-11-01至2026-11-30",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}至\\d{4}-\\d{2}-\\d{2}$",
+                    "examples": [
+                      "2026-11-01至2026-11-30"
+                    ]
+                  },
+                  "bssj": {
+                    "type": "string",
+                    "title": "报送时间",
+                    "description": "格式 YYYY-MM-DD HH:mm:ss",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2}$",
+                    "examples": [
+                      "2026-12-05 14:22:03"
+                    ]
+                  },
+                  "tbfs": {
+                    "type": "string",
+                    "title": "填报方式",
+                    "examples": [
+                      "文件上传"
+                    ]
+                  },
+                  "clzt": {
+                    "type": "string",
+                    "title": "处理状态",
+                    "examples": [
+                      "处理完成"
+                    ]
+                  },
+                  "bszjl": {
+                    "type": "integer",
+                    "title": "报送总记录数",
+                    "minimum": 0
+                  },
+                  "bscgjl": {
+                    "type": "integer",
+                    "title": "报送成功记录数",
+                    "minimum": 0
+                  },
+                  "bssbjl": {
+                    "type": "integer",
+                    "title": "报送失败记录数",
+                    "minimum": 0
+                  },
+                  "templateUrl": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "title": "失败明细/反馈文件下载链接",
+                    "description": "失败明细/反馈文件 ZIP 下载链接；报送失败记录数为 0 时可为空"
+                  }
+                },
+                "required": [
+                  "sxmc",
+                  "sbbbd",
+                  "bblx",
+                  "skssq",
+                  "bssj",
+                  "tbfs",
+                  "clzt",
+                  "bszjl",
+                  "bscgjl",
+                  "bssbjl"
+                ],
+                "x-apifox-orders": [
+                  "sxmc",
+                  "sbbbd",
+                  "bblx",
+                  "skssq",
+                  "bssj",
+                  "tbfs",
+                  "clzt",
+                  "bszjl",
+                  "bscgjl",
+                  "bssbjl",
+                  "templateUrl"
+                ]
+              },
+              "code": {
+                "type": "string",
+                "title": "任务code"
+              },
+              "message": {
+                "type": "string",
+                "title": "信息"
+              },
+              "businessStatus": {
+                "type": "string",
+                "description": "0 待处理 / 1 处理中 / 2 失败 / 3 成功 / 4 取消（终态：2/3/4）",
+                "title": "任务执行状态"
+              },
+              "serviceCode": {
+                "type": "string",
+                "description": "本接口为 qdshbx-web-qyxxcx",
+                "title": "任务类型代码"
+              },
+              "businessStatusName": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "title": "任务执行状态名称",
+                "description": "任务执行状态的中文名称，如“已成功”",
+                "examples": [
+                  "已成功"
+                ]
+              },
+              "serviceName": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "title": "任务类型名称",
+                "description": "任务类型的中文名称，如“互联网平台代办-报表数据查看”",
+                "examples": [
+                  "互联网平台代办-报表数据查看"
+                ]
+              },
+              "resultMessage": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "title": "结果信息",
+                "description": "任务执行结果补充信息，可为空"
+              },
+              "aggOrgId": {
+                "type": "integer",
+                "title": "企业ID",
+                "examples": [
+                  482734358988800
+                ]
+              }
+            },
+            "x-apifox-orders": [
+              "taskId",
+              "code",
+              "serviceCode",
+              "businessStatus",
+              "businessStatusName",
+              "serviceName",
+              "resultMessage",
+              "aggOrgId",
+              "message",
+              "result"
+            ],
+            "required": [
+              "taskId",
+              "result",
+              "code",
+              "serviceCode",
+              "businessStatus",
+              "message"
+            ]
+          }
+        },
+        "x-apifox-orders": [
+          "reqId",
+          "code",
+          "success",
+          "message",
+          "data"
+        ]
+      },
+      "itemSchema": {},
+      "description": "",
+      "mediaType": "",
+      "headers": []
+    }
+  ],
+  "responseExamples": [
+    {
+      "name": "成功示例",
+      "responseId": 789981527,
+      "data": "{\n    \"reqId\": \"23ed868e5cbc488599850456731b03d0\",\n    \"code\": \"SUCCESS\",\n    \"success\": true,\n    \"message\": \"成功\",\n    \"data\": {\n        \"businessStatusName\": \"已成功\",\n        \"code\": \"2000\",\n        \"serviceCode\": \"hlwptdb-dbsbmxjdcx\",\n        \"businessStatus\": 3,\n        \"serviceName\": \"互联网平台代办-代办申报明细进度查询\",\n        \"resultMessage\": null,\n        \"message\": \"代办申报明细进度查询成功\",\n        \"result\": {\n            \"bszjl\": 1,\n            \"bblx\": \"新增\",\n            \"bssj\": \"2026-12-05 14:22:03\",\n            \"sbbbd\": \"互联网平台企业代办申报表\",\n            \"bssbjl\": 1,\n            \"bscgjl\": 0,\n            \"sxmc\": \"为平台内从业人员代办申报\",\n            \"tbfs\": \"文件上传\",\n            \"clzt\": \"处理完成\",\n            \"skssq\": \"2026-11-01至2026-11-30\",\n            \"templateUrl\": \"http://qxy-oss-robot-product.qixiangyun.com/...\"\n        },\n        \"aggOrgId\": 482734358988800,\n        \"taskId\": 696464623357184\n    }\n}",
+      "description": "",
+      "oasKey": "",
+      "oasExtensions": "",
+      "id": 715340452
+    }
+  ],
+  "codeSamples": [],
+  "projectId": 2393904,
+  "moduleId": 306844,
+  "folderId": 100376969,
+  "ordering": 0,
+  "responsibleId": 0,
+  "commonResponseStatus": {},
+  "advancedSettings": {
+    "disabledSystemHeaders": {}
+  },
+  "customApiFields": {},
+  "oasExtensions": "",
+  "mockScript": {},
+  "createdAt": "2026-11-23T08:57:50.000Z",
+  "updatedAt": "2026-12-17T12:03:35.000Z",
+  "creatorId": 1442097,
+  "editorId": 1442097,
+  "creatorUserId": 1442097,
+  "editorUserId": 1442097,
+  "responseChildren": [],
+  "visibility": "INHERITED",
+  "securityScheme": {},
+  "callbacks": ""
+}

@@ -1,0 +1,17 @@
+{
+  "id": 9872077,
+  "name": "2026年12月发布内容",
+  "sidebarTitle": "",
+  "content": ":::highlight orange 💡\n升级优化点：\n1. 支持开具无欠税证明\n2. 新版增值税的迭代优化：新增支持表单、减免表更新、业务规则更新\n3. 代理出口企业受托出口情况汇总报告的填写、导入、查询\n4. 支持车船税、土地增值税、水资源税、环保税作废\n5. 支持环保税次报申报、缴款、PDF下载、完税证明下载\n6. pdf下载支持消费税、资源税、环境保护税返回结构化数据\n7. 其他\n:::\n\n## 一、支持开具无欠税证明\n1. 新增业务\n2. 涉及接口：\n发起：https://openapi.qixiangyun.com/api-551759377\n查询结果：https://openapi.qixiangyun.com/api-551759395\n3. 运用场景：支持以企业维度查询当前企业是否还存在欠税，对于代账公司针对新签客户可以查询客户之前业务事项、或者客户进行业务注销时证明\n接口文档：\n![企业微信截图_fe6d3c09-95f6-4da6-81a2-46deb62008cf.png](https://api.apifox.com/api/v1/projects/2393904/resources/716556/image-preview)\n税局界面：\n![image.png](https://api.apifox.com/api/v1/projects/2393904/resources/716557/image-preview)\n## 二、新版增值税的迭代优化：新增支持表单、减免表更新、业务规则更新\n1. 新增支持表单：汇总通用传递单、成品油、汇总分配\n![企业微信截图_bad7694d-6599-4d43-9107-5bdda1f418ba.png](https://api.apifox.com/api/v1/projects/2393904/resources/716558/image-preview)\n2. 减免政策码表进行更新（新增部分减免、删除部分减免、更新部分减免的减免性质名称），下载最新文档进行更新：https://custom-file-upload.oss-cn-beijing.aliyuncs.com/op-file-upload/增值税减免政策清单my1m201o834m6dca12.28my6q5jeg6vqd5zbi.xlsx\n3. 业务规则&报文调整：https://custom-file-upload.oss-cn-beijing.aliyuncs.com/op-file-upload/新版增值税文件上传excel模板mya5s1zwkgzn2gqp.xlsx\n- 附表二附1的不得加计抵减项目增加业务规则校验\n- 附表一免税业务规则校验\n- 主表删掉未达起征点免税销售额\n- 业务信息表中105业务类型农产品收购业务选项调整成农产品进项税额凭票抵扣；农产品进项税加计扣除改成农产品进项税额核定扣除\n\n## 三、代理出口企业受托出口情况汇总报告的填写、导入、查询\n1. 新增业务，原先这张表是在企业所得预缴作为附表申报，现在税局调整成台账需要单独申报处理\n2. 新增接口：代理出口企业受托出口情况汇总报告上传、代理出口企业受托出口情况汇总报告结果查询\n3. 业务规则：\n- 只支持税局在线填写，不能超过50条，超过则返回：税局超过50行需要导入文件目前暂时不支持\n- 不在通道侧申报也支持查询客户自行申报数据\n\n接口文档\n![企业微信截图_a3a6837c-022b-42de-9af9-32f61f36a76d.png](https://api.apifox.com/api/v1/projects/2393904/resources/716571/image-preview)\n\n税局界面\n![企业微信截图_ea985a0c-76cb-40a8-aa69-c0e06d9fda5d.png](https://api.apifox.com/api/v1/projects/2393904/resources/716574/image-preview)\n\n## 四、支持车船税、土地增值税、水资源税、环保税作废\n1. 涉及接口：发起作废申报任务\n2. 接口变化：无变化\n3. 船税、土地增值税、水资源税、环保税请求对应应征凭证种类代码作废\n\n## 五、支持环保税次报申报、缴款、PDF下载、完税证明下载\n1. 新增业务\n2. 环保税按次申报和按期申报在税局逻辑需要填写数据是不一样的\n3. 涉及接口：上传各税种申报表数据，新增环保税次报上传节点：hbsAcData\n4. 最新业务报文：https://openapi.qixiangyun.com/doc-9866289\n5. 应征凭证种类代码未发生变化和按期申报是一致的，仍然是BDA0610980\n6. 缴款、pdf下载、完税证明下载相关接口无变化，请求正确所属期进行业务处理\n\n![image.png](https://api.apifox.com/api/v1/projects/2393904/resources/716575/image-preview)\n\n## 六、pdf下载支持消费税、资源税、环境保护税返回结构化数据\n1. 涉及接口：发起下载PDF任务、发起下载往期PDF任务\n2. analysisPdf解析pdf能力进行新增，接口无参数节点变化\n![image.png](https://api.apifox.com/api/v1/projects/2393904/resources/716576/image-preview)\n## 七. 其他\n1. rpa-申报动作缓存优化：\n-  调整前：发起申报、税局接口正常响应时，系统才会缓存本次申报动作；若申报时税局接口直接抛出异常，申报任务标记失败，不生成申报动作缓存。\n- 调整后：只要触发申报提交动作，无论税局接口成功/异常，都立即生成申报动作缓存（记录所属期、税额、税种等关键信息）。后续重试轮询校验时，若查询税局已申报，将税局记录和缓存信息比对，税额、所属期一致则返回2000（申报成功），不再误报2002。\n\n2. 税源变更时效进行优化，进行接口填写\n3. 新版增值税-本年累计数据查询改成纯走接口模式\n4. 新版增值税定期定额业务处理暂不支持，先进行业务拦截\n5. 初始化优化，去掉进表通过接口实现，去掉截图返回",
+  "folderId": 36975649,
+  "projectId": 2393904,
+  "moduleId": 306844,
+  "createdAt": "2026-12-30T12:49:15.000Z",
+  "updatedAt": "2026-12-30T13:56:05.000Z",
+  "creatorId": 1476015,
+  "editorId": 1476015,
+  "type": "",
+  "tags": [],
+  "visibility": "INHERITED",
+  "filePath": null
+}

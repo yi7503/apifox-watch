@@ -1,0 +1,445 @@
+{
+  "id": 540269590,
+  "name": "报表数据查看结果查询",
+  "type": "http",
+  "serverId": "",
+  "preProcessors": [
+    {
+      "type": "commonScript",
+      "data": [
+        408221
+      ],
+      "defaultEnable": true,
+      "enable": true,
+      "id": "Q4U9l7kX0imIRvVChQE65",
+      "executionTiming": "prerequest"
+    }
+  ],
+  "postProcessors": [],
+  "inheritPreProcessors": {},
+  "inheritPostProcessors": {},
+  "description": "1、从业人员代办申报明细数据导入成功后，需要查看报表数据，将税局生成报表数据提供返回给客户",
+  "operationId": "",
+  "sourceUrl": "",
+  "method": "post",
+  "path": "/v2/hlwptdb/bs/bbsjckfk",
+  "tags": [],
+  "status": "released",
+  "requestBody": {
+    "type": "application/json",
+    "parameters": [],
+    "jsonSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "title": "字段信息JSON Schema",
+      "description": "定义了所需字段的结构和约束",
+      "properties": {
+        "aggOrgId": {
+          "type": "string",
+          "description": "企业ID"
+        },
+        "taskId": {
+          "type": "string",
+          "title": "任务ID"
+        }
+      },
+      "required": [
+        "aggOrgId",
+        "taskId"
+      ],
+      "additionalProperties": false,
+      "x-apifox-orders": [
+        "aggOrgId",
+        "taskId"
+      ]
+    },
+    "required": false,
+    "mediaType": "",
+    "examples": [],
+    "oasExtensions": ""
+  },
+  "parameters": {
+    "query": []
+  },
+  "commonParameters": {
+    "query": [],
+    "body": [],
+    "cookie": [],
+    "header": [
+      {
+        "name": "Content-Type"
+      },
+      {
+        "name": "access_token"
+      },
+      {
+        "name": "req_date"
+      },
+      {
+        "name": "req_sign"
+      }
+    ]
+  },
+  "auth": {},
+  "responses": [
+    {
+      "id": 789981527,
+      "name": "成功",
+      "code": 200,
+      "contentType": "json",
+      "jsonSchema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "$id": "https://tax-report.example.com/qdshbxweb-qyxxcx-response.schema.json",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "reqId",
+          "code",
+          "success",
+          "message",
+          "data"
+        ],
+        "properties": {
+          "reqId": {
+            "type": "string",
+            "description": "请求唯一标识，用于关联请求与响应，追踪业务链路",
+            "minLength": 1,
+            "maxLength": 64,
+            "examples": [
+              "REQ202510160001000001",
+              "TAX_REQ_87654321"
+            ]
+          },
+          "code": {
+            "type": "string",
+            "description": "响应状态码，标识请求处理结果（如成功、参数错误、系统异常等）",
+            "minLength": 1,
+            "maxLength": 10,
+            "examples": [
+              "0000",
+              "1001",
+              "5000"
+            ]
+          },
+          "success": {
+            "type": "boolean",
+            "description": "请求处理结果标识，true 表示处理成功，false 表示处理失败",
+            "examples": [
+              true,
+              false
+            ]
+          },
+          "message": {
+            "type": "string",
+            "description": "响应提示信息，说明处理结果或错误原因，便于问题排查",
+            "minLength": 1,
+            "maxLength": 512,
+            "examples": [
+              "涉税信息报送成功",
+              "detail数组中证件号码格式错误，请核对后重新提交"
+            ]
+          },
+          "data": {
+            "type": "object",
+            "description": "响应核心数据",
+            "additionalProperties": false,
+            "required": [
+              "result",
+              "code",
+              "serviceCode",
+              "businessStatus",
+              "message"
+            ],
+            "properties": {
+              "taskId": {
+                "type": "string",
+                "title": "任务ID"
+              },
+              "code": {
+                "type": "string",
+                "title": "任务code"
+              },
+              "message": {
+                "type": "string",
+                "title": "信息"
+              },
+              "businessStatus": {
+                "type": "string",
+                "description": "0 待处理 / 1 处理中 / 2 失败 / 3 成功 / 4 取消（终态：2/3/4）",
+                "title": "任务执行状态"
+              },
+              "businessStatusName": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "title": "任务执行状态名称",
+                "description": "任务执行状态的中文名称，如“已成功”",
+                "examples": [
+                  "已成功"
+                ]
+              },
+              "serviceCode": {
+                "type": "string",
+                "description": "本接口为 qdshbx-web-qyxxcx",
+                "title": "任务类型代码"
+              },
+              "serviceName": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "title": "任务类型名称",
+                "description": "任务类型的中文名称，如“互联网平台代办-报表数据查看”",
+                "examples": [
+                  "互联网平台代办-报表数据查看"
+                ]
+              },
+              "resultMessage": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "title": "结果信息",
+                "description": "任务执行结果补充信息，可为空"
+              },
+              "aggOrgId": {
+                "type": "integer",
+                "title": "企业id",
+                "examples": [
+                  482734358988800
+                ]
+              },
+              "result": {
+                "type": "object",
+                "title": "企业信息查询结果",
+                "description": "qdshbx-web-qyxxcx（企业信息查询反馈）业务数据；businessStatus 非 3（成功）时本节点可能缺省",
+                "additionalProperties": false,
+                "properties": {
+                  "jylsh": {
+                    "type": "string",
+                    "title": "交易流水号",
+                    "description": "本次代办申报的交易流水号",
+                    "examples": [
+                      "f6bf3ecefde34befbbcd2f456087ca57"
+                    ]
+                  },
+                  "dbqymc": {
+                    "type": "string",
+                    "title": "代办企业名称",
+                    "examples": [
+                      "陕西长安云晟科技有限公司"
+                    ]
+                  },
+                  "dbqyshxydm": {
+                    "type": "string",
+                    "title": "代办企业统一社会信用代码",
+                    "examples": [
+                      "91410225MADRQ5H84B"
+                    ]
+                  },
+                  "tbrq": {
+                    "type": "string",
+                    "title": "填表日期",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                    "examples": [
+                      "2026-10-19"
+                    ]
+                  },
+                  "skssqq": {
+                    "type": "string",
+                    "title": "税款所属期起",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                    "examples": [
+                      "2026-09-01"
+                    ]
+                  },
+                  "skssqz": {
+                    "type": "string",
+                    "title": "税款所属期止",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                    "examples": [
+                      "2026-09-30"
+                    ]
+                  },
+                  "dbmxzjls": {
+                    "type": "integer",
+                    "title": "代办明细总记录数",
+                    "minimum": 0
+                  },
+                  "dbzrs": {
+                    "type": "integer",
+                    "title": "代办总人数",
+                    "minimum": 0
+                  },
+                  "zzsynseTotal": {
+                    "type": "number",
+                    "title": "增值税应纳税额合计",
+                    "description": "单位：元"
+                  },
+                  "cjsynseTotal": {
+                    "type": "number",
+                    "title": "城市维护建设税应纳税额合计",
+                    "description": "单位：元"
+                  },
+                  "jyffjynseTotal": {
+                    "type": "number",
+                    "title": "教育费附加应纳税额合计",
+                    "description": "单位：元"
+                  },
+                  "dfjyfjynseTotal": {
+                    "type": "number",
+                    "title": "地方教育附加应纳税额合计",
+                    "description": "单位：元"
+                  },
+                  "dbhzxx": {
+                    "type": "array",
+                    "title": "分税种汇总明细",
+                    "description": "每个元素为一个征收项目",
+                    "items": {
+                      "type": "object",
+                      "title": "分税种汇总",
+                      "additionalProperties": false,
+                      "properties": {
+                        "zsxmDm": {
+                          "type": "string",
+                          "title": "征收项目代码"
+                        },
+                        "zsxmmc": {
+                          "type": "string",
+                          "title": "征收项目名称"
+                        },
+                        "zspmDm": {
+                          "type": "string",
+                          "title": "征收品目代码"
+                        },
+                        "jsfyj": {
+                          "type": "number",
+                          "title": "计税（费）依据",
+                          "description": "单位：元"
+                        },
+                        "sfl": {
+                          "type": "number",
+                          "title": "税（费）率",
+                          "description": "小数表示，0.03 即 3%"
+                        },
+                        "ynsfe": {
+                          "type": "number",
+                          "title": "应纳税费额",
+                          "description": "单位：元"
+                        },
+                        "jmxzDm": {
+                          "type": "string",
+                          "title": "减免性质代码",
+                          "description": "无减免时为空字符串"
+                        },
+                        "jmsfe": {
+                          "type": "number",
+                          "title": "减免税费额",
+                          "description": "单位：元"
+                        },
+                        "ydbsfe": {
+                          "type": "number",
+                          "title": "应代办税费额",
+                          "description": "应纳税费额 - 减免税费额，单位：元"
+                        },
+                        "srlydptmc": {
+                          "type": "string",
+                          "title": "收入来源的平台名称"
+                        }
+                      },
+                      "x-apifox-orders": [
+                        "zsxmDm",
+                        "zsxmmc",
+                        "zspmDm",
+                        "jsfyj",
+                        "sfl",
+                        "ynsfe",
+                        "jmxzDm",
+                        "jmsfe",
+                        "ydbsfe",
+                        "srlydptmc"
+                      ]
+                    }
+                  }
+                },
+                "x-apifox-orders": [
+                  "jylsh",
+                  "dbqymc",
+                  "dbqyshxydm",
+                  "tbrq",
+                  "skssqq",
+                  "skssqz",
+                  "dbmxzjls",
+                  "dbzrs",
+                  "zzsynseTotal",
+                  "cjsynseTotal",
+                  "jyffjynseTotal",
+                  "dfjyfjynseTotal",
+                  "dbhzxx"
+                ]
+              }
+            },
+            "x-apifox-orders": [
+              "taskId",
+              "code",
+              "serviceCode",
+              "businessStatus",
+              "businessStatusName",
+              "serviceName",
+              "resultMessage",
+              "aggOrgId",
+              "message",
+              "result"
+            ]
+          }
+        },
+        "x-apifox-orders": [
+          "reqId",
+          "code",
+          "success",
+          "message",
+          "data"
+        ]
+      },
+      "itemSchema": {},
+      "description": "",
+      "mediaType": "",
+      "headers": []
+    }
+  ],
+  "responseExamples": [
+    {
+      "name": "成功示例",
+      "responseId": 789981527,
+      "data": "{\n    \"reqId\": \"d58d6778cc56468fb19d17c264d14ae6\",\n    \"code\": \"SUCCESS\",\n    \"success\": true,\n    \"message\": \"成功\",\n    \"data\": {\n        \"businessStatusName\": \"已成功\",\n        \"code\": \"2000\",\n        \"serviceCode\": \"hlwptdb-bbsjck\",\n        \"businessStatus\": 3,\n        \"serviceName\": \"互联网平台代办-报表数据查看\",\n        \"resultMessage\": null,\n        \"message\": \"报表数据查看成功\",\n        \"result\": {\n            \"dbqymc\": \"陕西长安云晟科技有限公司\",\n            \"jyffjynseTotal\": 0,\n            \"cjsynseTotal\": 0,\n            \"dbhzxx\": [\n                {\n                    \"ynsfe\": 21.7,\n                    \"ydbsfe\": 0,\n                    \"jmxzDm\": \"0001042809\",\n                    \"jsfyj\": 723.33,\n                    \"jmsfe\": 21.7,\n                    \"zspmDm\": \"101016303\",\n                    \"srlydptmc\": \"陕西长安云晟\",\n                    \"sfl\": 0.03,\n                    \"zsxmDm\": \"10101\",\n                    \"zsxmmc\": \"增值税\"\n                },\n                {\n                    \"ynsfe\": 0,\n                    \"ydbsfe\": 0,\n                    \"jmxzDm\": \"\",\n                    \"jsfyj\": 0,\n                    \"jmsfe\": 0,\n                    \"zspmDm\": \"101090101\",\n                    \"srlydptmc\": \"陕西长安云晟\",\n                    \"sfl\": 0.07,\n                    \"zsxmDm\": \"10109\",\n                    \"zsxmmc\": \"城市维护建设税\"\n                },\n                {\n                    \"ynsfe\": 0,\n                    \"ydbsfe\": 0,\n                    \"jmxzDm\": \"\",\n                    \"jsfyj\": 0,\n                    \"jmsfe\": 0,\n                    \"zspmDm\": \"302030100\",\n                    \"srlydptmc\": \"陕西长安云晟\",\n                    \"sfl\": 0.03,\n                    \"zsxmDm\": \"30203\",\n                    \"zsxmmc\": \"教育费附加\"\n                },\n                {\n                    \"ynsfe\": 0,\n                    \"ydbsfe\": 0,\n                    \"jmxzDm\": \"\",\n                    \"jsfyj\": 0,\n                    \"jmsfe\": 0,\n                    \"zspmDm\": \"302160100\",\n                    \"srlydptmc\": \"陕西长安云晟\",\n                    \"sfl\": 0.02,\n                    \"zsxmDm\": \"30216\",\n                    \"zsxmmc\": \"地方教育附加\"\n                }\n            ],\n            \"dbmxzjls\": 1,\n            \"dbqyshxydm\": \"91410225MADRQ5H84B\",\n            \"skssqq\": \"2026-09-01\",\n            \"dfjyfjynseTotal\": 0,\n            \"dbzrs\": 0,\n            \"skssqz\": \"2026-09-30\",\n            \"tbrq\": \"2026-10-19\",\n            \"jylsh\": \"f6bf3ecefde34befbbcd2f456087ca57\",\n            \"zzsynseTotal\": 0\n        },\n        \"aggOrgId\": 482734358988800,\n        \"taskId\": 696459852758272\n    }\n}",
+      "description": "",
+      "oasKey": "",
+      "oasExtensions": "",
+      "id": 715340452
+    }
+  ],
+  "codeSamples": [],
+  "projectId": 2393904,
+  "moduleId": 306844,
+  "folderId": 100376581,
+  "ordering": 0,
+  "responsibleId": 0,
+  "commonResponseStatus": {},
+  "advancedSettings": {
+    "disabledSystemHeaders": {}
+  },
+  "customApiFields": {},
+  "oasExtensions": "",
+  "mockScript": {},
+  "createdAt": "2026-11-23T08:54:29.000Z",
+  "updatedAt": "2026-12-17T12:03:16.000Z",
+  "creatorId": 1442097,
+  "editorId": 1442097,
+  "creatorUserId": 1442097,
+  "editorUserId": 1442097,
+  "responseChildren": [],
+  "visibility": "INHERITED",
+  "securityScheme": {},
+  "callbacks": ""
+}

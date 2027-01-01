@@ -1,0 +1,172 @@
+{
+  "id": 524078209,
+  "name": "扣除项目清单查询",
+  "type": "http",
+  "serverId": "",
+  "preProcessors": [],
+  "postProcessors": [],
+  "inheritPreProcessors": {},
+  "inheritPostProcessors": {},
+  "description": "",
+  "operationId": "",
+  "sourceUrl": "",
+  "method": "post",
+  "path": "/v2/invoice/tax/surcharge/kcxmqdQuery",
+  "tags": [],
+  "status": "released",
+  "requestBody": {
+    "type": "application/json",
+    "parameters": [],
+    "jsonSchema": {
+      "type": "object",
+      "properties": {},
+      "x-apifox-orders": [
+        "01M5KDJ2NG6SK4MNJ63TR69JEC"
+      ],
+      "required": [],
+      "x-apifox-refs": {
+        "01M5KDJ2NG6SK4MNJ63TR69JEC": {
+          "$ref": "#/definitions/322938156"
+        }
+      }
+    },
+    "required": false,
+    "mediaType": "",
+    "examples": [
+      {
+        "value": "{\r\n    \"nsrsbh\": \"91310118MAD57***\",\r\n    \"aggOrgId\": \"53566714340***\",\r\n    \"sync\": \"true\"\r\n}",
+        "mediaType": "application/json",
+        "description": ""
+      }
+    ],
+    "oasExtensions": ""
+  },
+  "parameters": {},
+  "commonParameters": {
+    "query": [],
+    "body": [],
+    "cookie": [],
+    "header": [
+      {
+        "name": "Content-Type",
+        "enable": false
+      },
+      {
+        "name": "access_token",
+        "enable": false
+      },
+      {
+        "name": "req_date",
+        "enable": false
+      },
+      {
+        "name": "req_sign",
+        "enable": false
+      }
+    ]
+  },
+  "auth": {},
+  "responses": [
+    {
+      "id": 488066412,
+      "name": "成功",
+      "code": 200,
+      "contentType": "json",
+      "jsonSchema": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "cekcxmdm": {
+                "type": "string",
+                "title": "差额扣除项目名称"
+              },
+              "cekcxmmc": {
+                "type": "string",
+                "title": "差额扣除项目代码"
+              },
+              "xgmnsrslzsl": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "title": "小规模税率征收率集合"
+              },
+              "ybnsrslzsl": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "title": "一般纳税人税率征收率集合"
+              },
+              "taskId": {
+                "type": "string",
+                "title": "任务id",
+                "description": "异步请求时返回"
+              }
+            },
+            "x-apifox-orders": [
+              "cekcxmdm",
+              "cekcxmmc",
+              "xgmnsrslzsl",
+              "ybnsrslzsl",
+              "taskId"
+            ]
+          }
+        },
+        "x-apifox-orders": [
+          "01M5KEWTK6P61ZDETH03BKCTDX",
+          "data"
+        ],
+        "x-apifox-refs": {
+          "01M5KEWTK6P61ZDETH03BKCTDX": {
+            "$ref": "#/definitions/322938157"
+          }
+        },
+        "required": [
+          "data"
+        ]
+      },
+      "itemSchema": {},
+      "description": "",
+      "mediaType": "",
+      "headers": [],
+      "oasExtensions": ""
+    }
+  ],
+  "responseExamples": [
+    {
+      "name": "成功示例",
+      "responseId": 488066412,
+      "data": "{\n    \"code\": \"2000\",\n    \"success\": true,\n    \"message\": \"成功\",\n    \"data\": {\n        \"nsrsbh\": \"91310118MAD57LQ***\",\n        \"slzslList\": [\n            {\n                \"cekcxmdm\": \"KC0101\",\n                \"cekcxmmc\": \"金融商品转让\",\n                \"xgmnsrslzsl\": [],\n                \"ybnsrslzsl\": [\n                    \"6.0\"\n                ]\n            },\n            {\n                \"cekcxmdm\": \"KC0102\",\n                \"cekcxmmc\": \"一般纳税人提供客运场站服务\",\n                \"xgmnsrslzsl\": [],\n                \"ybnsrslzsl\": [\n                    \"6.0\"\n                ]\n            },\n            {\n                \"cekcxmdm\": \"KC0203\",\n                \"cekcxmmc\": \"融资租赁和融资性售后回租业务\",\n                \"xgmnsrslzsl\": [],\n                \"ybnsrslzsl\": [\n                    \"13.0\",\n                    \"9.0\"\n                ]\n            },\n            {\n                \"cekcxmdm\": \"KC0204\",\n                \"cekcxmmc\": \"适用简易计税方法的建筑服务\",\n                \"xgmnsrslzsl\": [],\n                \"ybnsrslzsl\": [\n                    \"3.0\"\n                ]\n            },\n            {\n                \"cekcxmdm\": \"KC0205\",\n                \"cekcxmmc\": \"一般纳税人提供劳务派遣服务\",\n                \"xgmnsrslzsl\": [],\n                \"ybnsrslzsl\": [\n                    \"6.0\"\n                ]\n            },\n            {\n                \"cekcxmdm\": \"KC0206\",\n                \"cekcxmmc\": \"纳税人提供旅游服务\",\n                \"xgmnsrslzsl\": [],\n                \"ybnsrslzsl\": [\n                    \"6.0\"\n                ]\n            },\n            {\n                \"cekcxmdm\": \"KC0207\",\n                \"cekcxmmc\": \"一般纳税人转让2016年4月30日前取得的土地使用权\",\n                \"xgmnsrslzsl\": [],\n                \"ybnsrslzsl\": [\n                    \"5.0\",\n                    \"9.0\"\n                ]\n            },\n            {\n                \"cekcxmdm\": \"KC0210\",\n                \"cekcxmmc\": \"一般纳税人销售其取得(不含自建)的2016年4月30日前取得的不动产\",\n                \"xgmnsrslzsl\": [],\n                \"ybnsrslzsl\": [\n                    \"5.0\",\n                    \"9.0\"\n                ]\n            },\n            {\n                \"cekcxmdm\": \"KC0211\",\n                \"cekcxmmc\": \"房地产开发企业销售房地产项目\",\n                \"xgmnsrslzsl\": [],\n                \"ybnsrslzsl\": [\n                    \"9.0\"\n                ]\n            },\n            {\n                \"cekcxmdm\": \"KC0212\",\n                \"cekcxmmc\": \"银行业金融机构、金融资产管理公司中的增值税一般纳税人处置抵债不动产\",\n                \"xgmnsrslzsl\": [],\n                \"ybnsrslzsl\": [\n                    \"5.0\",\n                    \"9.0\"\n                ]\n            }\n        ],\n        \"taskId\": null\n    },\n    \"timestamp\": \"2026-10-23 13:52:27\",\n    \"reqId\": \"inv-tax-common49f43b94-ab46-407a-bdb4-7233c2d7dfc0\"\n}",
+      "description": "",
+      "oasKey": "",
+      "oasExtensions": "",
+      "id": 417076468
+    }
+  ],
+  "codeSamples": [],
+  "projectId": 2393904,
+  "moduleId": 306844,
+  "folderId": 97431658,
+  "ordering": 0,
+  "responsibleId": 2118003,
+  "commonResponseStatus": {},
+  "advancedSettings": {
+    "disabledSystemHeaders": {}
+  },
+  "customApiFields": {},
+  "oasExtensions": "",
+  "mockScript": {},
+  "createdAt": "2026-10-13T11:38:43.000Z",
+  "updatedAt": "2026-11-11T03:16:27.000Z",
+  "creatorId": 2118003,
+  "editorId": 3600994,
+  "creatorUserId": 2118003,
+  "editorUserId": 3600994,
+  "responseChildren": [],
+  "visibility": "INHERITED",
+  "securityScheme": {},
+  "callbacks": ""
+}

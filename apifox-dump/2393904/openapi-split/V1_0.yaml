@@ -1,0 +1,160 @@
+openapi: 3.0.3
+info:
+  title: 七翔云开放平台 — V1.0
+  version: latest
+  description: 'Split from full spec, module: V1.0'
+tags:
+- name: V1.0
+paths:
+  /v2/invoice/cy/zzsfpCy#546783275:
+    post:
+      summary: 增值税发票查验
+      operationId: api-546783275
+      tags:
+      - V1.0
+      description: |
+        - 支持税务系统开具的增值税发票查验，与[国家税务总局全国增值税查验平台](https://inv-veri.chinatax.gov.cn) 结果一致，对接请阅读相关指引《[简介-对接指引](https://openapi.qixiangyun.com/doc-9506328)》、《[查验-业务码表](https://openapi.qixiangyun.com/doc-9506329)》、《[查验-CODE码表](https://openapi.qixiangyun.com/doc-9506330)》、《[查验-常见问题](https://openapi.qixiangyun.com/doc-9506333)》
+        - 不同发票类型查验参数请查阅《[查验参数规范](https://openapi.qixiangyun.com/doc-9152686)》
+
+        :::highlight red 💡
+        [企享云-增值税发票查验升级切换通知](https://static.qixiangyun.com/FP/%E4%BC%81%E4%BA%AB%E4%BA%91-%E5%A2%9E%E5%80%BC%E7%A8%8E%E5%8F%91%E7%A5%A8%E6%9F%A5%E9%AA%8C%E5%8D%87%E7%BA%A7%E5%88%87%E6%8D%A2%E9%80%9A%E7%9F%A5(1).pdf)
+        :::
+      parameters:
+      - name: access_token
+        in: header
+        required: true
+        description: 通过调用access_token接口返回的access_token值
+        schema:
+          type: string
+        example: '{{access_token}}'
+      - name: req_date
+        in: header
+        required: true
+        description: 当前时间转为的毫秒数
+        schema:
+          type: string
+        example: '{{req_date}}'
+      - name: req_sign
+        in: header
+        required: true
+        description: 签名算法得到的签名
+        schema:
+          type: string
+        example: '{{req_sign}}'
+      - name: Content-Type
+        in: header
+        required: false
+        schema:
+          type: string
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              x-apifox-refs: {}
+              properties:
+                customReqId:
+                  type: string
+                  description: 传入的请求ID，用于标识一次调用，传入前先保存，需保证唯一性。 生成规则：AppKey+去掉横杠的UUID，示例：100019953790cccf01c45ce1b744e14ec46384eb
+                cyList:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      fphm:
+                        type: string
+                        title: 发票号码
+                        description: 发票号码，必填
+                      kprq:
+                        type: string
+                        examples:
+                        - '20230301'
+                        - '2023-03-01'
+                        title: 开票日期
+                        description: 开票日期，必填，格式 yyyy-MM-dd / yyyyMMdd
+                      jshj:
+                        type:
+                        - number
+                        - 'null'
+                        title: 价税合计
+                        description: 价税合计，数电发票必填
+                        examples:
+                        - 100
+                      newFlag:
+                        type: boolean
+                        title: 是否使用新平台查验
+                        description: true：是；false 或 不传 ： 否
+                      fpdm:
+                        type: string
+                        title: 发票代码
+                        description: 发票代码，必填
+                      jym:
+                        type: string
+                        title: 校验码后 6 位
+                        description: 增值税普通发票、增值税电子普通发票、增值税普通发票（卷式）、增值税电子普通发票（通行费）、数电纸质（增值税普通发票）时必填
+                      je:
+                        type: string
+                        title: 不含税金额
+                        description: （增值税专用发票、增值税电子专用发票、机动车销售统一发票、数电纸质（增值税专用发票）、数电纸质（机动车销售统一发票））/车价合计（二手车销售统一发票）、数电纸质（二手车销售统一发票）时必填
+                    x-apifox-orders:
+                    - fpdm
+                    - fphm
+                    - kprq
+                    - jshj
+                    - je
+                    - jym
+                    - newFlag
+                    required:
+                    - fphm
+                    - kprq
+                    - newFlag
+                    - fpdm
+                    description: 单张发票查验入参
+                  title: 查验发票列表
+                  description: 查验发票列表，必填
+              x-apifox-orders:
+              - cyList
+              - customReqId
+              required:
+              - cyList
+            examples:
+              example_0:
+                summary: ''
+                value: null
+      responses:
+        '200':
+          description: 电子发票(二手车销售统一发票)
+          content:
+            application/json:
+              schema:
+                type: object
+                x-apifox-refs:
+                  01JXV98PXB45N9XZB70S42H34K:
+                    $ref: '#/definitions/35327531'
+                    x-apifox-overrides:
+                      data:
+                        type:
+                        - array
+                        - 'null'
+                        items:
+                          type: object
+                          x-apifox-refs:
+                            01JXV99512Q3T4TAST7VHC187F:
+                              $ref: '#/definitions/35326710'
+                              x-apifox-overrides:
+                                data:
+                                  title: 查验结果
+                                  anyOf:
+                                  - $ref: '#/definitions/176185678'
+                                  - type: 'null'
+                              required: []
+                          x-apifox-orders:
+                          - 01JXV99512Q3T4TAST7VHC187F
+                          properties: {}
+                        title: 业务数据
+                    required: []
+                x-apifox-orders:
+                - 01JXV98PXB45N9XZB70S42H34K
+                properties: {}
+      x-apifox-status: released

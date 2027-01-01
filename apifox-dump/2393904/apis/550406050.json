@@ -1,0 +1,527 @@
+{
+  "id": 550406050,
+  "name": "股权激励报送",
+  "type": "http",
+  "serverId": "",
+  "preProcessors": [
+    {
+      "type": "commonScript",
+      "data": [
+        408221
+      ],
+      "defaultEnable": true,
+      "enable": true,
+      "id": "N81_YllM0VhQ5OTynVoyt",
+      "executionTiming": "prerequest"
+    }
+  ],
+  "postProcessors": [],
+  "inheritPreProcessors": {},
+  "inheritPostProcessors": {},
+  "description": "该接口是异步接口，用于股权激励报送",
+  "operationId": "",
+  "sourceUrl": "",
+  "method": "post",
+  "path": "/v2/iit/equityIncentive/declare",
+  "tags": [],
+  "status": "released",
+  "requestBody": {
+    "type": "application/json",
+    "parameters": [],
+    "jsonSchema": {
+      "type": "object",
+      "properties": {
+        "aggOrgId": {
+          "type": "string",
+          "description": "企业ID"
+        },
+        "accountId": {
+          "type": "string",
+          "description": "账户ID"
+        },
+        "sblx": {
+          "type": "string",
+          "description": "申报类型，可选【新增备案】、【备案更正】",
+          "enum": [
+            "新增备案",
+            "备案更正"
+          ]
+        },
+        "baid": {
+          "type": "string",
+          "description": "备案id，申报类型为【备案更正】时必填"
+        },
+        "ssqyszgj": {
+          "type": "string",
+          "description": "实施企业所在国家/地区，参考国籍（地区）码表"
+        },
+        "ssqymc": {
+          "type": "string",
+          "description": "实施企业名称；实施企业所在国家\\地区是“中国”时不可传，非中国时必传"
+        },
+        "ssnsrsbh": {
+          "type": "string",
+          "description": "实施企业税号；实施企业所在国家\\地区是“中国”时不可传，非中国时非必传，可为空"
+        },
+        "ssqydz": {
+          "type": "string",
+          "description": "实施企业地址"
+        },
+        "ssqylxr": {
+          "type": "string",
+          "description": "实施企业联系人"
+        },
+        "ssqydh": {
+          "type": "string",
+          "description": "实施企业电话"
+        },
+        "bdqyszgj": {
+          "type": "string",
+          "description": "标的企业所在国家/地区，参考国籍（地区）码表"
+        },
+        "bdqydwszsf": {
+          "type": "string",
+          "description": "标的企业单位所在省（市）；国家\\地区是中国必传，非中国不可传"
+        },
+        "bdqymc": {
+          "type": "string",
+          "description": "标的企业名称"
+        },
+        "bdnsrsbh": {
+          "type": "string",
+          "description": "标的企业税号；实施企业所在国家\\地区是中国时必传，非中国时非必传，可为空"
+        },
+        "bdqydz": {
+          "type": "string",
+          "description": "标的企业地址"
+        },
+        "bdqylxr": {
+          "type": "string",
+          "description": "标的企业联系人"
+        },
+        "bdqydh": {
+          "type": "string",
+          "description": "标的企业电话"
+        },
+        "qygx": {
+          "type": "string",
+          "description": "企业关系",
+          "enum": [
+            "直接或间接控股公司",
+            "直接或间接被控股公司",
+            "直接或间接协议控股公司",
+            "直接或间接被协议控股公司",
+            "其他"
+          ]
+        },
+        "gxsm": {
+          "type": "string",
+          "description": "关系说明；企业关系为【其他】时必填"
+        },
+        "gqjlxs": {
+          "type": "string",
+          "description": "股权激励形式",
+          "enum": [
+            "股票(权)期权",
+            "限制性股票",
+            "股票增值权",
+            "股权奖励",
+            "其他"
+          ]
+        },
+        "gqjlsssm": {
+          "type": "string",
+          "description": "股权激励形式说明；股权激励形式为【其他】时必传"
+        },
+        "ssrq": {
+          "type": "string",
+          "format": "date",
+          "description": "决定实施股权激励计划日期，格式YYYY-MM-DD"
+        },
+        "bjlrylb": {
+          "type": "array",
+          "description": "被激励人员列表",
+          "items": {
+            "type": "object",
+            "properties": {
+              "xm": {
+                "type": "string",
+                "description": "姓名"
+              },
+              "zzlx": {
+                "type": "string",
+                "description": "证件类型"
+              },
+              "zzhm": {
+                "type": "string",
+                "description": "证件号码"
+              },
+              "zw": {
+                "type": "string",
+                "description": "职务",
+                "enum": [
+                  "高层",
+                  "普通"
+                ]
+              },
+              "sygs": {
+                "type": "number",
+                "minimum": 0,
+                "description": "授予股数，不可小于0.00"
+              },
+              "syxqjg": {
+                "type": "number",
+                "minimum": 0,
+                "description": "授予行权价格，不可小于0.00"
+              },
+              "syr": {
+                "type": "string",
+                "format": "date",
+                "description": "授权日，格式yyyy-MM-dd"
+              },
+              "kxqr": {
+                "type": "string",
+                "format": "date",
+                "description": "可行权日，格式yyyy-MM-dd"
+              }
+            },
+            "required": [
+              "xm",
+              "zzlx",
+              "zzhm",
+              "sygs",
+              "syxqjg",
+              "syr",
+              "kxqr"
+            ],
+            "x-apifox-orders": [
+              "xm",
+              "zzlx",
+              "zzhm",
+              "zw",
+              "sygs",
+              "syxqjg",
+              "syr",
+              "kxqr"
+            ]
+          }
+        },
+        "fbzllb": {
+          "type": "array",
+          "description": "附报资料列表，股权激励申报表报送时，【股权激励计划、董事会或股东大会决议】都需要填写；合计最多可上传20个文件，单个文件大小不超过4M",
+          "items": {
+            "type": "object",
+            "properties": {
+              "fbzllx": {
+                "type": "string",
+                "description": "附报资料类型，01:股权激励计划、02:董事会或股东大会决议",
+                "enum": [
+                  "01",
+                  "02"
+                ]
+              },
+              "fbzlmc": {
+                "type": "string",
+                "description": "附报资料名称，带文件后缀，支持BMP、PNG、JPG、JPEG、PDF"
+              },
+              "wjbm": {
+                "type": "string",
+                "description": "文件编码，Base64编码"
+              }
+            },
+            "required": [
+              "fbzllx",
+              "fbzlmc",
+              "wjbm"
+            ],
+            "x-apifox-orders": [
+              "fbzllx",
+              "fbzlmc",
+              "wjbm"
+            ]
+          }
+        }
+      },
+      "x-apifox-orders": [
+        "aggOrgId",
+        "accountId",
+        "sblx",
+        "baid",
+        "ssqyszgj",
+        "ssqymc",
+        "ssnsrsbh",
+        "ssqydz",
+        "ssqylxr",
+        "ssqydh",
+        "bdqyszgj",
+        "bdqydwszsf",
+        "bdqymc",
+        "bdnsrsbh",
+        "bdqydz",
+        "bdqylxr",
+        "bdqydh",
+        "qygx",
+        "gxsm",
+        "gqjlxs",
+        "gqjlsssm",
+        "ssrq",
+        "bjlrylb",
+        "fbzllb"
+      ],
+      "required": [
+        "aggOrgId",
+        "accountId",
+        "sblx",
+        "ssqyszgj",
+        "bdqyszgj",
+        "bdqymc",
+        "qygx",
+        "gqjlxs",
+        "ssrq",
+        "bjlrylb",
+        "fbzllb"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "sblx": {
+                "const": "备案更正"
+              }
+            },
+            "required": [
+              "sblx"
+            ],
+            "x-apifox-orders": [
+              "sblx"
+            ]
+          },
+          "then": {
+            "required": [
+              "baid"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "ssqyszgj": {
+                "not": {
+                  "const": "中国"
+                }
+              }
+            },
+            "required": [
+              "ssqyszgj"
+            ],
+            "x-apifox-orders": [
+              "ssqyszgj"
+            ]
+          },
+          "then": {
+            "required": [
+              "ssqymc"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "bdqyszgj": {
+                "const": "中国"
+              }
+            },
+            "required": [
+              "bdqyszgj"
+            ],
+            "x-apifox-orders": [
+              "bdqyszgj"
+            ]
+          },
+          "then": {
+            "required": [
+              "bdqydwszsf"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "ssqyszgj": {
+                "const": "中国"
+              }
+            },
+            "required": [
+              "ssqyszgj"
+            ],
+            "x-apifox-orders": [
+              "ssqyszgj"
+            ]
+          },
+          "then": {
+            "required": [
+              "bdnsrsbh"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "qygx": {
+                "const": "其他"
+              }
+            },
+            "required": [
+              "qygx"
+            ],
+            "x-apifox-orders": [
+              "qygx"
+            ]
+          },
+          "then": {
+            "required": [
+              "gxsm"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "gqjlxs": {
+                "const": "其他"
+              }
+            },
+            "required": [
+              "gqjlxs"
+            ],
+            "x-apifox-orders": [
+              "gqjlxs"
+            ]
+          },
+          "then": {
+            "required": [
+              "gqjlsssm"
+            ]
+          }
+        }
+      ]
+    },
+    "required": false,
+    "mediaType": "",
+    "examples": [
+      {
+        "name": "请求示例",
+        "value": "{\r\n    \"aggOrgId\": \"5169621878588224\",\r\n    \"accountId\": \"5169626770752320\",\r\n    \"sblx\": \"新增备案\",\r\n    \"baid\": \"\",\r\n    \"ssqyszgj\": \"中国\",\r\n    \"ssqymc\": \"\",\r\n    \"ssnsrsbh\": \"\",\r\n    \"ssqydz\": \"北京市海淀区XX大厦\",\r\n    \"ssqylxr\": \"张三\",\r\n    \"ssqydh\": \"13800138000\",\r\n    \"bdqyszgj\": \"中国\",\r\n    \"bdqydwszsf\": \"110000\",\r\n    \"bdqymc\": \"XX科技有限公司\",\r\n    \"bdnsrsbh\": \"91110108MA01XXXXXX\",\r\n    \"bdqydz\": \"北京市海淀区XX产业园A座\",\r\n    \"bdqylxr\": \"张三\",\r\n    \"bdqydh\": \"13900139000\",\r\n    \"qygx\": \"直接或间接控股公司\",\r\n    \"gxsm\": \"\",\r\n    \"gqjlxs\": \"股票(权)期权\",\r\n    \"gqjlsssm\": \"\",\r\n    \"ssrq\": \"2026-12-01\",\r\n    \"bjlrylb\": [\r\n        {\r\n            \"xm\": \"张三\",\r\n            \"zzhm\": \"410922199911210616\",\r\n            \"zzlx\": \"居民身份证\",\r\n            \"zw\": \"高层\",\r\n            \"sygs\": 10000.00,\r\n            \"syxqjg\": 8.50,\r\n            \"syr\": \"2026-12-05\",\r\n            \"kxqr\": \"2027-12-05\"\r\n        }\r\n    ],\r\n    \"fbzllb\": [\r\n        {\r\n            \"fbzllx\": \"01\",\r\n            \"fbzlmc\": \"股权激励计划.pdf\",\r\n            \"wjbm\": \"BASE64文件编码\"\r\n        },\r\n        {\r\n            \"fbzllx\": \"02\",\r\n            \"fbzlmc\": \"董事会或股东大会决议.pdf\",\r\n            \"wjbm\": \"BASE64文件编码\"\r\n        }\r\n    ]\r\n}",
+        "mediaType": "application/json"
+      }
+    ],
+    "oasExtensions": ""
+  },
+  "parameters": {
+    "query": []
+  },
+  "commonParameters": {
+    "query": [],
+    "body": [],
+    "cookie": [],
+    "header": [
+      {
+        "name": "Content-Type"
+      },
+      {
+        "name": "access_token"
+      },
+      {
+        "name": "req_date"
+      },
+      {
+        "name": "req_sign"
+      }
+    ]
+  },
+  "auth": {},
+  "responses": [
+    {
+      "id": 104304335,
+      "name": "成功",
+      "code": 200,
+      "contentType": "json",
+      "jsonSchema": {
+        "type": "object",
+        "x-apifox-refs": {
+          "01JH51YC36SHZWHDY3P5KE14T7": {
+            "$ref": "#/definitions/141932940"
+          }
+        },
+        "x-apifox-orders": [
+          "reqId",
+          "code",
+          "success",
+          "message",
+          "01JH51YC36SHZWHDY3P5KE14T7"
+        ],
+        "properties": {
+          "code": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "title": "错误码",
+            "description": "错误码"
+          },
+          "success": {
+            "description": "接口是否成功（是否发生业务异常）",
+            "type": "boolean",
+            "title": "是否成功标记"
+          },
+          "reqId": {
+            "description": "由服务器端生成的唯一标识，对应每次请求。排查接口异常时，可提供该字段方便定位",
+            "type": "string",
+            "title": "请求id"
+          },
+          "message": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "title": "错误信息"
+          }
+        },
+        "required": [
+          "code",
+          "success",
+          "reqId",
+          "message"
+        ]
+      },
+      "itemSchema": {},
+      "description": "",
+      "mediaType": "",
+      "headers": []
+    }
+  ],
+  "responseExamples": [],
+  "codeSamples": [],
+  "projectId": 2393904,
+  "moduleId": 306844,
+  "folderId": 75587899,
+  "ordering": 76,
+  "responsibleId": 0,
+  "commonResponseStatus": {},
+  "advancedSettings": {
+    "disabledSystemHeaders": {}
+  },
+  "customApiFields": {},
+  "oasExtensions": "",
+  "mockScript": {},
+  "createdAt": "2026-12-21T08:57:21.000Z",
+  "updatedAt": "2026-12-23T06:17:23.000Z",
+  "creatorId": 1452584,
+  "editorId": 3222025,
+  "creatorUserId": 1452584,
+  "editorUserId": 3222025,
+  "responseChildren": [],
+  "visibility": "SHARED",
+  "securityScheme": {},
+  "callbacks": ""
+}
